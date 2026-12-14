@@ -1,0 +1,13 @@
+{
+  "n": 24000,
+  "seeds": [
+    101
+  ],
+  "hot": [
+    0.75
+  ],
+  "reps": 3,
+  "cal": 3,
+  "engine": "tidb",
+  "smoke": true
+}

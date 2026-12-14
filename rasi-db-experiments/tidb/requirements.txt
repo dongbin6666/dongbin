@@ -1,0 +1,2 @@
+# SQLite rehearsal needs only Python 3.10+ with dbstat. For a local TiDB test instance:
+PyMySQL>=1.1.1,<2

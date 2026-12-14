@@ -1,0 +1,48 @@
+41 0.75 risk: False measured: [] choice: keep
+hot group median(wmed_ms) Q1 Q2 mean_ms P95_ms index_MiB bad_templates
+0.75 A 1.5838 0.7449 0.9234 1.5956 6.241 NA ['-']
+0.75 B 1.5013 1.2099 0.9672 1.4941 3.4747 NA ['Q1|Q3']
+0.75 C 1.4206 0.8367 0.8865 1.4401 3.6838 NA ['Q3']
+0.75 D 1.5974 0.7198 0.9143 1.5997 6.2798 NA ['-']
+0.75 E 1.6371 0.7732 0.8824 1.629 6.4804 NA ['-']
+0.75 F 1.5492 0.6916 0.9012 1.5608 6.2047 NA ['-']
+0.75 G 1.6544 0.7725 0.8422 1.6222 6.5229 NA ['-']
+0.75 V 1.6137 0.7191 0.9099 1.6499 6.3851 NA ['-']
+PASS: 8 groups, 144 timed test queries
+AUDIT PASS cases 1 logical rows 8 physical configurations 2 timed queries 36 traced templates 12
+41 0.001 risk: False measured: [] choice: keep
+41 0.3 risk: False measured: ['Q3', 'Q4'] choice: fallback
+41 0.75 risk: False measured: [] choice: keep
+42 0.001 risk: False measured: [] choice: keep
+42 0.3 risk: False measured: [] choice: keep
+42 0.75 risk: False measured: ['Q3', 'Q4'] choice: fallback
+43 0.001 risk: False measured: [] choice: keep
+43 0.3 risk: False measured: [] choice: keep
+43 0.75 risk: False measured: [] choice: keep
+hot group median(wmed_ms) Q1 Q2 mean_ms P95_ms index_MiB bad_templates
+0.001 A 1.2759 0.6909 0.7174 1.2781 4.4304 NA ['-', '-', '-']
+0.001 B 2.555 1.9498 2.0485 2.553 8.0655 NA ['Q1|Q2|Q3|Q4', 'Q1|Q2|Q3|Q4', 'Q1|Q2|Q3|Q4']
+0.001 C 2.1567 0.888 0.9199 2.207 8.559 NA ['Q2|Q3|Q4', 'Q3|Q4', 'Q1|Q2|Q3|Q4']
+0.001 D 1.4235 0.7069 0.7619 1.4727 5.2636 NA ['Q4', '-', 'Q4']
+0.001 E 1.3386 0.686 0.7258 1.3298 4.9211 NA ['-', '-', 'Q4']
+0.001 F 1.6881 0.7188 0.7573 1.691 7.0574 NA ['Q3|Q4', '-', 'Q4']
+0.001 G 1.3348 0.7133 0.7569 1.3559 4.7044 NA ['-', '-', 'Q4']
+0.001 V 1.342 0.7229 0.7568 1.3359 4.6755 NA ['-', '-', 'Q4']
+0.3 A 1.3793 0.7118 0.8455 1.4451 4.9659 NA ['-', '-', '-']
+0.3 B 2.601 1.8435 0.9512 2.6055 8.5916 NA ['Q1|Q3', 'Q1|Q3|Q4', 'Q1|Q3|Q4']
+0.3 C 2.0455 0.8425 0.8781 2.0487 7.9167 NA ['Q3', 'Q3|Q4', 'Q3|Q4']
+0.3 D 1.2561 0.6725 0.8202 1.2567 4.3777 NA ['Q3', '-', '-']
+0.3 E 1.3848 0.6928 0.8528 1.4026 5.0881 NA ['-', '-', '-']
+0.3 F 1.2756 0.6825 0.827 1.2821 4.442 NA ['Q3', '-', '-']
+0.3 G 1.2917 0.6944 0.8433 1.2907 4.4485 NA ['-', '-', '-']
+0.3 V 1.3219 0.6799 0.8327 1.3224 4.577 NA ['-', '-', '-']
+0.75 A 1.3105 0.6961 0.8386 1.3145 4.5801 NA ['-', '-', '-']
+0.75 B 2.4354 1.4485 0.9383 2.4208 8.5795 NA ['Q1|Q3|Q4', 'Q1|Q3|Q4', 'Q1|Q3|Q4']
+0.75 C 2.0908 0.8049 0.8693 2.1089 8.2523 NA ['Q3|Q4', 'Q3|Q4', 'Q3|Q4']
+0.75 D 1.391 0.6967 0.8635 1.3966 5.0473 NA ['Q4', 'Q3|Q4', '-']
+0.75 E 1.293 0.6847 0.8436 1.3012 4.5296 NA ['Q4', '-', '-']
+0.75 F 1.2621 0.6629 0.8203 1.2615 4.4021 NA ['-', 'Q3|Q4', '-']
+0.75 G 1.4046 0.7001 0.8546 1.4155 5.1317 NA ['-', 'Q4', '-']
+0.75 V 1.3946 0.7091 0.842 1.4019 5.1615 NA ['-', 'Q4', '-']
+PASS: 72 groups, 9072 timed test queries
+AUDIT PASS cases 25 logical rows 200 physical configurations 51 timed queries 6426 traced templates 306

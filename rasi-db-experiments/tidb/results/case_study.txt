@@ -1,0 +1,45 @@
+seed 41 hot 0.001 n 120000 actual 121 D ['i_buyer_time', 'i_shop', 'i_t', 'i_zone'] F ['i_buyer_time', 'i_cover', 'i_t', 'i_zone']
+seed 41 hot 0.3 n 120000 actual 36309 D ['i_buyer_time', 'i_shop', 'i_t', 'i_zone'] F ['i_buyer_time', 'i_cover', 'i_t', 'i_zone']
+seed 41 hot 0.75 n 120000 actual 89958 D ['i_buyer_time', 'i_shop', 'i_t', 'i_zone'] F ['i_buyer_time', 'i_cover', 'i_t', 'i_zone']
+seed 42 hot 0.001 n 120000 actual 110 D ['i_buyer_time', 'i_shop', 'i_t', 'i_zone'] F ['i_buyer_time', 'i_cover', 'i_t', 'i_zone']
+seed 42 hot 0.3 n 120000 actual 35892 D ['i_buyer_time', 'i_shop', 'i_t', 'i_zone'] F ['i_buyer_time', 'i_cover', 'i_t', 'i_zone']
+seed 42 hot 0.75 n 120000 actual 89966 D ['i_buyer_time', 'i_shop', 'i_t', 'i_zone'] F ['i_buyer_time', 'i_cover', 'i_t', 'i_zone']
+seed 43 hot 0.001 n 120000 actual 121 D ['i_buyer_time', 'i_shop', 'i_t', 'i_zone'] F ['i_buyer_time', 'i_cover', 'i_t', 'i_zone']
+seed 43 hot 0.3 n 120000 actual 36057 D ['i_buyer_time', 'i_shop', 'i_t', 'i_zone'] F ['i_buyer_time', 'i_cover', 'i_t', 'i_zone']
+seed 43 hot 0.75 n 120000 actual 90146 D ['i_buyer_time', 'i_shop', 'i_t', 'i_zone'] F ['i_buyer_time', 'i_cover', 'i_t', 'i_zone']
+75% seed 41
+  sample (base, D) [('Q1', 0.6177, 0.0132), ('Q2', 1.0922, 2.3924)]
+  weighted gain 3.5358 critical Q1/Q2 ratio 2.1509
+  calibration: option   n    Q1    Q2    R    L
+   keep 4 0.0235 11.007 1 0.7053
+   fallback 0 4.8663 7.5043 0 6.3351
+   remove_i_shop 3 4.1719 6.8165 0 2.1531
+   cover_shop 4 0.0146 4.3735 0 0.3538
+  Q2 plan A [{'id': 3, 'parent': 0, 'notused': 184, 'detail': 'SCAN orders'}]
+  Q2 plan D [{'id': 4, 'parent': 0, 'notused': 93, 'detail': 'SEARCH orders USING INDEX i_shop (shop_id=?)'}]
+  Q2 plan E [{'id': 3, 'parent': 0, 'notused': 64, 'detail': 'SEARCH orders USING COVERING INDEX i_cover (shop_id=? AND amount>?)'}]
+75% seed 42
+  sample (base, D) [('Q1', 0.8403, 0.0142), ('Q2', 1.2349, 2.494)]
+  weighted gain 5.3497 critical Q1/Q2 ratio 1.5241
+  calibration: option   n    Q1    Q2    R    L
+   keep 4 0.038 11.2036 1 0.7246
+   fallback 0 4.6014 7.9024 0 6.1922
+   remove_i_shop 3 4.3127 7.1675 0 2.2308
+   cover_shop 4 0.0182 4.202 0 0.341
+  Q2 plan A [{'id': 3, 'parent': 0, 'notused': 184, 'detail': 'SCAN orders'}]
+  Q2 plan D [{'id': 4, 'parent': 0, 'notused': 93, 'detail': 'SEARCH orders USING INDEX i_shop (shop_id=?)'}]
+  Q2 plan E [{'id': 3, 'parent': 0, 'notused': 64, 'detail': 'SEARCH orders USING COVERING INDEX i_cover (shop_id=? AND amount>?)'}]
+75% seed 43
+  sample (base, D) [('Q1', 0.6257, 0.0154), ('Q2', 1.1374, 2.4845)]
+  weighted gain 3.5353 critical Q1/Q2 ratio 2.2073
+  calibration: option   n    Q1    Q2    R    L
+   keep 4 0.0369 11.1159 1 0.7229
+   fallback 0 4.5829 8.2713 0 6.4028
+   remove_i_shop 3 4.0257 7.1904 0 2.1171
+   cover_shop 4 0.0173 4.2464 0 0.369
+  Q2 plan A [{'id': 3, 'parent': 0, 'notused': 184, 'detail': 'SCAN orders'}]
+  Q2 plan D [{'id': 4, 'parent': 0, 'notused': 93, 'detail': 'SEARCH orders USING INDEX i_shop (shop_id=?)'}]
+  Q2 plan E [{'id': 3, 'parent': 0, 'notused': 64, 'detail': 'SEARCH orders USING COVERING INDEX i_cover (shop_id=? AND amount>?)'}]
+hot 0.001 D p95 0.546 Q2 0.0479 F vs E reduction percent 4.32 D to E Q2 reduction percent -14.41
+hot 0.3 D p95 1.104 Q2 6.6101 F vs E reduction percent 58.54 D to E Q2 reduction percent 1.82
+hot 0.75 D p95 1.1681 Q2 11.2377 F vs E reduction percent 2.44 D to E Q2 reduction percent 61.37

@@ -1,0 +1,13 @@
+memory-usage-limit = "3GB"
+[storage.block-cache]
+capacity = "768MB"
+[readpool.unified]
+min-thread-count = 1
+max-thread-count = 4
+[raftstore]
+store-pool-size = 2
+apply-pool-size = 2
+[rocksdb]
+max-background-jobs = 2
+[raftdb]
+max-background-jobs = 2

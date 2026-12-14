@@ -1,0 +1,26 @@
+{
+  "version": "Release Version: v8.5.8\nEdition: Community\nGit Commit Hash: 8b857efa20363d50a8fa2ea7dd9809a85a61b115\nGit Branch: HEAD\nUTC Build Time: 2026-08-27 07:20:33\nGoVersion: go1.25.12\nRace Enabled: false\nCheck Table Before Drop: false\nStore: tikv",
+  "port": 15413,
+  "engine": "8.0.11-TiDB-v8.5.8",
+  "driver_python": "3.12.8 | packaged by Anaconda, Inc. | (main, Dec 11 2024, 16:31:09) [GCC 11.2.0]",
+  "operating_system": "Linux-4.18.0-348.el8.x86_64-x86_64-with-glibc2.35",
+  "logical_cpu": 48,
+  "start_unix": 1797145121.3345537,
+  "component_counts": [
+    [
+      "pd",
+      "8.5.8",
+      1
+    ],
+    [
+      "tidb",
+      "8.5.8",
+      1
+    ],
+    [
+      "tikv",
+      "8.5.8",
+      1
+    ]
+  ]
+}

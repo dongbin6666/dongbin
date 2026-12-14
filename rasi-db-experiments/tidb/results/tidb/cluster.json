@@ -1,0 +1,50 @@
+[
+  {
+    "binary": "/tmp/rasi_20261213.ZkGZVP/tools/pd-server",
+    "pid": 641264,
+    "cpu": "0,1,2,3,4,5,6,7",
+    "argv": [
+      "/tmp/rasi_20261213.ZkGZVP/tools/pd-server",
+      "--name=rasi-pd",
+      "--data-dir=/tmp/rasi_20261213.ZkGZVP/data/pd",
+      "--client-urls=http://127.0.0.1:15415",
+      "--peer-urls=http://127.0.0.1:15416",
+      "--advertise-client-urls=http://127.0.0.1:15415",
+      "--advertise-peer-urls=http://127.0.0.1:15416",
+      "--initial-cluster=rasi-pd=http://127.0.0.1:15416",
+      "--config=/tmp/rasi_20261213.ZkGZVP/pd.toml",
+      "--log-file=/tmp/rasi_20261213.ZkGZVP/logs/pd.log"
+    ]
+  },
+  {
+    "binary": "/tmp/rasi_20261213.ZkGZVP/tools/tikv-server",
+    "pid": 641292,
+    "cpu": "0,1,2,3,4,5,6,7",
+    "argv": [
+      "/tmp/rasi_20261213.ZkGZVP/tools/tikv-server",
+      "--addr=127.0.0.1:15417",
+      "--advertise-addr=127.0.0.1:15417",
+      "--status-addr=127.0.0.1:15418",
+      "--pd=127.0.0.1:15415",
+      "--data-dir=/tmp/rasi_20261213.ZkGZVP/data/tikv",
+      "--config=/tmp/rasi_20261213.ZkGZVP/tikv.toml",
+      "--log-file=/tmp/rasi_20261213.ZkGZVP/logs/tikv.log"
+    ]
+  },
+  {
+    "binary": "/tmp/rasi_20261213.ZkGZVP/tools/tidb-server",
+    "pid": 641465,
+    "cpu": "0,1,2,3,4,5,6,7",
+    "argv": [
+      "/tmp/rasi_20261213.ZkGZVP/tools/tidb-server",
+      "--host=127.0.0.1",
+      "--advertise-address=127.0.0.1",
+      "-P=15413",
+      "--status-host=127.0.0.1",
+      "--status=15414",
+      "--store=tikv",
+      "--path=127.0.0.1:15415",
+      "--log-file=/tmp/rasi_20261213.ZkGZVP/logs/tidb.log"
+    ]
+  }
+]

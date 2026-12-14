@@ -1,0 +1,14 @@
+{
+  "engine": "tidb",
+  "out": "study/smoke",
+  "n": 24000,
+  "seeds": [
+    41
+  ],
+  "hot": [
+    0.75
+  ],
+  "reps": 3,
+  "cal": 3,
+  "smoke": true
+}

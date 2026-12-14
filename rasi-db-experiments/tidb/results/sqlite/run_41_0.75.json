@@ -1,0 +1,3838 @@
+{
+ "engine": "sqlite",
+ "seed": 41,
+ "hot": 0.75,
+ "actual_hot": 89958,
+ "orders": 120000,
+ "buyers": 12000,
+ "sample": 20000,
+ "weights": {
+  "Q1": 8,
+  "Q2": 1,
+  "Q3": 5,
+  "Q4": 3,
+  "Q5": 2,
+  "Q6": 1
+ },
+ "reps": 21,
+ "cal_reps": 9,
+ "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "version": "3.53.1",
+ "smoke": false,
+ "D": {
+  "indexes": [
+   "i_buyer_time",
+   "i_shop",
+   "i_t",
+   "i_zone"
+  ],
+  "baseline": {
+   "indexes": [],
+   "sql": {
+    "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=23",
+    "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=200",
+    "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=105 AND tick>=30000",
+    "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=6",
+    "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=112800",
+    "Q6": "SELECT id,tick FROM orders WHERE tick<119900 ORDER BY tick DESC,id DESC LIMIT 30"
+   },
+   "plans": {
+    "Q1": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 158,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q2": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 158,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q3": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 158,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q4": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 158,
+      "detail": "SCAN o"
+     },
+     {
+      "id": 7,
+      "parent": 0,
+      "notused": 0,
+      "detail": "BLOOM FILTER ON b (id=?)"
+     },
+     {
+      "id": 15,
+      "parent": 0,
+      "notused": 40,
+      "detail": "SEARCH b USING INTEGER PRIMARY KEY (rowid=?)"
+     }
+    ],
+    "Q5": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 158,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q6": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 158,
+      "detail": "SCAN orders"
+     },
+     {
+      "id": 18,
+      "parent": 0,
+      "notused": 0,
+      "detail": "USE TEMP B-TREE FOR ORDER BY"
+     }
+    ]
+   },
+   "checksums": {
+    "Q1": "e16f7ad30533ccb97a40f62879ce5f87d2069568744723a04672d6d452bed000",
+    "Q2": "90a87747572fae163139a7538195d7ec5a80a7b6ad4f4d0c96d883323363cf5e",
+    "Q3": "0b99263f4bec935e7fb92342d0093bd0cd780cb3f12d3f6ce42c1d448e810e0e",
+    "Q4": "c9a2516f1f0051b5b80ac3772e64a44d6098713b7967472c83c12b1a5ad39b89",
+    "Q5": "a951b29805f80339ebf94ffc6760216cdcfca9dd8131d91ee4db8209d69c35e8",
+    "Q6": "35a08747b1a0b92b2b0f3a65ff796fd1f70acdff332c8b251de5f222341ed1f8"
+   },
+   "ms": {
+    "Q1": [
+     0.6271,
+     0.6146,
+     0.6177,
+     0.6106,
+     0.6125,
+     1.3704,
+     0.6147,
+     0.6488,
+     0.7564
+    ],
+    "Q2": [
+     1.0861,
+     1.2104,
+     1.0922,
+     1.0918,
+     1.0966,
+     1.2816,
+     1.0858,
+     1.1144,
+     1.0852
+    ],
+    "Q3": [
+     0.6064,
+     0.8354,
+     0.6163,
+     0.725,
+     0.6735,
+     1.1622,
+     0.6024,
+     0.6625,
+     0.6097
+    ],
+    "Q4": [
+     1.2456,
+     1.2164,
+     1.25,
+     1.2092,
+     2.2507,
+     1.2791,
+     1.2517,
+     1.6306,
+     1.2636
+    ],
+    "Q5": [
+     0.9975,
+     0.8195,
+     0.7581,
+     0.7625,
+     0.7616,
+     0.7665,
+     0.7915,
+     0.939,
+     0.7677
+    ],
+    "Q6": [
+     4.2689,
+     4.4618,
+     3.9735,
+     4.7708,
+     3.915,
+     3.961,
+     3.9744,
+     4.0815,
+     4.0387
+    ]
+   },
+   "med": {
+    "Q1": 0.6177,
+    "Q2": 1.0922,
+    "Q3": 0.6625,
+    "Q4": 1.2517,
+    "Q5": 0.7677,
+    "Q6": 4.0387
+   },
+   "actual_index_bytes": 0
+  },
+  "steps": [
+   {
+    "unused": [
+     "i_buyer",
+     "i_state"
+    ],
+    "plans": {
+     "Q1": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 68,
+       "detail": "SEARCH orders USING INDEX i_shop (shop_id=?)"
+      }
+     ],
+     "Q2": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 68,
+       "detail": "SEARCH orders USING INDEX i_shop (shop_id=?)"
+      }
+     ],
+     "Q3": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 45,
+       "detail": "SEARCH orders USING INDEX i_buyer_time (buyer_id=? AND tick>?)"
+      }
+     ],
+     "Q4": [
+      {
+       "id": 5,
+       "parent": 0,
+       "notused": 86,
+       "detail": "SEARCH b USING COVERING INDEX i_zone (zone_id=?)"
+      },
+      {
+       "id": 9,
+       "parent": 0,
+       "notused": 49,
+       "detail": "SEARCH o USING INDEX i_buyer_time (buyer_id=?)"
+      }
+     ],
+     "Q5": [
+      {
+       "id": 3,
+       "parent": 0,
+       "notused": 111,
+       "detail": "SEARCH orders USING COVERING INDEX i_state_time (state_id=? AND tick>?)"
+      }
+     ],
+     "Q6": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 132,
+       "detail": "SEARCH orders USING COVERING INDEX i_t (tick<?)"
+      }
+     ]
+    }
+   },
+   {
+    "measurement": {
+     "indexes": [
+      "i_buyer_time",
+      "i_shop",
+      "i_state_time",
+      "i_t",
+      "i_zone"
+     ],
+     "sql": {
+      "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=23",
+      "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=200",
+      "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=105 AND tick>=30000",
+      "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=6",
+      "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=112800",
+      "Q6": "SELECT id,tick FROM orders WHERE tick<119900 ORDER BY tick DESC,id DESC LIMIT 30"
+     },
+     "plans": {
+      "Q1": [
+       {
+        "id": 4,
+        "parent": 0,
+        "notused": 68,
+        "detail": "SEARCH orders USING INDEX i_shop (shop_id=?)"
+       }
+      ],
+      "Q2": [
+       {
+        "id": 4,
+        "parent": 0,
+        "notused": 68,
+        "detail": "SEARCH orders USING INDEX i_shop (shop_id=?)"
+       }
+      ],
+      "Q3": [
+       {
+        "id": 4,
+        "parent": 0,
+        "notused": 45,
+        "detail": "SEARCH orders USING INDEX i_buyer_time (buyer_id=? AND tick>?)"
+       }
+      ],
+      "Q4": [
+       {
+        "id": 5,
+        "parent": 0,
+        "notused": 86,
+        "detail": "SEARCH b USING COVERING INDEX i_zone (zone_id=?)"
+       },
+       {
+        "id": 9,
+        "parent": 0,
+        "notused": 49,
+        "detail": "SEARCH o USING INDEX i_buyer_time (buyer_id=?)"
+       }
+      ],
+      "Q5": [
+       {
+        "id": 3,
+        "parent": 0,
+        "notused": 111,
+        "detail": "SEARCH orders USING COVERING INDEX i_state_time (state_id=? AND tick>?)"
+       }
+      ],
+      "Q6": [
+       {
+        "id": 4,
+        "parent": 0,
+        "notused": 132,
+        "detail": "SEARCH orders USING COVERING INDEX i_t (tick<?)"
+       }
+      ]
+     },
+     "checksums": {
+      "Q1": "e16f7ad30533ccb97a40f62879ce5f87d2069568744723a04672d6d452bed000",
+      "Q2": "90a87747572fae163139a7538195d7ec5a80a7b6ad4f4d0c96d883323363cf5e",
+      "Q3": "0b99263f4bec935e7fb92342d0093bd0cd780cb3f12d3f6ce42c1d448e810e0e",
+      "Q4": "c9a2516f1f0051b5b80ac3772e64a44d6098713b7967472c83c12b1a5ad39b89",
+      "Q5": "a951b29805f80339ebf94ffc6760216cdcfca9dd8131d91ee4db8209d69c35e8",
+      "Q6": "35a08747b1a0b92b2b0f3a65ff796fd1f70acdff332c8b251de5f222341ed1f8"
+     },
+     "ms": {
+      "Q1": [
+       0.0141,
+       0.0126,
+       0.0128,
+       0.012,
+       0.0144,
+       0.0109,
+       0.0123,
+       0.0434,
+       0.0111
+      ],
+      "Q2": [
+       2.3036,
+       2.6225,
+       2.371,
+       2.4426,
+       2.3883,
+       2.2819,
+       2.2872,
+       3.2127,
+       2.8909
+      ],
+      "Q3": [
+       0.0133,
+       0.0251,
+       0.014,
+       0.0145,
+       0.0129,
+       0.0125,
+       0.0125,
+       0.0119,
+       0.0126
+      ],
+      "Q4": [
+       0.098,
+       0.0954,
+       0.1584,
+       0.1194,
+       0.102,
+       0.11,
+       0.0993,
+       0.0981,
+       0.132
+      ],
+      "Q5": [
+       0.0202,
+       0.0211,
+       0.017,
+       0.0272,
+       0.0242,
+       0.0197,
+       0.0199,
+       0.0193,
+       0.0217
+      ],
+      "Q6": [
+       0.0292,
+       0.0603,
+       0.0288,
+       0.0316,
+       0.0384,
+       0.0303,
+       0.0312,
+       0.1296,
+       0.0335
+      ]
+     },
+     "med": {
+      "Q1": 0.0126,
+      "Q2": 2.3883,
+      "Q3": 0.0129,
+      "Q4": 0.102,
+      "Q5": 0.0202,
+      "Q6": 0.0316
+     },
+     "actual_index_bytes": 1101824
+    },
+    "gain": {
+     "i_buyer_time": 6.697099999999999,
+     "i_shop": 3.5446999999999997,
+     "i_state_time": 1.495,
+     "i_t": 4.0071,
+     "i_zone": 3.4490999999999996
+    }
+   },
+   {
+    "measurement": {
+     "indexes": [
+      "i_buyer_time",
+      "i_shop",
+      "i_t",
+      "i_zone"
+     ],
+     "sql": {
+      "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=23",
+      "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=200",
+      "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=105 AND tick>=30000",
+      "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=6",
+      "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=112800",
+      "Q6": "SELECT id,tick FROM orders WHERE tick<119900 ORDER BY tick DESC,id DESC LIMIT 30"
+     },
+     "plans": {
+      "Q1": [
+       {
+        "id": 4,
+        "parent": 0,
+        "notused": 68,
+        "detail": "SEARCH orders USING INDEX i_shop (shop_id=?)"
+       }
+      ],
+      "Q2": [
+       {
+        "id": 4,
+        "parent": 0,
+        "notused": 68,
+        "detail": "SEARCH orders USING INDEX i_shop (shop_id=?)"
+       }
+      ],
+      "Q3": [
+       {
+        "id": 4,
+        "parent": 0,
+        "notused": 45,
+        "detail": "SEARCH orders USING INDEX i_buyer_time (buyer_id=? AND tick>?)"
+       }
+      ],
+      "Q4": [
+       {
+        "id": 5,
+        "parent": 0,
+        "notused": 86,
+        "detail": "SEARCH b USING COVERING INDEX i_zone (zone_id=?)"
+       },
+       {
+        "id": 9,
+        "parent": 0,
+        "notused": 49,
+        "detail": "SEARCH o USING INDEX i_buyer_time (buyer_id=?)"
+       }
+      ],
+      "Q5": [
+       {
+        "id": 4,
+        "parent": 0,
+        "notused": 145,
+        "detail": "SEARCH orders USING INDEX i_t (tick>?)"
+       }
+      ],
+      "Q6": [
+       {
+        "id": 4,
+        "parent": 0,
+        "notused": 132,
+        "detail": "SEARCH orders USING COVERING INDEX i_t (tick<?)"
+       }
+      ]
+     },
+     "checksums": {
+      "Q1": "e16f7ad30533ccb97a40f62879ce5f87d2069568744723a04672d6d452bed000",
+      "Q2": "90a87747572fae163139a7538195d7ec5a80a7b6ad4f4d0c96d883323363cf5e",
+      "Q3": "0b99263f4bec935e7fb92342d0093bd0cd780cb3f12d3f6ce42c1d448e810e0e",
+      "Q4": "c9a2516f1f0051b5b80ac3772e64a44d6098713b7967472c83c12b1a5ad39b89",
+      "Q5": "a951b29805f80339ebf94ffc6760216cdcfca9dd8131d91ee4db8209d69c35e8",
+      "Q6": "35a08747b1a0b92b2b0f3a65ff796fd1f70acdff332c8b251de5f222341ed1f8"
+     },
+     "ms": {
+      "Q1": [
+       0.0132,
+       0.0171,
+       0.0153,
+       0.013,
+       0.0123,
+       0.011,
+       0.014,
+       0.0142,
+       0.0111
+      ],
+      "Q2": [
+       2.5282,
+       2.6372,
+       2.6036,
+       2.3924,
+       2.3108,
+       2.3081,
+       2.835,
+       2.3537,
+       2.2922
+      ],
+      "Q3": [
+       0.0968,
+       0.0199,
+       0.0149,
+       0.0225,
+       0.013,
+       0.012,
+       0.0117,
+       0.014,
+       0.0125
+      ],
+      "Q4": [
+       0.2425,
+       0.1234,
+       0.1918,
+       0.1256,
+       0.1318,
+       0.0983,
+       0.1971,
+       0.1055,
+       0.101
+      ],
+      "Q5": [
+       0.1558,
+       0.1936,
+       0.1543,
+       0.1735,
+       0.1574,
+       0.1562,
+       0.1605,
+       0.1683,
+       0.1563
+      ],
+      "Q6": [
+       0.0281,
+       0.0832,
+       0.0298,
+       0.0339,
+       0.0289,
+       0.0328,
+       0.0398,
+       0.031,
+       0.0301
+      ]
+     },
+     "med": {
+      "Q1": 0.0132,
+      "Q2": 2.3924,
+      "Q3": 0.014,
+      "Q4": 0.1256,
+      "Q5": 0.1574,
+      "Q6": 0.031
+     },
+     "actual_index_bytes": 831488
+    },
+    "gain": {
+     "i_buyer_time": 6.6208,
+     "i_shop": 3.5358000000000005,
+     "i_t": 5.228300000000001,
+     "i_zone": 3.3783000000000003
+    }
+   }
+  ],
+  "seconds": 0.20112300000619143
+ },
+ "F": {
+  "indexes": [
+   "i_buyer_time",
+   "i_cover",
+   "i_t",
+   "i_zone"
+  ],
+  "baseline": {
+   "indexes": [],
+   "sql": {
+    "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=23",
+    "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=200",
+    "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=105 AND tick>=30000",
+    "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=6",
+    "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=112800",
+    "Q6": "SELECT id,tick FROM orders WHERE tick<119900 ORDER BY tick DESC,id DESC LIMIT 30"
+   },
+   "plans": {
+    "Q1": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 158,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q2": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 158,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q3": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 158,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q4": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 158,
+      "detail": "SCAN o"
+     },
+     {
+      "id": 7,
+      "parent": 0,
+      "notused": 0,
+      "detail": "BLOOM FILTER ON b (id=?)"
+     },
+     {
+      "id": 15,
+      "parent": 0,
+      "notused": 40,
+      "detail": "SEARCH b USING INTEGER PRIMARY KEY (rowid=?)"
+     }
+    ],
+    "Q5": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 158,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q6": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 158,
+      "detail": "SCAN orders"
+     },
+     {
+      "id": 18,
+      "parent": 0,
+      "notused": 0,
+      "detail": "USE TEMP B-TREE FOR ORDER BY"
+     }
+    ]
+   },
+   "checksums": {
+    "Q1": "e16f7ad30533ccb97a40f62879ce5f87d2069568744723a04672d6d452bed000",
+    "Q2": "90a87747572fae163139a7538195d7ec5a80a7b6ad4f4d0c96d883323363cf5e",
+    "Q3": "0b99263f4bec935e7fb92342d0093bd0cd780cb3f12d3f6ce42c1d448e810e0e",
+    "Q4": "c9a2516f1f0051b5b80ac3772e64a44d6098713b7967472c83c12b1a5ad39b89",
+    "Q5": "a951b29805f80339ebf94ffc6760216cdcfca9dd8131d91ee4db8209d69c35e8",
+    "Q6": "35a08747b1a0b92b2b0f3a65ff796fd1f70acdff332c8b251de5f222341ed1f8"
+   },
+   "ms": {
+    "Q1": [
+     0.6237,
+     0.5968,
+     0.6142,
+     0.6241,
+     0.6263,
+     0.6104,
+     0.6126,
+     0.6319,
+     0.6107
+    ],
+    "Q2": [
+     1.0962,
+     1.1982,
+     1.0922,
+     1.1007,
+     1.1056,
+     1.0854,
+     1.0955,
+     1.0889,
+     1.09
+    ],
+    "Q3": [
+     0.6108,
+     0.8859,
+     0.6117,
+     0.608,
+     0.616,
+     0.6073,
+     0.6076,
+     0.6029,
+     0.5966
+    ],
+    "Q4": [
+     1.2724,
+     1.2198,
+     1.2552,
+     1.2288,
+     1.673,
+     1.2465,
+     1.2461,
+     1.2243,
+     1.2231
+    ],
+    "Q5": [
+     0.8604,
+     0.8458,
+     0.7635,
+     0.7591,
+     0.7783,
+     0.772,
+     0.7921,
+     0.748,
+     0.7725
+    ],
+    "Q6": [
+     4.1232,
+     4.087,
+     3.9282,
+     4.0305,
+     3.908,
+     4.1607,
+     3.9072,
+     4.0759,
+     3.9095
+    ]
+   },
+   "med": {
+    "Q1": 0.6142,
+    "Q2": 1.0955,
+    "Q3": 0.608,
+    "Q4": 1.2461,
+    "Q5": 0.7725,
+    "Q6": 4.0305
+   },
+   "actual_index_bytes": 0
+  },
+  "steps": [
+   {
+    "unused": [
+     "i_buyer",
+     "i_shop",
+     "i_state"
+    ],
+    "plans": {
+     "Q1": [
+      {
+       "id": 3,
+       "parent": 0,
+       "notused": 59,
+       "detail": "SEARCH orders USING COVERING INDEX i_cover (shop_id=?)"
+      }
+     ],
+     "Q2": [
+      {
+       "id": 3,
+       "parent": 0,
+       "notused": 46,
+       "detail": "SEARCH orders USING COVERING INDEX i_cover (shop_id=? AND amount>?)"
+      }
+     ],
+     "Q3": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 45,
+       "detail": "SEARCH orders USING INDEX i_buyer_time (buyer_id=? AND tick>?)"
+      }
+     ],
+     "Q4": [
+      {
+       "id": 5,
+       "parent": 0,
+       "notused": 86,
+       "detail": "SEARCH b USING COVERING INDEX i_zone (zone_id=?)"
+      },
+      {
+       "id": 9,
+       "parent": 0,
+       "notused": 49,
+       "detail": "SEARCH o USING INDEX i_buyer_time (buyer_id=?)"
+      }
+     ],
+     "Q5": [
+      {
+       "id": 3,
+       "parent": 0,
+       "notused": 111,
+       "detail": "SEARCH orders USING COVERING INDEX i_state_time (state_id=? AND tick>?)"
+      }
+     ],
+     "Q6": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 132,
+       "detail": "SEARCH orders USING COVERING INDEX i_t (tick<?)"
+      }
+     ]
+    }
+   },
+   {
+    "measurement": {
+     "indexes": [
+      "i_buyer_time",
+      "i_cover",
+      "i_state_time",
+      "i_t",
+      "i_zone"
+     ],
+     "sql": {
+      "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=23",
+      "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=200",
+      "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=105 AND tick>=30000",
+      "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=6",
+      "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=112800",
+      "Q6": "SELECT id,tick FROM orders WHERE tick<119900 ORDER BY tick DESC,id DESC LIMIT 30"
+     },
+     "plans": {
+      "Q1": [
+       {
+        "id": 3,
+        "parent": 0,
+        "notused": 59,
+        "detail": "SEARCH orders USING COVERING INDEX i_cover (shop_id=?)"
+       }
+      ],
+      "Q2": [
+       {
+        "id": 3,
+        "parent": 0,
+        "notused": 46,
+        "detail": "SEARCH orders USING COVERING INDEX i_cover (shop_id=? AND amount>?)"
+       }
+      ],
+      "Q3": [
+       {
+        "id": 4,
+        "parent": 0,
+        "notused": 45,
+        "detail": "SEARCH orders USING INDEX i_buyer_time (buyer_id=? AND tick>?)"
+       }
+      ],
+      "Q4": [
+       {
+        "id": 5,
+        "parent": 0,
+        "notused": 86,
+        "detail": "SEARCH b USING COVERING INDEX i_zone (zone_id=?)"
+       },
+       {
+        "id": 9,
+        "parent": 0,
+        "notused": 49,
+        "detail": "SEARCH o USING INDEX i_buyer_time (buyer_id=?)"
+       }
+      ],
+      "Q5": [
+       {
+        "id": 3,
+        "parent": 0,
+        "notused": 111,
+        "detail": "SEARCH orders USING COVERING INDEX i_state_time (state_id=? AND tick>?)"
+       }
+      ],
+      "Q6": [
+       {
+        "id": 4,
+        "parent": 0,
+        "notused": 132,
+        "detail": "SEARCH orders USING COVERING INDEX i_t (tick<?)"
+       }
+      ]
+     },
+     "checksums": {
+      "Q1": "e16f7ad30533ccb97a40f62879ce5f87d2069568744723a04672d6d452bed000",
+      "Q2": "90a87747572fae163139a7538195d7ec5a80a7b6ad4f4d0c96d883323363cf5e",
+      "Q3": "0b99263f4bec935e7fb92342d0093bd0cd780cb3f12d3f6ce42c1d448e810e0e",
+      "Q4": "c9a2516f1f0051b5b80ac3772e64a44d6098713b7967472c83c12b1a5ad39b89",
+      "Q5": "a951b29805f80339ebf94ffc6760216cdcfca9dd8131d91ee4db8209d69c35e8",
+      "Q6": "35a08747b1a0b92b2b0f3a65ff796fd1f70acdff332c8b251de5f222341ed1f8"
+     },
+     "ms": {
+      "Q1": [
+       0.013,
+       0.0119,
+       0.0112,
+       0.01,
+       0.0134,
+       0.0103,
+       0.0107,
+       0.0119,
+       0.0101
+      ],
+      "Q2": [
+       0.6754,
+       0.6665,
+       0.6646,
+       0.7512,
+       0.8328,
+       0.7355,
+       0.6635,
+       0.6676,
+       0.6566
+      ],
+      "Q3": [
+       0.015,
+       0.0129,
+       0.0125,
+       0.034,
+       0.0772,
+       0.0138,
+       0.0108,
+       0.0118,
+       0.017
+      ],
+      "Q4": [
+       0.1058,
+       0.094,
+       0.0956,
+       0.0955,
+       0.3529,
+       0.1604,
+       0.1503,
+       0.0958,
+       0.0949
+      ],
+      "Q5": [
+       0.0201,
+       0.0169,
+       0.0161,
+       0.0171,
+       0.0255,
+       0.0196,
+       0.0196,
+       0.019,
+       0.0198
+      ],
+      "Q6": [
+       0.0289,
+       0.0286,
+       0.0273,
+       0.0413,
+       0.0561,
+       0.0302,
+       0.0294,
+       0.0283,
+       0.0284
+      ]
+     },
+     "med": {
+      "Q1": 0.0112,
+      "Q2": 0.6676,
+      "Q3": 0.0138,
+      "Q4": 0.0958,
+      "Q5": 0.0196,
+      "Q6": 0.0289
+     },
+     "actual_index_bytes": 1171456
+    },
+    "gain": {
+     "i_buyer_time": 6.4219,
+     "i_cover": 5.2519,
+     "i_state_time": 1.5058,
+     "i_t": 4.0016,
+     "i_zone": 3.4509000000000003
+    }
+   },
+   {
+    "measurement": {
+     "indexes": [
+      "i_buyer_time",
+      "i_cover",
+      "i_t",
+      "i_zone"
+     ],
+     "sql": {
+      "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=23",
+      "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=200",
+      "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=105 AND tick>=30000",
+      "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=6",
+      "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=112800",
+      "Q6": "SELECT id,tick FROM orders WHERE tick<119900 ORDER BY tick DESC,id DESC LIMIT 30"
+     },
+     "plans": {
+      "Q1": [
+       {
+        "id": 3,
+        "parent": 0,
+        "notused": 59,
+        "detail": "SEARCH orders USING COVERING INDEX i_cover (shop_id=?)"
+       }
+      ],
+      "Q2": [
+       {
+        "id": 3,
+        "parent": 0,
+        "notused": 46,
+        "detail": "SEARCH orders USING COVERING INDEX i_cover (shop_id=? AND amount>?)"
+       }
+      ],
+      "Q3": [
+       {
+        "id": 4,
+        "parent": 0,
+        "notused": 45,
+        "detail": "SEARCH orders USING INDEX i_buyer_time (buyer_id=? AND tick>?)"
+       }
+      ],
+      "Q4": [
+       {
+        "id": 5,
+        "parent": 0,
+        "notused": 86,
+        "detail": "SEARCH b USING COVERING INDEX i_zone (zone_id=?)"
+       },
+       {
+        "id": 9,
+        "parent": 0,
+        "notused": 49,
+        "detail": "SEARCH o USING INDEX i_buyer_time (buyer_id=?)"
+       }
+      ],
+      "Q5": [
+       {
+        "id": 4,
+        "parent": 0,
+        "notused": 145,
+        "detail": "SEARCH orders USING INDEX i_t (tick>?)"
+       }
+      ],
+      "Q6": [
+       {
+        "id": 4,
+        "parent": 0,
+        "notused": 132,
+        "detail": "SEARCH orders USING COVERING INDEX i_t (tick<?)"
+       }
+      ]
+     },
+     "checksums": {
+      "Q1": "e16f7ad30533ccb97a40f62879ce5f87d2069568744723a04672d6d452bed000",
+      "Q2": "90a87747572fae163139a7538195d7ec5a80a7b6ad4f4d0c96d883323363cf5e",
+      "Q3": "0b99263f4bec935e7fb92342d0093bd0cd780cb3f12d3f6ce42c1d448e810e0e",
+      "Q4": "c9a2516f1f0051b5b80ac3772e64a44d6098713b7967472c83c12b1a5ad39b89",
+      "Q5": "a951b29805f80339ebf94ffc6760216cdcfca9dd8131d91ee4db8209d69c35e8",
+      "Q6": "35a08747b1a0b92b2b0f3a65ff796fd1f70acdff332c8b251de5f222341ed1f8"
+     },
+     "ms": {
+      "Q1": [
+       0.0125,
+       0.0114,
+       0.02,
+       0.0177,
+       0.0136,
+       0.0103,
+       0.0121,
+       0.0124,
+       0.0116
+      ],
+      "Q2": [
+       0.6589,
+       0.6676,
+       0.9022,
+       0.7931,
+       0.6688,
+       0.6971,
+       0.669,
+       0.6641,
+       0.6565
+      ],
+      "Q3": [
+       0.0113,
+       0.013,
+       0.0126,
+       0.0191,
+       0.0138,
+       0.0122,
+       0.0113,
+       0.034,
+       0.0128
+      ],
+      "Q4": [
+       0.0959,
+       0.0926,
+       0.2,
+       0.2137,
+       0.1357,
+       0.1736,
+       0.1898,
+       0.0998,
+       0.0991
+      ],
+      "Q5": [
+       0.1562,
+       0.1537,
+       0.1532,
+       0.1984,
+       0.1626,
+       0.1589,
+       0.16,
+       0.2228,
+       0.1579
+      ],
+      "Q6": [
+       0.0277,
+       0.029,
+       0.0276,
+       0.0682,
+       0.0294,
+       0.0288,
+       0.032,
+       0.0299,
+       0.0291
+      ]
+     },
+     "med": {
+      "Q1": 0.0124,
+      "Q2": 0.6688,
+      "Q3": 0.0128,
+      "Q4": 0.1357,
+      "Q5": 0.1589,
+      "Q6": 0.0291
+     },
+     "actual_index_bytes": 901120
+    },
+    "gain": {
+     "i_buyer_time": 6.3072,
+     "i_cover": 5.2411,
+     "i_t": 5.2286,
+     "i_zone": 3.3312
+    }
+   }
+  ],
+  "seconds": 0.16665330005344003
+ },
+ "sample_ddl": [
+  {
+   "old": [],
+   "new": [],
+   "ddl_analyze_s": 4.00003045797348e-06
+  },
+  {
+   "old": [],
+   "new": [
+    "i_buyer",
+    "i_buyer_time",
+    "i_shop",
+    "i_state",
+    "i_state_time",
+    "i_t",
+    "i_zone"
+   ],
+   "ddl_analyze_s": 0.036988799984101206
+  },
+  {
+   "old": [
+    "i_buyer",
+    "i_buyer_time",
+    "i_shop",
+    "i_state",
+    "i_state_time",
+    "i_t",
+    "i_zone"
+   ],
+   "new": [
+    "i_buyer_time",
+    "i_shop",
+    "i_state_time",
+    "i_t",
+    "i_zone"
+   ],
+   "ddl_analyze_s": 0.004974800045602024
+  },
+  {
+   "old": [
+    "i_buyer_time",
+    "i_shop",
+    "i_state_time",
+    "i_t",
+    "i_zone"
+   ],
+   "new": [
+    "i_buyer_time",
+    "i_shop",
+    "i_t",
+    "i_zone"
+   ],
+   "ddl_analyze_s": 0.003523399995174259
+  },
+  {
+   "old": [
+    "i_buyer_time",
+    "i_shop",
+    "i_t",
+    "i_zone"
+   ],
+   "new": [],
+   "ddl_analyze_s": 0.00044299999717622995
+  },
+  {
+   "old": [],
+   "new": [
+    "i_buyer",
+    "i_buyer_time",
+    "i_cover",
+    "i_shop",
+    "i_state",
+    "i_state_time",
+    "i_t",
+    "i_zone"
+   ],
+   "ddl_analyze_s": 0.04326619999483228
+  },
+  {
+   "old": [
+    "i_buyer",
+    "i_buyer_time",
+    "i_cover",
+    "i_shop",
+    "i_state",
+    "i_state_time",
+    "i_t",
+    "i_zone"
+   ],
+   "new": [
+    "i_buyer_time",
+    "i_cover",
+    "i_state_time",
+    "i_t",
+    "i_zone"
+   ],
+   "ddl_analyze_s": 0.0059837999870069325
+  },
+  {
+   "old": [
+    "i_buyer_time",
+    "i_cover",
+    "i_state_time",
+    "i_t",
+    "i_zone"
+   ],
+   "new": [
+    "i_buyer_time",
+    "i_cover",
+    "i_t",
+    "i_zone"
+   ],
+   "ddl_analyze_s": 0.0039159000152722
+  }
+ ],
+ "validation": {
+  "baseline": {
+   "indexes": [],
+   "sql": {
+    "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=32",
+    "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=273",
+    "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=109 AND tick>=30053",
+    "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=7",
+    "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=112813",
+    "Q6": "SELECT id,tick FROM orders WHERE tick<119883 ORDER BY tick DESC,id DESC LIMIT 30"
+   },
+   "plans": {
+    "Q1": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 184,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q2": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 184,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q3": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 184,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q4": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 184,
+      "detail": "SCAN o"
+     },
+     {
+      "id": 7,
+      "parent": 0,
+      "notused": 0,
+      "detail": "BLOOM FILTER ON b (id=?)"
+     },
+     {
+      "id": 15,
+      "parent": 0,
+      "notused": 40,
+      "detail": "SEARCH b USING INTEGER PRIMARY KEY (rowid=?)"
+     }
+    ],
+    "Q5": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 184,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q6": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 184,
+      "detail": "SCAN orders"
+     },
+     {
+      "id": 18,
+      "parent": 0,
+      "notused": 0,
+      "detail": "USE TEMP B-TREE FOR ORDER BY"
+     }
+    ]
+   },
+   "checksums": {
+    "Q1": "a32a3d6490766cca459016c26b05e342b780305c9492739cc7d070c56b350cd4",
+    "Q2": "ff5dcc7763d38310b09d6a5c37037dc90bf3293825b1f185d13d62491be1d39d",
+    "Q3": "e69b3d964c311bf85e3401e34c9b6d25240b10cbf634436ad3c10e099b35f950",
+    "Q4": "65bfa871ab5bfe2efe4edee87032b9dbfa8ff508b4bd0f549180e7534a5ac3b7",
+    "Q5": "f60f775689279f9e7b4e3913914935dbe12a7323b5b897cad0f0335a931fe2d1",
+    "Q6": "8df53ae8c6d87b88040437cdc8b87249aa412ab6516e0d087562461e1d98dcfd"
+   },
+   "ms": {
+    "Q1": [
+     4.3383,
+     4.8663,
+     5.5838,
+     5.1724,
+     5.5405,
+     4.3231,
+     4.2965,
+     5.311,
+     4.3319
+    ],
+    "Q2": [
+     7.5043,
+     7.874,
+     7.2655,
+     8.012,
+     7.2069,
+     7.0252,
+     7.6645,
+     8.2297,
+     7.3709
+    ],
+    "Q3": [
+     4.9434,
+     4.0773,
+     5.8611,
+     5.1809,
+     4.7763,
+     3.6851,
+     5.863,
+     4.2573,
+     4.6106
+    ],
+    "Q4": [
+     6.5859,
+     6.3653,
+     7.0208,
+     6.296,
+     6.9374,
+     6.8298,
+     6.8868,
+     6.526,
+     6.1094
+    ],
+    "Q5": [
+     6.1485,
+     5.4462,
+     5.6849,
+     5.7015,
+     5.6861,
+     5.5009,
+     5.2712,
+     5.5738,
+     6.1725
+    ],
+    "Q6": [
+     25.2583,
+     25.0633,
+     25.8295,
+     24.8645,
+     25.5154,
+     25.5848,
+     24.8078,
+     24.6151,
+     26.424
+    ]
+   },
+   "med": {
+    "Q1": 4.8663,
+    "Q2": 7.5043,
+    "Q3": 4.7763,
+    "Q4": 6.5859,
+    "Q5": 5.6849,
+    "Q6": 25.2583
+   },
+   "diagnostics": {
+    "Q1": {
+     "vm_steps_rounded_down": 360000
+    },
+    "Q2": {
+     "vm_steps_rounded_down": 719200
+    },
+    "Q3": {
+     "vm_steps_rounded_down": 360000
+    },
+    "Q4": {
+     "vm_steps_rounded_down": 642200
+    },
+    "Q5": {
+     "vm_steps_rounded_down": 409700
+    },
+    "Q6": {
+     "vm_steps_rounded_down": 1438900
+    }
+   },
+   "actual_index_bytes": 0
+  },
+  "alarm": [
+   "Q2"
+  ],
+  "qpr": {
+   "risk": null,
+   "reason": "SQLite does not evaluate TiDB QPR"
+  },
+  "after_plan": [
+   {
+    "id": 5,
+    "parent": 0,
+    "notused": 86,
+    "detail": "SEARCH b USING COVERING INDEX i_zone (zone_id=?)"
+   },
+   {
+    "id": 9,
+    "parent": 0,
+    "notused": 63,
+    "detail": "SEARCH o USING INDEX i_buyer_time (buyer_id=?)"
+   }
+  ],
+  "suspects": [
+   "i_shop"
+  ],
+  "options": {
+   "keep": {
+    "indexes": [
+     "i_buyer_time",
+     "i_shop",
+     "i_t",
+     "i_zone"
+    ],
+    "sql": {
+     "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=32",
+     "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=273",
+     "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=109 AND tick>=30053",
+     "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=7",
+     "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=112813",
+     "Q6": "SELECT id,tick FROM orders WHERE tick<119883 ORDER BY tick DESC,id DESC LIMIT 30"
+    },
+    "plans": {
+     "Q1": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 93,
+       "detail": "SEARCH orders USING INDEX i_shop (shop_id=?)"
+      }
+     ],
+     "Q2": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 93,
+       "detail": "SEARCH orders USING INDEX i_shop (shop_id=?)"
+      }
+     ],
+     "Q3": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 50,
+       "detail": "SEARCH orders USING INDEX i_buyer_time (buyer_id=? AND tick>?)"
+      }
+     ],
+     "Q4": [
+      {
+       "id": 5,
+       "parent": 0,
+       "notused": 86,
+       "detail": "SEARCH b USING COVERING INDEX i_zone (zone_id=?)"
+      },
+      {
+       "id": 9,
+       "parent": 0,
+       "notused": 63,
+       "detail": "SEARCH o USING INDEX i_buyer_time (buyer_id=?)"
+      }
+     ],
+     "Q5": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 171,
+       "detail": "SEARCH orders USING INDEX i_t (tick>?)"
+      }
+     ],
+     "Q6": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 158,
+       "detail": "SEARCH orders USING COVERING INDEX i_t (tick<?)"
+      }
+     ]
+    },
+    "checksums": {
+     "Q1": "a32a3d6490766cca459016c26b05e342b780305c9492739cc7d070c56b350cd4",
+     "Q2": "ff5dcc7763d38310b09d6a5c37037dc90bf3293825b1f185d13d62491be1d39d",
+     "Q3": "e69b3d964c311bf85e3401e34c9b6d25240b10cbf634436ad3c10e099b35f950",
+     "Q4": "65bfa871ab5bfe2efe4edee87032b9dbfa8ff508b4bd0f549180e7534a5ac3b7",
+     "Q5": "f60f775689279f9e7b4e3913914935dbe12a7323b5b897cad0f0335a931fe2d1",
+     "Q6": "8df53ae8c6d87b88040437cdc8b87249aa412ab6516e0d087562461e1d98dcfd"
+    },
+    "ms": {
+     "Q1": [
+      0.0218,
+      0.0283,
+      0.0235,
+      0.0329,
+      0.0229,
+      0.0215,
+      0.0576,
+      0.0228,
+      0.027
+     ],
+     "Q2": [
+      10.9232,
+      10.9204,
+      11.107,
+      11.1725,
+      10.3932,
+      11.0662,
+      11.5083,
+      11.007,
+      10.4951
+     ],
+     "Q3": [
+      0.018,
+      0.0211,
+      0.0167,
+      0.2074,
+      0.0186,
+      0.1243,
+      0.0238,
+      0.0537,
+      0.0159
+     ],
+     "Q4": [
+      0.4256,
+      0.5864,
+      0.6495,
+      0.6183,
+      0.4396,
+      0.9033,
+      0.6511,
+      1.1498,
+      0.4175
+     ],
+     "Q5": [
+      0.4276,
+      0.4643,
+      0.4272,
+      0.4566,
+      0.4311,
+      0.4908,
+      0.4854,
+      0.4578,
+      0.4574
+     ],
+     "Q6": [
+      0.0292,
+      0.0357,
+      0.0387,
+      0.0349,
+      0.0294,
+      0.0589,
+      0.0324,
+      0.0351,
+      0.0458
+     ]
+    },
+    "med": {
+     "Q1": 0.0235,
+     "Q2": 11.007,
+     "Q3": 0.0211,
+     "Q4": 0.6183,
+     "Q5": 0.4574,
+     "Q6": 0.0351
+    },
+    "actual_index_bytes": 4362240
+   },
+   "fallback": {
+    "indexes": [],
+    "sql": {
+     "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=32",
+     "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=273",
+     "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=109 AND tick>=30053",
+     "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=7",
+     "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=112813",
+     "Q6": "SELECT id,tick FROM orders WHERE tick<119883 ORDER BY tick DESC,id DESC LIMIT 30"
+    },
+    "plans": {
+     "Q1": [
+      {
+       "id": 3,
+       "parent": 0,
+       "notused": 184,
+       "detail": "SCAN orders"
+      }
+     ],
+     "Q2": [
+      {
+       "id": 3,
+       "parent": 0,
+       "notused": 184,
+       "detail": "SCAN orders"
+      }
+     ],
+     "Q3": [
+      {
+       "id": 3,
+       "parent": 0,
+       "notused": 184,
+       "detail": "SCAN orders"
+      }
+     ],
+     "Q4": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 184,
+       "detail": "SCAN o"
+      },
+      {
+       "id": 7,
+       "parent": 0,
+       "notused": 0,
+       "detail": "BLOOM FILTER ON b (id=?)"
+      },
+      {
+       "id": 15,
+       "parent": 0,
+       "notused": 40,
+       "detail": "SEARCH b USING INTEGER PRIMARY KEY (rowid=?)"
+      }
+     ],
+     "Q5": [
+      {
+       "id": 3,
+       "parent": 0,
+       "notused": 184,
+       "detail": "SCAN orders"
+      }
+     ],
+     "Q6": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 184,
+       "detail": "SCAN orders"
+      },
+      {
+       "id": 18,
+       "parent": 0,
+       "notused": 0,
+       "detail": "USE TEMP B-TREE FOR ORDER BY"
+      }
+     ]
+    },
+    "checksums": {
+     "Q1": "a32a3d6490766cca459016c26b05e342b780305c9492739cc7d070c56b350cd4",
+     "Q2": "ff5dcc7763d38310b09d6a5c37037dc90bf3293825b1f185d13d62491be1d39d",
+     "Q3": "e69b3d964c311bf85e3401e34c9b6d25240b10cbf634436ad3c10e099b35f950",
+     "Q4": "65bfa871ab5bfe2efe4edee87032b9dbfa8ff508b4bd0f549180e7534a5ac3b7",
+     "Q5": "f60f775689279f9e7b4e3913914935dbe12a7323b5b897cad0f0335a931fe2d1",
+     "Q6": "8df53ae8c6d87b88040437cdc8b87249aa412ab6516e0d087562461e1d98dcfd"
+    },
+    "ms": {
+     "Q1": [
+      4.3383,
+      4.8663,
+      5.5838,
+      5.1724,
+      5.5405,
+      4.3231,
+      4.2965,
+      5.311,
+      4.3319
+     ],
+     "Q2": [
+      7.5043,
+      7.874,
+      7.2655,
+      8.012,
+      7.2069,
+      7.0252,
+      7.6645,
+      8.2297,
+      7.3709
+     ],
+     "Q3": [
+      4.9434,
+      4.0773,
+      5.8611,
+      5.1809,
+      4.7763,
+      3.6851,
+      5.863,
+      4.2573,
+      4.6106
+     ],
+     "Q4": [
+      6.5859,
+      6.3653,
+      7.0208,
+      6.296,
+      6.9374,
+      6.8298,
+      6.8868,
+      6.526,
+      6.1094
+     ],
+     "Q5": [
+      6.1485,
+      5.4462,
+      5.6849,
+      5.7015,
+      5.6861,
+      5.5009,
+      5.2712,
+      5.5738,
+      6.1725
+     ],
+     "Q6": [
+      25.2583,
+      25.0633,
+      25.8295,
+      24.8645,
+      25.5154,
+      25.5848,
+      24.8078,
+      24.6151,
+      26.424
+     ]
+    },
+    "med": {
+     "Q1": 4.8663,
+     "Q2": 7.5043,
+     "Q3": 4.7763,
+     "Q4": 6.5859,
+     "Q5": 5.6849,
+     "Q6": 25.2583
+    },
+    "diagnostics": {
+     "Q1": {
+      "vm_steps_rounded_down": 360000
+     },
+     "Q2": {
+      "vm_steps_rounded_down": 719200
+     },
+     "Q3": {
+      "vm_steps_rounded_down": 360000
+     },
+     "Q4": {
+      "vm_steps_rounded_down": 642200
+     },
+     "Q5": {
+      "vm_steps_rounded_down": 409700
+     },
+     "Q6": {
+      "vm_steps_rounded_down": 1438900
+     }
+    },
+    "actual_index_bytes": 0
+   },
+   "remove_i_shop": {
+    "indexes": [
+     "i_buyer_time",
+     "i_t",
+     "i_zone"
+    ],
+    "sql": {
+     "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=32",
+     "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=273",
+     "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=109 AND tick>=30053",
+     "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=7",
+     "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=112813",
+     "Q6": "SELECT id,tick FROM orders WHERE tick<119883 ORDER BY tick DESC,id DESC LIMIT 30"
+    },
+    "plans": {
+     "Q1": [
+      {
+       "id": 3,
+       "parent": 0,
+       "notused": 184,
+       "detail": "SCAN orders"
+      }
+     ],
+     "Q2": [
+      {
+       "id": 3,
+       "parent": 0,
+       "notused": 184,
+       "detail": "SCAN orders"
+      }
+     ],
+     "Q3": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 50,
+       "detail": "SEARCH orders USING INDEX i_buyer_time (buyer_id=? AND tick>?)"
+      }
+     ],
+     "Q4": [
+      {
+       "id": 5,
+       "parent": 0,
+       "notused": 86,
+       "detail": "SEARCH b USING COVERING INDEX i_zone (zone_id=?)"
+      },
+      {
+       "id": 9,
+       "parent": 0,
+       "notused": 63,
+       "detail": "SEARCH o USING INDEX i_buyer_time (buyer_id=?)"
+      }
+     ],
+     "Q5": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 171,
+       "detail": "SEARCH orders USING INDEX i_t (tick>?)"
+      }
+     ],
+     "Q6": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 158,
+       "detail": "SEARCH orders USING COVERING INDEX i_t (tick<?)"
+      }
+     ]
+    },
+    "checksums": {
+     "Q1": "a32a3d6490766cca459016c26b05e342b780305c9492739cc7d070c56b350cd4",
+     "Q2": "ff5dcc7763d38310b09d6a5c37037dc90bf3293825b1f185d13d62491be1d39d",
+     "Q3": "e69b3d964c311bf85e3401e34c9b6d25240b10cbf634436ad3c10e099b35f950",
+     "Q4": "65bfa871ab5bfe2efe4edee87032b9dbfa8ff508b4bd0f549180e7534a5ac3b7",
+     "Q5": "f60f775689279f9e7b4e3913914935dbe12a7323b5b897cad0f0335a931fe2d1",
+     "Q6": "8df53ae8c6d87b88040437cdc8b87249aa412ab6516e0d087562461e1d98dcfd"
+    },
+    "ms": {
+     "Q1": [
+      3.8907,
+      4.6159,
+      4.049,
+      4.2665,
+      4.1719,
+      5.3757,
+      4.2838,
+      4.1128,
+      4.0497
+     ],
+     "Q2": [
+      6.7644,
+      7.7516,
+      8.1089,
+      6.7979,
+      6.6014,
+      6.8165,
+      7.1596,
+      8.1566,
+      6.7708
+     ],
+     "Q3": [
+      0.0184,
+      0.0244,
+      0.0171,
+      0.0199,
+      0.0189,
+      0.0471,
+      0.017,
+      0.0501,
+      0.0185
+     ],
+     "Q4": [
+      0.4288,
+      0.7222,
+      0.6308,
+      0.8777,
+      0.4563,
+      0.6114,
+      0.412,
+      0.6261,
+      0.4126
+     ],
+     "Q5": [
+      0.4295,
+      0.4912,
+      0.441,
+      0.5409,
+      0.4536,
+      0.4617,
+      0.4306,
+      0.4419,
+      0.4545
+     ],
+     "Q6": [
+      0.0287,
+      0.0381,
+      0.0373,
+      0.0287,
+      0.034,
+      0.0325,
+      0.0293,
+      0.0373,
+      0.0545
+     ]
+    },
+    "med": {
+     "Q1": 4.1719,
+     "Q2": 6.8165,
+     "Q3": 0.0189,
+     "Q4": 0.6114,
+     "Q5": 0.4536,
+     "Q6": 0.034
+    },
+    "actual_index_bytes": 3252224
+   },
+   "cover_shop": {
+    "indexes": [
+     "i_buyer_time",
+     "i_cover",
+     "i_t",
+     "i_zone"
+    ],
+    "sql": {
+     "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=32",
+     "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=273",
+     "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=109 AND tick>=30053",
+     "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=7",
+     "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=112813",
+     "Q6": "SELECT id,tick FROM orders WHERE tick<119883 ORDER BY tick DESC,id DESC LIMIT 30"
+    },
+    "plans": {
+     "Q1": [
+      {
+       "id": 3,
+       "parent": 0,
+       "notused": 82,
+       "detail": "SEARCH orders USING COVERING INDEX i_cover (shop_id=?)"
+      }
+     ],
+     "Q2": [
+      {
+       "id": 3,
+       "parent": 0,
+       "notused": 64,
+       "detail": "SEARCH orders USING COVERING INDEX i_cover (shop_id=? AND amount>?)"
+      }
+     ],
+     "Q3": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 50,
+       "detail": "SEARCH orders USING INDEX i_buyer_time (buyer_id=? AND tick>?)"
+      }
+     ],
+     "Q4": [
+      {
+       "id": 5,
+       "parent": 0,
+       "notused": 86,
+       "detail": "SEARCH b USING COVERING INDEX i_zone (zone_id=?)"
+      },
+      {
+       "id": 9,
+       "parent": 0,
+       "notused": 63,
+       "detail": "SEARCH o USING INDEX i_buyer_time (buyer_id=?)"
+      }
+     ],
+     "Q5": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 171,
+       "detail": "SEARCH orders USING INDEX i_t (tick>?)"
+      }
+     ],
+     "Q6": [
+      {
+       "id": 4,
+       "parent": 0,
+       "notused": 158,
+       "detail": "SEARCH orders USING COVERING INDEX i_t (tick<?)"
+      }
+     ]
+    },
+    "checksums": {
+     "Q1": "a32a3d6490766cca459016c26b05e342b780305c9492739cc7d070c56b350cd4",
+     "Q2": "ff5dcc7763d38310b09d6a5c37037dc90bf3293825b1f185d13d62491be1d39d",
+     "Q3": "e69b3d964c311bf85e3401e34c9b6d25240b10cbf634436ad3c10e099b35f950",
+     "Q4": "65bfa871ab5bfe2efe4edee87032b9dbfa8ff508b4bd0f549180e7534a5ac3b7",
+     "Q5": "f60f775689279f9e7b4e3913914935dbe12a7323b5b897cad0f0335a931fe2d1",
+     "Q6": "8df53ae8c6d87b88040437cdc8b87249aa412ab6516e0d087562461e1d98dcfd"
+    },
+    "ms": {
+     "Q1": [
+      0.0123,
+      0.0137,
+      0.0175,
+      0.0161,
+      0.0152,
+      0.0139,
+      0.0476,
+      0.0146,
+      0.014
+     ],
+     "Q2": [
+      4.3513,
+      4.3735,
+      4.5205,
+      4.5443,
+      4.1796,
+      4.0726,
+      4.6213,
+      4.7391,
+      4.1778
+     ],
+     "Q3": [
+      0.0178,
+      0.0236,
+      0.0186,
+      0.0468,
+      0.0196,
+      0.0148,
+      0.0177,
+      0.0391,
+      0.0158
+     ],
+     "Q4": [
+      0.4141,
+      0.6231,
+      0.6096,
+      0.635,
+      0.5104,
+      0.4004,
+      0.4657,
+      0.6769,
+      0.4188
+     ],
+     "Q5": [
+      0.4268,
+      0.5044,
+      0.4501,
+      0.4769,
+      0.7043,
+      0.4383,
+      0.4291,
+      0.4867,
+      0.4639
+     ],
+     "Q6": [
+      0.0283,
+      0.0348,
+      0.0368,
+      0.0348,
+      0.0394,
+      0.0305,
+      0.0315,
+      0.0337,
+      0.0323
+     ]
+    },
+    "med": {
+     "Q1": 0.0146,
+     "Q2": 4.3735,
+     "Q3": 0.0186,
+     "Q4": 0.5104,
+     "Q5": 0.4639,
+     "Q6": 0.0337
+    },
+    "actual_index_bytes": 4771840
+   }
+  },
+  "chosen": {
+   "G": "remove_i_shop",
+   "V": "cover_shop",
+   "E": "cover_shop"
+  },
+  "seconds": 1.1821010999847203
+ },
+ "catalog": {
+  "i_shop": [
+   "orders",
+   [
+    "shop_id"
+   ]
+  ],
+  "i_buyer_time": [
+   "orders",
+   [
+    "buyer_id",
+    "tick"
+   ]
+  ],
+  "i_state_time": [
+   "orders",
+   [
+    "state_id",
+    "tick"
+   ]
+  ],
+  "i_t": [
+   "orders",
+   [
+    "tick"
+   ]
+  ],
+  "i_zone": [
+   "buyers",
+   [
+    "zone_id"
+   ]
+  ],
+  "i_buyer": [
+   "orders",
+   [
+    "buyer_id"
+   ]
+  ],
+  "i_state": [
+   "orders",
+   [
+    "state_id"
+   ]
+  ],
+  "i_cover": [
+   "orders",
+   [
+    "shop_id",
+    "amount"
+   ]
+  ]
+ },
+ "test": {
+  "G": {
+   "indexes": [
+    "i_buyer_time",
+    "i_t",
+    "i_zone"
+   ],
+   "sql": {
+    "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=41",
+    "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=346",
+    "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=113 AND tick>=30106",
+    "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=8",
+    "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=112826",
+    "Q6": "SELECT id,tick FROM orders WHERE tick<119866 ORDER BY tick DESC,id DESC LIMIT 30"
+   },
+   "plans": {
+    "Q1": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 184,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q2": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 184,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q3": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 50,
+      "detail": "SEARCH orders USING INDEX i_buyer_time (buyer_id=? AND tick>?)"
+     }
+    ],
+    "Q4": [
+     {
+      "id": 5,
+      "parent": 0,
+      "notused": 86,
+      "detail": "SEARCH b USING COVERING INDEX i_zone (zone_id=?)"
+     },
+     {
+      "id": 9,
+      "parent": 0,
+      "notused": 63,
+      "detail": "SEARCH o USING INDEX i_buyer_time (buyer_id=?)"
+     }
+    ],
+    "Q5": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 171,
+      "detail": "SEARCH orders USING INDEX i_t (tick>?)"
+     }
+    ],
+    "Q6": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 158,
+      "detail": "SEARCH orders USING COVERING INDEX i_t (tick<?)"
+     }
+    ]
+   },
+   "checksums": {
+    "Q1": "8d411be7bfbc030f946afa16e04337086301d66bea174cc35b440e5de117ed77",
+    "Q2": "97698c498621c311755c1002a3defd8afc8b2b2a79faa016d644e70ac101da9d",
+    "Q3": "37d1503bc13472c2b1805c0bff4634dd60bd84177c995d9135aa1b4d886b2b79",
+    "Q4": "17a4dd3d694d180b356122ab909ff50fcffddee6003b501d046ee3b95bbdad17",
+    "Q5": "84b362838627793ce23cc39a0cd8827256e434c4ca89e96088126af1c04b19d8",
+    "Q6": "83d5f1865a67d62761fb19447144889358546d0aa7b07ccd529e583aabfd41c7"
+   },
+   "ms": {
+    "Q1": [
+     4.9225,
+     5.0471,
+     3.9063,
+     4.7765,
+     4.0171,
+     4.1798,
+     4.1383,
+     5.0857,
+     3.8657,
+     4.3443,
+     3.7502,
+     3.922,
+     4.6779,
+     4.7325,
+     5.9738,
+     4.2672,
+     4.3256,
+     4.393,
+     4.4205,
+     3.944,
+     4.2993
+    ],
+    "Q2": [
+     6.809,
+     6.9751,
+     7.824,
+     6.7577,
+     7.7904,
+     7.204,
+     6.9546,
+     7.3881,
+     7.3753,
+     7.6369,
+     7.9896,
+     7.1334,
+     7.2377,
+     8.2052,
+     7.6727,
+     8.6352,
+     9.0863,
+     8.26,
+     7.1751,
+     7.906,
+     8.5761
+    ],
+    "Q3": [
+     0.0171,
+     0.0173,
+     0.0181,
+     0.0191,
+     0.0214,
+     0.0257,
+     0.2572,
+     0.0209,
+     0.0302,
+     0.0243,
+     0.0168,
+     0.0235,
+     0.033,
+     0.0544,
+     0.1437,
+     0.0266,
+     0.0226,
+     0.0423,
+     0.0174,
+     0.0341,
+     0.0167
+    ],
+    "Q4": [
+     0.6599,
+     0.7189,
+     0.4519,
+     0.5438,
+     0.6267,
+     0.444,
+     0.4762,
+     0.7961,
+     0.9693,
+     0.5556,
+     0.4009,
+     0.6292,
+     0.9961,
+     0.8751,
+     1.61,
+     0.6427,
+     0.534,
+     0.5453,
+     0.526,
+     0.6093,
+     0.4833
+    ],
+    "Q5": [
+     0.4459,
+     0.4158,
+     0.489,
+     0.4329,
+     0.4394,
+     0.4415,
+     0.4748,
+     0.4234,
+     0.432,
+     0.4727,
+     0.4259,
+     0.617,
+     0.4692,
+     0.4733,
+     0.4952,
+     0.5173,
+     0.5181,
+     0.5072,
+     0.5434,
+     0.4345,
+     0.4844
+    ],
+    "Q6": [
+     0.0317,
+     0.0442,
+     0.0304,
+     0.033,
+     0.0394,
+     0.0506,
+     0.0581,
+     0.0422,
+     0.034,
+     0.033,
+     0.0295,
+     0.0352,
+     0.0442,
+     0.0345,
+     0.0547,
+     0.0293,
+     0.0407,
+     0.0343,
+     0.0293,
+     0.0355,
+     0.034
+    ]
+   },
+   "med": {
+    "Q1": 4.3256,
+    "Q2": 7.6369,
+    "Q3": 0.0235,
+    "Q4": 0.6093,
+    "Q5": 0.4727,
+    "Q6": 0.0345
+   },
+   "diagnostics": {
+    "Q1": {
+     "vm_steps_rounded_down": 360000
+    },
+    "Q2": {
+     "vm_steps_rounded_down": 718900
+    },
+    "Q3": {
+     "vm_steps_rounded_down": 0
+    },
+    "Q4": {
+     "vm_steps_rounded_down": 6300
+    },
+    "Q5": {
+     "vm_steps_rounded_down": 30100
+    },
+    "Q6": {
+     "vm_steps_rounded_down": 100
+    }
+   },
+   "actual_index_bytes": 3252224
+  },
+  "D": {
+   "indexes": [
+    "i_buyer_time",
+    "i_shop",
+    "i_t",
+    "i_zone"
+   ],
+   "sql": {
+    "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=41",
+    "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=346",
+    "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=113 AND tick>=30106",
+    "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=8",
+    "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=112826",
+    "Q6": "SELECT id,tick FROM orders WHERE tick<119866 ORDER BY tick DESC,id DESC LIMIT 30"
+   },
+   "plans": {
+    "Q1": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 93,
+      "detail": "SEARCH orders USING INDEX i_shop (shop_id=?)"
+     }
+    ],
+    "Q2": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 93,
+      "detail": "SEARCH orders USING INDEX i_shop (shop_id=?)"
+     }
+    ],
+    "Q3": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 50,
+      "detail": "SEARCH orders USING INDEX i_buyer_time (buyer_id=? AND tick>?)"
+     }
+    ],
+    "Q4": [
+     {
+      "id": 5,
+      "parent": 0,
+      "notused": 86,
+      "detail": "SEARCH b USING COVERING INDEX i_zone (zone_id=?)"
+     },
+     {
+      "id": 9,
+      "parent": 0,
+      "notused": 63,
+      "detail": "SEARCH o USING INDEX i_buyer_time (buyer_id=?)"
+     }
+    ],
+    "Q5": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 171,
+      "detail": "SEARCH orders USING INDEX i_t (tick>?)"
+     }
+    ],
+    "Q6": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 158,
+      "detail": "SEARCH orders USING COVERING INDEX i_t (tick<?)"
+     }
+    ]
+   },
+   "checksums": {
+    "Q1": "8d411be7bfbc030f946afa16e04337086301d66bea174cc35b440e5de117ed77",
+    "Q2": "97698c498621c311755c1002a3defd8afc8b2b2a79faa016d644e70ac101da9d",
+    "Q3": "37d1503bc13472c2b1805c0bff4634dd60bd84177c995d9135aa1b4d886b2b79",
+    "Q4": "17a4dd3d694d180b356122ab909ff50fcffddee6003b501d046ee3b95bbdad17",
+    "Q5": "84b362838627793ce23cc39a0cd8827256e434c4ca89e96088126af1c04b19d8",
+    "Q6": "83d5f1865a67d62761fb19447144889358546d0aa7b07ccd529e583aabfd41c7"
+   },
+   "ms": {
+    "Q1": [
+     0.04,
+     0.0276,
+     0.0212,
+     0.0339,
+     0.0248,
+     0.0293,
+     0.0653,
+     0.0327,
+     0.0294,
+     0.0338,
+     0.0214,
+     0.0263,
+     0.0582,
+     0.0304,
+     0.0298,
+     0.0256,
+     0.0193,
+     0.0331,
+     0.0288,
+     0.0227,
+     0.0328
+    ],
+    "Q2": [
+     10.579,
+     11.5515,
+     11.8639,
+     10.6842,
+     10.9821,
+     11.1249,
+     10.9556,
+     10.3625,
+     11.0728,
+     11.1538,
+     11.1462,
+     10.7503,
+     11.072,
+     11.2254,
+     10.7304,
+     11.2955,
+     11.8846,
+     11.0478,
+     10.9146,
+     10.7347,
+     11.5536
+    ],
+    "Q3": [
+     0.0175,
+     0.0164,
+     0.018,
+     0.0299,
+     0.0176,
+     0.0255,
+     0.017,
+     0.017,
+     0.0454,
+     0.0193,
+     0.0166,
+     0.0186,
+     0.0213,
+     0.0481,
+     0.0173,
+     0.0309,
+     0.0175,
+     0.0481,
+     0.0181,
+     0.0257,
+     0.0161
+    ],
+    "Q4": [
+     0.671,
+     0.6301,
+     0.4268,
+     0.5863,
+     0.6631,
+     0.582,
+     0.9355,
+     0.4206,
+     0.701,
+     0.6317,
+     0.4172,
+     0.9426,
+     1.1969,
+     0.6217,
+     0.5132,
+     0.627,
+     0.4146,
+     0.6272,
+     0.6453,
+     0.6083,
+     0.6275
+    ],
+    "Q5": [
+     0.4468,
+     0.4195,
+     0.484,
+     0.4812,
+     0.4597,
+     0.5029,
+     0.5111,
+     0.4181,
+     0.4768,
+     0.4776,
+     0.4281,
+     0.4687,
+     0.4207,
+     0.4696,
+     0.5006,
+     0.4531,
+     0.493,
+     0.4241,
+     0.5055,
+     0.4364,
+     0.4849
+    ],
+    "Q6": [
+     0.0324,
+     0.0343,
+     0.0283,
+     0.0509,
+     0.0352,
+     0.0589,
+     0.0316,
+     0.0282,
+     0.0351,
+     0.034,
+     0.0288,
+     0.0471,
+     0.0348,
+     0.0336,
+     0.0608,
+     0.0297,
+     0.0304,
+     0.0359,
+     0.0305,
+     0.0348,
+     0.0419
+    ]
+   },
+   "med": {
+    "Q1": 0.0294,
+    "Q2": 11.072,
+    "Q3": 0.0181,
+    "Q4": 0.6272,
+    "Q5": 0.4696,
+    "Q6": 0.0343
+   },
+   "diagnostics": {
+    "Q1": {
+     "vm_steps_rounded_down": 100
+    },
+    "Q2": {
+     "vm_steps_rounded_down": 628800
+    },
+    "Q3": {
+     "vm_steps_rounded_down": 0
+    },
+    "Q4": {
+     "vm_steps_rounded_down": 6300
+    },
+    "Q5": {
+     "vm_steps_rounded_down": 30100
+    },
+    "Q6": {
+     "vm_steps_rounded_down": 100
+    }
+   },
+   "actual_index_bytes": 4362240
+  },
+  "B": {
+   "indexes": [
+    "i_buyer",
+    "i_shop",
+    "i_state",
+    "i_zone"
+   ],
+   "sql": {
+    "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=41",
+    "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=346",
+    "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=113 AND tick>=30106",
+    "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=8",
+    "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=112826",
+    "Q6": "SELECT id,tick FROM orders WHERE tick<119866 ORDER BY tick DESC,id DESC LIMIT 30"
+   },
+   "plans": {
+    "Q1": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 93,
+      "detail": "SEARCH orders USING INDEX i_shop (shop_id=?)"
+     }
+    ],
+    "Q2": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 93,
+      "detail": "SEARCH orders USING INDEX i_shop (shop_id=?)"
+     }
+    ],
+    "Q3": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 62,
+      "detail": "SEARCH orders USING INDEX i_buyer (buyer_id=?)"
+     }
+    ],
+    "Q4": [
+     {
+      "id": 5,
+      "parent": 0,
+      "notused": 86,
+      "detail": "SEARCH b USING COVERING INDEX i_zone (zone_id=?)"
+     },
+     {
+      "id": 9,
+      "parent": 0,
+      "notused": 62,
+      "detail": "SEARCH o USING INDEX i_buyer (buyer_id=?)"
+     }
+    ],
+    "Q5": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 168,
+      "detail": "SEARCH orders USING INDEX i_state (state_id=?)"
+     }
+    ],
+    "Q6": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 184,
+      "detail": "SCAN orders"
+     },
+     {
+      "id": 18,
+      "parent": 0,
+      "notused": 0,
+      "detail": "USE TEMP B-TREE FOR ORDER BY"
+     }
+    ]
+   },
+   "checksums": {
+    "Q1": "8d411be7bfbc030f946afa16e04337086301d66bea174cc35b440e5de117ed77",
+    "Q2": "97698c498621c311755c1002a3defd8afc8b2b2a79faa016d644e70ac101da9d",
+    "Q3": "37d1503bc13472c2b1805c0bff4634dd60bd84177c995d9135aa1b4d886b2b79",
+    "Q4": "17a4dd3d694d180b356122ab909ff50fcffddee6003b501d046ee3b95bbdad17",
+    "Q5": "84b362838627793ce23cc39a0cd8827256e434c4ca89e96088126af1c04b19d8",
+    "Q6": "83d5f1865a67d62761fb19447144889358546d0aa7b07ccd529e583aabfd41c7"
+   },
+   "ms": {
+    "Q1": [
+     0.0612,
+     0.0268,
+     0.0611,
+     0.0299,
+     0.0277,
+     0.0321,
+     0.0718,
+     0.0601,
+     0.0619,
+     0.0328,
+     0.0247,
+     0.026,
+     0.0313,
+     0.0601,
+     0.0223,
+     0.0249,
+     0.0185,
+     0.0384,
+     0.1016,
+     0.0291,
+     0.0623
+    ],
+    "Q2": [
+     11.3345,
+     11.9408,
+     11.0284,
+     11.2953,
+     11.1096,
+     10.9557,
+     10.8854,
+     11.8905,
+     10.8318,
+     11.3961,
+     10.6823,
+     11.8229,
+     11.4077,
+     11.1431,
+     12.0783,
+     11.1609,
+     10.9859,
+     10.6644,
+     10.5014,
+     11.5738,
+     11.8058
+    ],
+    "Q3": [
+     0.0487,
+     0.054,
+     0.023,
+     0.0577,
+     0.0543,
+     0.0536,
+     0.0381,
+     0.0361,
+     0.0827,
+     0.0216,
+     0.0557,
+     0.0537,
+     0.0199,
+     0.0399,
+     0.0176,
+     0.0804,
+     0.0671,
+     0.0539,
+     0.1357,
+     0.0725,
+     0.0243
+    ],
+    "Q4": [
+     0.6477,
+     0.6011,
+     0.6716,
+     0.517,
+     0.6627,
+     0.9457,
+     1.2053,
+     0.7814,
+     0.6201,
+     0.503,
+     0.5695,
+     0.6248,
+     1.1916,
+     0.6243,
+     0.4029,
+     0.5578,
+     0.6819,
+     0.5802,
+     0.9448,
+     1.2656,
+     0.6503
+    ],
+    "Q5": [
+     4.8888,
+     4.1843,
+     4.249,
+     4.2693,
+     4.603,
+     5.1504,
+     4.5636,
+     4.2051,
+     4.5124,
+     4.2767,
+     4.2241,
+     4.9075,
+     4.4373,
+     4.2092,
+     4.0122,
+     4.8451,
+     4.8288,
+     4.2747,
+     4.3649,
+     4.4029,
+     4.2611
+    ],
+    "Q6": [
+     25.2438,
+     25.3572,
+     25.0861,
+     25.7566,
+     24.7054,
+     25.6262,
+     24.6113,
+     25.8525,
+     25.3247,
+     25.1476,
+     25.9431,
+     26.3354,
+     24.8161,
+     25.2414,
+     25.2223,
+     25.2596,
+     25.4733,
+     25.1451,
+     25.7065,
+     24.8566,
+     25.7751
+    ]
+   },
+   "med": {
+    "Q1": 0.0321,
+    "Q2": 11.1609,
+    "Q3": 0.0537,
+    "Q4": 0.6477,
+    "Q5": 4.3649,
+    "Q6": 25.2596
+   },
+   "diagnostics": {
+    "Q1": {
+     "vm_steps_rounded_down": 100
+    },
+    "Q2": {
+     "vm_steps_rounded_down": 628800
+    },
+    "Q3": {
+     "vm_steps_rounded_down": 0
+    },
+    "Q4": {
+     "vm_steps_rounded_down": 6300
+    },
+    "Q5": {
+     "vm_steps_rounded_down": 121000
+    },
+    "Q6": {
+     "vm_steps_rounded_down": 1438800
+    }
+   },
+   "actual_index_bytes": 3678208
+  },
+  "F": {
+   "indexes": [
+    "i_buyer_time",
+    "i_cover",
+    "i_t",
+    "i_zone"
+   ],
+   "sql": {
+    "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=41",
+    "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=346",
+    "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=113 AND tick>=30106",
+    "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=8",
+    "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=112826",
+    "Q6": "SELECT id,tick FROM orders WHERE tick<119866 ORDER BY tick DESC,id DESC LIMIT 30"
+   },
+   "plans": {
+    "Q1": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 82,
+      "detail": "SEARCH orders USING COVERING INDEX i_cover (shop_id=?)"
+     }
+    ],
+    "Q2": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 64,
+      "detail": "SEARCH orders USING COVERING INDEX i_cover (shop_id=? AND amount>?)"
+     }
+    ],
+    "Q3": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 50,
+      "detail": "SEARCH orders USING INDEX i_buyer_time (buyer_id=? AND tick>?)"
+     }
+    ],
+    "Q4": [
+     {
+      "id": 5,
+      "parent": 0,
+      "notused": 86,
+      "detail": "SEARCH b USING COVERING INDEX i_zone (zone_id=?)"
+     },
+     {
+      "id": 9,
+      "parent": 0,
+      "notused": 63,
+      "detail": "SEARCH o USING INDEX i_buyer_time (buyer_id=?)"
+     }
+    ],
+    "Q5": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 171,
+      "detail": "SEARCH orders USING INDEX i_t (tick>?)"
+     }
+    ],
+    "Q6": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 158,
+      "detail": "SEARCH orders USING COVERING INDEX i_t (tick<?)"
+     }
+    ]
+   },
+   "checksums": {
+    "Q1": "8d411be7bfbc030f946afa16e04337086301d66bea174cc35b440e5de117ed77",
+    "Q2": "97698c498621c311755c1002a3defd8afc8b2b2a79faa016d644e70ac101da9d",
+    "Q3": "37d1503bc13472c2b1805c0bff4634dd60bd84177c995d9135aa1b4d886b2b79",
+    "Q4": "17a4dd3d694d180b356122ab909ff50fcffddee6003b501d046ee3b95bbdad17",
+    "Q5": "84b362838627793ce23cc39a0cd8827256e434c4ca89e96088126af1c04b19d8",
+    "Q6": "83d5f1865a67d62761fb19447144889358546d0aa7b07ccd529e583aabfd41c7"
+   },
+   "ms": {
+    "Q1": [
+     0.0156,
+     0.0181,
+     0.0152,
+     0.0166,
+     0.017,
+     0.0124,
+     0.0139,
+     0.0281,
+     0.0135,
+     0.0124,
+     0.0209,
+     0.0156,
+     0.014,
+     0.0158,
+     0.0145,
+     0.0144,
+     0.0118,
+     0.0313,
+     0.0121,
+     0.0165,
+     0.0144
+    ],
+    "Q2": [
+     4.2581,
+     4.6535,
+     4.2613,
+     4.0937,
+     4.3876,
+     4.1683,
+     3.9357,
+     4.5341,
+     4.1342,
+     3.9099,
+     4.3553,
+     4.1303,
+     4.0521,
+     4.4675,
+     4.153,
+     3.9462,
+     4.623,
+     4.1345,
+     4.2011,
+     5.106,
+     4.2058
+    ],
+    "Q3": [
+     0.0201,
+     0.0177,
+     0.0201,
+     0.025,
+     0.018,
+     0.0182,
+     0.0146,
+     0.0488,
+     0.0175,
+     0.0137,
+     0.0185,
+     0.0174,
+     0.0142,
+     0.0423,
+     0.0168,
+     0.0176,
+     0.0169,
+     0.0172,
+     0.0163,
+     0.0531,
+     0.0169
+    ],
+    "Q4": [
+     0.4191,
+     0.6603,
+     0.431,
+     0.4529,
+     0.6313,
+     0.4166,
+     0.4249,
+     0.8031,
+     0.6409,
+     0.438,
+     0.7287,
+     0.5883,
+     0.4451,
+     0.6242,
+     0.4171,
+     0.4393,
+     0.3983,
+     1.0371,
+     0.4204,
+     0.6523,
+     0.4281
+    ],
+    "Q5": [
+     0.468,
+     0.5655,
+     0.4799,
+     0.5502,
+     0.4438,
+     0.4402,
+     0.4236,
+     0.8923,
+     0.4576,
+     0.4186,
+     0.6328,
+     0.4693,
+     0.4185,
+     0.4874,
+     0.4359,
+     0.4267,
+     0.6772,
+     0.4645,
+     0.4764,
+     0.4546,
+     0.4214
+    ],
+    "Q6": [
+     0.0332,
+     0.0348,
+     0.0281,
+     0.0561,
+     0.0328,
+     0.0341,
+     0.0283,
+     0.0296,
+     0.0345,
+     0.3184,
+     0.0324,
+     0.0328,
+     0.0293,
+     0.034,
+     0.0311,
+     0.0278,
+     0.0284,
+     0.0339,
+     0.0294,
+     0.037,
+     0.0369
+    ]
+   },
+   "med": {
+    "Q1": 0.0152,
+    "Q2": 4.2011,
+    "Q3": 0.0176,
+    "Q4": 0.4451,
+    "Q5": 0.4645,
+    "Q6": 0.0328
+   },
+   "diagnostics": {
+    "Q1": {
+     "vm_steps_rounded_down": 100
+    },
+    "Q2": {
+     "vm_steps_rounded_down": 358100
+    },
+    "Q3": {
+     "vm_steps_rounded_down": 0
+    },
+    "Q4": {
+     "vm_steps_rounded_down": 6300
+    },
+    "Q5": {
+     "vm_steps_rounded_down": 30100
+    },
+    "Q6": {
+     "vm_steps_rounded_down": 100
+    }
+   },
+   "actual_index_bytes": 4771840
+  },
+  "A": {
+   "indexes": [],
+   "sql": {
+    "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=41",
+    "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=346",
+    "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=113 AND tick>=30106",
+    "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=8",
+    "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=112826",
+    "Q6": "SELECT id,tick FROM orders WHERE tick<119866 ORDER BY tick DESC,id DESC LIMIT 30"
+   },
+   "plans": {
+    "Q1": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 184,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q2": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 184,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q3": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 184,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q4": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 184,
+      "detail": "SCAN o"
+     },
+     {
+      "id": 7,
+      "parent": 0,
+      "notused": 0,
+      "detail": "BLOOM FILTER ON b (id=?)"
+     },
+     {
+      "id": 15,
+      "parent": 0,
+      "notused": 40,
+      "detail": "SEARCH b USING INTEGER PRIMARY KEY (rowid=?)"
+     }
+    ],
+    "Q5": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 184,
+      "detail": "SCAN orders"
+     }
+    ],
+    "Q6": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 184,
+      "detail": "SCAN orders"
+     },
+     {
+      "id": 18,
+      "parent": 0,
+      "notused": 0,
+      "detail": "USE TEMP B-TREE FOR ORDER BY"
+     }
+    ]
+   },
+   "checksums": {
+    "Q1": "8d411be7bfbc030f946afa16e04337086301d66bea174cc35b440e5de117ed77",
+    "Q2": "97698c498621c311755c1002a3defd8afc8b2b2a79faa016d644e70ac101da9d",
+    "Q3": "37d1503bc13472c2b1805c0bff4634dd60bd84177c995d9135aa1b4d886b2b79",
+    "Q4": "17a4dd3d694d180b356122ab909ff50fcffddee6003b501d046ee3b95bbdad17",
+    "Q5": "84b362838627793ce23cc39a0cd8827256e434c4ca89e96088126af1c04b19d8",
+    "Q6": "83d5f1865a67d62761fb19447144889358546d0aa7b07ccd529e583aabfd41c7"
+   },
+   "ms": {
+    "Q1": [
+     4.6071,
+     3.9457,
+     4.5923,
+     3.7354,
+     5.3196,
+     4.3387,
+     5.8796,
+     4.4545,
+     4.6093,
+     4.8772,
+     4.5806,
+     4.0683,
+     6.2891,
+     4.4127,
+     4.2331,
+     4.3614,
+     3.7631,
+     4.3789,
+     5.3785,
+     4.3925,
+     4.5484
+    ],
+    "Q2": [
+     7.4708,
+     7.8913,
+     7.7741,
+     7.3555,
+     7.1976,
+     7.1369,
+     6.6599,
+     8.3631,
+     7.3813,
+     7.3088,
+     8.8653,
+     7.5156,
+     7.3268,
+     7.5238,
+     7.4241,
+     7.9958,
+     8.4732,
+     7.7599,
+     8.2955,
+     7.3139,
+     7.3027
+    ],
+    "Q3": [
+     4.3269,
+     4.4184,
+     4.5961,
+     4.4313,
+     5.0356,
+     5.7785,
+     5.5234,
+     3.9017,
+     4.7144,
+     4.413,
+     4.3563,
+     4.3758,
+     4.9621,
+     4.2944,
+     4.889,
+     4.4474,
+     4.3895,
+     4.3198,
+     5.147,
+     4.2707,
+     4.3362
+    ],
+    "Q4": [
+     7.3975,
+     7.0956,
+     6.9179,
+     6.6248,
+     6.3454,
+     6.3998,
+     8.4553,
+     6.4517,
+     9.4047,
+     6.9664,
+     7.5717,
+     6.7937,
+     6.8548,
+     7.6188,
+     6.3959,
+     6.4329,
+     7.0738,
+     6.3804,
+     6.6108,
+     7.2454,
+     6.9274
+    ],
+    "Q5": [
+     6.5662,
+     5.0228,
+     5.5659,
+     6.803,
+     6.1045,
+     5.4843,
+     9.1446,
+     5.826,
+     6.1384,
+     6.2354,
+     6.5255,
+     6.0694,
+     7.3292,
+     5.2651,
+     5.7911,
+     6.1325,
+     5.2904,
+     6.0312,
+     5.5658,
+     5.2058,
+     4.9268
+    ],
+    "Q6": [
+     25.1518,
+     25.7789,
+     24.9564,
+     25.934,
+     26.0946,
+     25.2189,
+     30.6136,
+     26.6524,
+     25.0072,
+     25.4177,
+     25.2267,
+     25.2479,
+     24.9416,
+     25.4078,
+     25.2549,
+     25.1767,
+     26.1596,
+     25.4451,
+     24.774,
+     26.3898,
+     25.3034
+    ]
+   },
+   "med": {
+    "Q1": 4.4545,
+    "Q2": 7.4708,
+    "Q3": 4.4184,
+    "Q4": 6.9179,
+    "Q5": 6.0312,
+    "Q6": 25.3034
+   },
+   "diagnostics": {
+    "Q1": {
+     "vm_steps_rounded_down": 360000
+    },
+    "Q2": {
+     "vm_steps_rounded_down": 718900
+    },
+    "Q3": {
+     "vm_steps_rounded_down": 360000
+    },
+    "Q4": {
+     "vm_steps_rounded_down": 642100
+    },
+    "Q5": {
+     "vm_steps_rounded_down": 409200
+    },
+    "Q6": {
+     "vm_steps_rounded_down": 1438800
+    }
+   },
+   "actual_index_bytes": 0
+  },
+  "E": {
+   "indexes": [
+    "i_buyer_time",
+    "i_cover",
+    "i_t",
+    "i_zone"
+   ],
+   "sql": {
+    "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=41",
+    "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=346",
+    "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=113 AND tick>=30106",
+    "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=8",
+    "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=112826",
+    "Q6": "SELECT id,tick FROM orders WHERE tick<119866 ORDER BY tick DESC,id DESC LIMIT 30"
+   },
+   "plans": {
+    "Q1": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 82,
+      "detail": "SEARCH orders USING COVERING INDEX i_cover (shop_id=?)"
+     }
+    ],
+    "Q2": [
+     {
+      "id": 3,
+      "parent": 0,
+      "notused": 64,
+      "detail": "SEARCH orders USING COVERING INDEX i_cover (shop_id=? AND amount>?)"
+     }
+    ],
+    "Q3": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 50,
+      "detail": "SEARCH orders USING INDEX i_buyer_time (buyer_id=? AND tick>?)"
+     }
+    ],
+    "Q4": [
+     {
+      "id": 5,
+      "parent": 0,
+      "notused": 86,
+      "detail": "SEARCH b USING COVERING INDEX i_zone (zone_id=?)"
+     },
+     {
+      "id": 9,
+      "parent": 0,
+      "notused": 63,
+      "detail": "SEARCH o USING INDEX i_buyer_time (buyer_id=?)"
+     }
+    ],
+    "Q5": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 171,
+      "detail": "SEARCH orders USING INDEX i_t (tick>?)"
+     }
+    ],
+    "Q6": [
+     {
+      "id": 4,
+      "parent": 0,
+      "notused": 158,
+      "detail": "SEARCH orders USING COVERING INDEX i_t (tick<?)"
+     }
+    ]
+   },
+   "checksums": {
+    "Q1": "8d411be7bfbc030f946afa16e04337086301d66bea174cc35b440e5de117ed77",
+    "Q2": "97698c498621c311755c1002a3defd8afc8b2b2a79faa016d644e70ac101da9d",
+    "Q3": "37d1503bc13472c2b1805c0bff4634dd60bd84177c995d9135aa1b4d886b2b79",
+    "Q4": "17a4dd3d694d180b356122ab909ff50fcffddee6003b501d046ee3b95bbdad17",
+    "Q5": "84b362838627793ce23cc39a0cd8827256e434c4ca89e96088126af1c04b19d8",
+    "Q6": "83d5f1865a67d62761fb19447144889358546d0aa7b07ccd529e583aabfd41c7"
+   },
+   "ms": {
+    "Q1": [
+     0.0172,
+     0.024,
+     0.0146,
+     0.0143,
+     0.0185,
+     0.0143,
+     0.0199,
+     0.0127,
+     0.013,
+     0.0183,
+     0.0147,
+     0.0143,
+     0.0157,
+     0.0154,
+     0.0138,
+     0.1473,
+     0.0159,
+     0.0158,
+     0.0135,
+     0.0145,
+     0.0292
+    ],
+    "Q2": [
+     5.3849,
+     4.5075,
+     4.1947,
+     4.6954,
+     4.5465,
+     4.3425,
+     4.8039,
+     4.2441,
+     3.9523,
+     4.652,
+     4.1985,
+     4.0967,
+     4.4453,
+     4.1326,
+     4.137,
+     5.704,
+     4.3139,
+     4.6403,
+     4.3416,
+     4.1176,
+     4.1615
+    ],
+    "Q3": [
+     0.1463,
+     0.0197,
+     0.0205,
+     0.0319,
+     0.019,
+     0.0233,
+     0.017,
+     0.0165,
+     0.0152,
+     0.0214,
+     0.017,
+     0.0163,
+     0.1935,
+     0.0248,
+     0.0162,
+     0.0243,
+     0.055,
+     0.0541,
+     0.019,
+     0.0191,
+     0.0156
+    ],
+    "Q4": [
+     0.5175,
+     0.897,
+     0.5727,
+     0.5524,
+     0.7086,
+     0.429,
+     1.2241,
+     0.4339,
+     0.4025,
+     1.2065,
+     0.4187,
+     0.4081,
+     0.4522,
+     0.6344,
+     0.4027,
+     1.5829,
+     0.8705,
+     0.6092,
+     0.8192,
+     0.6245,
+     0.6147
+    ],
+    "Q5": [
+     1.0525,
+     0.5323,
+     0.4688,
+     0.5695,
+     0.6371,
+     0.4475,
+     0.4499,
+     0.4176,
+     0.4168,
+     0.5093,
+     0.4391,
+     0.4501,
+     0.4273,
+     0.4654,
+     0.4392,
+     0.5754,
+     0.4919,
+     0.4286,
+     0.4871,
+     0.4514,
+     0.5078
+    ],
+    "Q6": [
+     0.0737,
+     0.0363,
+     0.0272,
+     0.0468,
+     0.0342,
+     0.0464,
+     0.034,
+     0.0288,
+     0.0299,
+     0.0393,
+     0.0291,
+     0.0289,
+     0.0334,
+     0.0343,
+     0.0475,
+     0.0308,
+     0.0905,
+     0.0383,
+     0.0335,
+     0.0344,
+     0.0408
+    ]
+   },
+   "med": {
+    "Q1": 0.0154,
+    "Q2": 4.3416,
+    "Q3": 0.0197,
+    "Q4": 0.6092,
+    "Q5": 0.4654,
+    "Q6": 0.0343
+   },
+   "diagnostics": {
+    "Q1": {
+     "vm_steps_rounded_down": 100
+    },
+    "Q2": {
+     "vm_steps_rounded_down": 358100
+    },
+    "Q3": {
+     "vm_steps_rounded_down": 0
+    },
+    "Q4": {
+     "vm_steps_rounded_down": 6300
+    },
+    "Q5": {
+     "vm_steps_rounded_down": 30100
+    },
+    "Q6": {
+     "vm_steps_rounded_down": 100
+    }
+   },
+   "actual_index_bytes": 4771840
+  }
+ },
+ "ddl": [
+  {
+   "old": [],
+   "new": [],
+   "ddl_analyze_s": 4.200031980872154e-06
+  },
+  {
+   "old": [],
+   "new": [
+    "i_buyer_time",
+    "i_shop",
+    "i_t",
+    "i_zone"
+   ],
+   "ddl_analyze_s": 0.13595580001128837
+  },
+  {
+   "old": [
+    "i_buyer_time",
+    "i_shop",
+    "i_t",
+    "i_zone"
+   ],
+   "new": [
+    "i_buyer_time",
+    "i_t",
+    "i_zone"
+   ],
+   "ddl_analyze_s": 0.014694900019094348
+  },
+  {
+   "old": [
+    "i_buyer_time",
+    "i_t",
+    "i_zone"
+   ],
+   "new": [
+    "i_buyer_time",
+    "i_cover",
+    "i_t",
+    "i_zone"
+   ],
+   "ddl_analyze_s": 0.08699380001053214
+  },
+  {
+   "old": [
+    "i_buyer_time",
+    "i_cover",
+    "i_t",
+    "i_zone"
+   ],
+   "new": [],
+   "ddl_analyze_s": 0.0020537000382319093
+  },
+  {
+   "old": [],
+   "new": [
+    "i_buyer_time",
+    "i_t",
+    "i_zone"
+   ],
+   "ddl_analyze_s": 0.09531270002480596
+  },
+  {
+   "old": [
+    "i_buyer_time",
+    "i_t",
+    "i_zone"
+   ],
+   "new": [
+    "i_buyer_time",
+    "i_shop",
+    "i_t",
+    "i_zone"
+   ],
+   "ddl_analyze_s": 0.05443670001113787
+  },
+  {
+   "old": [
+    "i_buyer_time",
+    "i_shop",
+    "i_t",
+    "i_zone"
+   ],
+   "new": [
+    "i_buyer",
+    "i_shop",
+    "i_state",
+    "i_zone"
+   ],
+   "ddl_analyze_s": 0.09676050004782155
+  },
+  {
+   "old": [
+    "i_buyer",
+    "i_shop",
+    "i_state",
+    "i_zone"
+   ],
+   "new": [
+    "i_buyer_time",
+    "i_cover",
+    "i_t",
+    "i_zone"
+   ],
+   "ddl_analyze_s": 0.16824950004229322
+  },
+  {
+   "old": [
+    "i_buyer_time",
+    "i_cover",
+    "i_t",
+    "i_zone"
+   ],
+   "new": [],
+   "ddl_analyze_s": 0.0020926999859511852
+  },
+  {
+   "old": [],
+   "new": [
+    "i_buyer_time",
+    "i_cover",
+    "i_t",
+    "i_zone"
+   ],
+   "ddl_analyze_s": 0.3695985999656841
+  }
+ ]
+}

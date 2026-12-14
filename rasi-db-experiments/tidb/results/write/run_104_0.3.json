@@ -1,0 +1,419 @@
+{
+ "n": 120000,
+ "seed": 104,
+ "hot": 0.3,
+ "configs": {
+  "D": [
+   "i_buyer_time",
+   "i_shop",
+   "i_t",
+   "i_zone"
+  ],
+  "F": [
+   "i_buyer_time",
+   "i_cover",
+   "i_t",
+   "i_zone"
+  ]
+ },
+ "H": "i_buyer_time|i_cover|i_t|i_zone",
+ "batches": [
+  {
+   "batch": 0,
+   "first": "F",
+   "id_sha256": "9ca399af78adfb6c8f783ce5bcb681122eb4fac38a9ed5a1d20bd49b366765e6",
+   "requests": [
+    "Q4",
+    "Q1",
+    "Q5",
+    "Q1",
+    "Q1",
+    "Q1",
+    "Q4",
+    "Q1",
+    "Q3",
+    "Q2",
+    "Q6",
+    "Q3",
+    "Q5",
+    "Q1",
+    "Q1",
+    "Q3",
+    "Q4",
+    "Q1",
+    "Q3",
+    "Q3"
+   ],
+   "check": [
+    3001191323,
+    179771036753170
+   ],
+   "time_ms": {
+    "F": {
+     "update": 6.0587,
+     "reads": 4.5545,
+     "total": 10.6132
+    },
+    "D": {
+     "update": 3.0625,
+     "reads": 8.8686,
+     "total": 11.9311
+    }
+   },
+   "answer_sha256": "4a67e5fb531cff4488bd10871f18ef8e5e64453fe2e45ff3bab2f62f9ad73dd4"
+  },
+  {
+   "batch": 1,
+   "first": "D",
+   "id_sha256": "0c653f12e24c283e33dbd3ce38e61305dd8e478a8ec6c5dcb109e674b12809e8",
+   "requests": [
+    "Q3",
+    "Q3",
+    "Q3",
+    "Q1",
+    "Q4",
+    "Q3",
+    "Q3",
+    "Q4",
+    "Q4",
+    "Q6",
+    "Q5",
+    "Q1",
+    "Q1",
+    "Q2",
+    "Q1",
+    "Q1",
+    "Q1",
+    "Q1",
+    "Q1",
+    "Q5"
+   ],
+   "check": [
+    3001192323,
+    179771099420777
+   ],
+   "time_ms": {
+    "D": {
+     "update": 1.8287,
+     "reads": 8.6581,
+     "total": 10.4868
+    },
+    "F": {
+     "update": 3.2471,
+     "reads": 4.4434,
+     "total": 7.6905
+    }
+   },
+   "answer_sha256": "291e027ae09c5e7675f046654eeeb07ffcf5d23cc5b8047a9b590a9e2475b82d"
+  },
+  {
+   "batch": 2,
+   "first": "D",
+   "id_sha256": "bcbe600d4709667ea5d7d6b6bf9be78cd86c7175aca434238987e9b92142f765",
+   "requests": [
+    "Q1",
+    "Q1",
+    "Q1",
+    "Q3",
+    "Q3",
+    "Q5",
+    "Q4",
+    "Q1",
+    "Q6",
+    "Q1",
+    "Q2",
+    "Q5",
+    "Q4",
+    "Q3",
+    "Q3",
+    "Q1",
+    "Q1",
+    "Q3",
+    "Q4",
+    "Q1"
+   ],
+   "check": [
+    3001193323,
+    179771159265093
+   ],
+   "time_ms": {
+    "D": {
+     "update": 1.7253,
+     "reads": 9.7752,
+     "total": 11.5005
+    },
+    "F": {
+     "update": 4.5441,
+     "reads": 4.2124,
+     "total": 8.7565
+    }
+   },
+   "answer_sha256": "c40ad3d15e79c3714cba9ad9f8675dc5ef014370eed971b541cfac727a4f1ceb"
+  },
+  {
+   "batch": 3,
+   "first": "D",
+   "id_sha256": "2525013fea786ca026e4f7e29c87507953ca4e8328be863ede607d0ec6c51bba",
+   "requests": [
+    "Q4",
+    "Q1",
+    "Q6",
+    "Q3",
+    "Q1",
+    "Q1",
+    "Q5",
+    "Q5",
+    "Q3",
+    "Q3",
+    "Q4",
+    "Q1",
+    "Q1",
+    "Q2",
+    "Q1",
+    "Q3",
+    "Q3",
+    "Q4",
+    "Q1",
+    "Q1"
+   ],
+   "check": [
+    3001194323,
+    179771220077492
+   ],
+   "time_ms": {
+    "D": {
+     "update": 2.1463,
+     "reads": 8.7577,
+     "total": 10.904
+    },
+    "F": {
+     "update": 3.3315,
+     "reads": 4.1327,
+     "total": 7.4642
+    }
+   },
+   "answer_sha256": "d9d0b86977aeb84ad28095519a95a3631f4502928aca98bcf7cb3eedde869b3d"
+  },
+  {
+   "batch": 4,
+   "first": "F",
+   "id_sha256": "adad100c2a58500644b80133aa385025bb538cc1502e50ca4ddef6818328d5a0",
+   "requests": [
+    "Q2",
+    "Q5",
+    "Q1",
+    "Q3",
+    "Q4",
+    "Q1",
+    "Q1",
+    "Q3",
+    "Q1",
+    "Q3",
+    "Q1",
+    "Q3",
+    "Q1",
+    "Q1",
+    "Q4",
+    "Q1",
+    "Q5",
+    "Q4",
+    "Q3",
+    "Q6"
+   ],
+   "check": [
+    3001195323,
+    179771279072606
+   ],
+   "time_ms": {
+    "F": {
+     "update": 3.2914,
+     "reads": 4.1253,
+     "total": 7.4167
+    },
+    "D": {
+     "update": 1.7682,
+     "reads": 9.6457,
+     "total": 11.4139
+    }
+   },
+   "answer_sha256": "88914a96a2af11f430d41d41678e7098dc8625df7296eb368c12d3cffbf292c4"
+  },
+  {
+   "batch": 5,
+   "first": "F",
+   "id_sha256": "65ca71ff14356ae17c013518d5b030f752dda704e37883a26de94a86041f52a7",
+   "requests": [
+    "Q1",
+    "Q5",
+    "Q4",
+    "Q1",
+    "Q3",
+    "Q1",
+    "Q1",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q5",
+    "Q6",
+    "Q4",
+    "Q1",
+    "Q1",
+    "Q3",
+    "Q3",
+    "Q1",
+    "Q3",
+    "Q4"
+   ],
+   "check": [
+    3001196323,
+    179771338020048
+   ],
+   "time_ms": {
+    "F": {
+     "update": 3.4609,
+     "reads": 4.7249,
+     "total": 8.1858
+    },
+    "D": {
+     "update": 1.9388,
+     "reads": 9.3897,
+     "total": 11.3285
+    }
+   },
+   "answer_sha256": "de70ab034da686fafa5b7479e24c01e803d507b3ef053e91ce9bd9370e16ae05"
+  },
+  {
+   "batch": 6,
+   "first": "D",
+   "id_sha256": "ff29aee2408486cb32cf435bdd779a3c4124102e39b0804c5f7cd74987b22558",
+   "requests": [
+    "Q4",
+    "Q4",
+    "Q1",
+    "Q1",
+    "Q4",
+    "Q3",
+    "Q1",
+    "Q3",
+    "Q5",
+    "Q2",
+    "Q1",
+    "Q1",
+    "Q1",
+    "Q3",
+    "Q3",
+    "Q5",
+    "Q3",
+    "Q6",
+    "Q1",
+    "Q1"
+   ],
+   "check": [
+    3001197323,
+    179771399536790
+   ],
+   "time_ms": {
+    "D": {
+     "update": 3.0012,
+     "reads": 9.2348,
+     "total": 12.236
+    },
+    "F": {
+     "update": 3.3422,
+     "reads": 4.1449,
+     "total": 7.4871
+    }
+   },
+   "answer_sha256": "cde843da3882f1a9488f29a49c148ec65fb099ade9dbc2db246c5745ed2eea73"
+  },
+  {
+   "batch": 7,
+   "first": "D",
+   "id_sha256": "b4ec3bfe9e320659c5f3ffdd9f53ff99c6aab5f0699936d02c80ec3bf81ac955",
+   "requests": [
+    "Q3",
+    "Q1",
+    "Q1",
+    "Q1",
+    "Q3",
+    "Q1",
+    "Q5",
+    "Q1",
+    "Q6",
+    "Q1",
+    "Q4",
+    "Q3",
+    "Q4",
+    "Q4",
+    "Q3",
+    "Q5",
+    "Q1",
+    "Q3",
+    "Q2",
+    "Q1"
+   ],
+   "check": [
+    3001198323,
+    179771460309324
+   ],
+   "time_ms": {
+    "D": {
+     "update": 1.7366,
+     "reads": 8.9582,
+     "total": 10.6948
+    },
+    "F": {
+     "update": 3.8312,
+     "reads": 5.5718,
+     "total": 9.403
+    }
+   },
+   "answer_sha256": "e5071353674d98760496abc83c981b39f3d1cb43017ee0ff010405bf81a2620e"
+  },
+  {
+   "batch": 8,
+   "first": "F",
+   "id_sha256": "a259f5655ce426255805833d88443fde9ce2ea840f34eca590d30c7e93d7d09c",
+   "requests": [
+    "Q1",
+    "Q4",
+    "Q3",
+    "Q3",
+    "Q5",
+    "Q2",
+    "Q5",
+    "Q1",
+    "Q4",
+    "Q1",
+    "Q3",
+    "Q1",
+    "Q1",
+    "Q1",
+    "Q4",
+    "Q3",
+    "Q6",
+    "Q1",
+    "Q3",
+    "Q1"
+   ],
+   "check": [
+    3001199323,
+    179771520469829
+   ],
+   "time_ms": {
+    "F": {
+     "update": 4.5315,
+     "reads": 4.7917,
+     "total": 9.3232
+    },
+    "D": {
+     "update": 2.991,
+     "reads": 9.4785,
+     "total": 12.4695
+    }
+   },
+   "answer_sha256": "766e194235fb6615a109fd5af512f9b8aabdec6e1459b44c86628e528980c15a"
+  }
+ ],
+ "final_sha256": "cf8ecc4c8aa561b7615a032993aeaaeb5b62ebcf4aff54a11266975d559fc4da"
+}

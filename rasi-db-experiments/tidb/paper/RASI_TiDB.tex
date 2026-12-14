@@ -1,0 +1,448 @@
+\documentclass[journal]{IEEEtran}
+% Compile with XeLaTeX twice or with Tectonic. Fonts: Windows Chinese + Times.
+\renewcommand{\rmdefault}{lmr}
+\usepackage{xeCJK,amsmath,booktabs,url}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi,BoldItalicFont=SimHei,SmallCapsFont=SimSun]{SimSun}
+\setCJKsansfont{SimHei}
+\setCJKmonofont{SimSun}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\IEEEkeywordsname}{关键词}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\db}{TiDB}
+\linespread{1.20}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{2em}
+\setlength{\columnsep}{14pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\raggedbottom
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<->cmr10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<->cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<->cmsy10}{}
+% Replace the project descriptor with the actual author and affiliation when available.
+\newcommand{\projectauthor}{分布式数据库课程项目}
+\begin{document}
+\title{面向 TiDB 的采样索引选择与查询性能退化分析}
+\author{\projectauthor\thanks{2026 年 12 月。本文为人工智能辅助整理的课程研究稿，供复核和自主改写，不能直接作为作业提交。}}
+\markboth{分布式数据库课程项目，2026 年 12 月}{TiDB 中的采样索引选择与查询性能退化分析}
+\maketitle
+\begin{abstract}
+索引调优通常以降低工作负载的总体时延为目标，但总体收益可能掩盖个别查询的性能退化。本文在 TiDB 8.5.8 上实现采样索引选择原型 RASI，利用全量数据上的时延测量和连接代价重估，复核样本库筛选出的索引。在 34 个固定参数场景中，RASI 最终均只保留主键。移除连接风险检测后，索引选择结果未变。轮换查询参数并扩展候选集后，软惩罚策略在九个场景中均选中同一配置。相对于主键基线和按查询聚合的 TiDB 推荐配置，加权时延的配对降幅中位数分别为 93.84\% 和 63.72\%，但其中六个场景的区域连接查询发生退化。事后分析排除了校准时存在模板退化的配置，所选配置在九个测试场景中均未出现退化，加权时延中位数则从 3.717~ms 升至 6.016~ms。上述结果揭示了总体时延与单项查询性能之间的权衡。
+\end{abstract}
+\begin{IEEEkeywords}
+索引选择，查询性能退化，执行计划，工作负载回放，TiDB
+\end{IEEEkeywords}
+\setlength{\parskip}{1pt plus 0.2pt}
+\section{引言}\label{sec:intro}
+在订单汇总查询中，商户编号相同的订单越多，利用商户索引检索金额的代价就越高。对订单稀少的商户，数据库只需读取少数索引项并回表取值。当一家商户占全部订单的四分之三时，同一执行计划可能需要大量回表，耗时甚至超过顺序扫描。若仅依据整组查询节省的时间选择索引，少数高频查询的收益就可能掩盖另一类查询的退化。
+
+衡量索引收益还需考虑查询参数的复用程度。相同的 SQL 模板既可反复查询同一商户，也可依次查询不同商户。前者可能复用已有的计算结果，后者对数据访问路径更为敏感。本文分别采用固定参数和轮换参数回放，考察两种负载下索引配置与查询时延的关系。
+
+本文实现了退化感知的采样索引选择原型 RASI（Regression-Aware Sampling-based Index Selection）。原型借鉴 SQL:Trek 的样本筛选方法和 Wu 等人的连接风险检测方法\cite{trek,qpr}，先在样本库中筛选索引，再在完整数据上根据实测时延与执行计划调整配置。索引一经确定，便使用另一组参数独立测试。
+
+实验围绕三个问题展开。样本库中入选的索引迁移到完整数据后，哪些查询会变慢？在已有实测时延的条件下，连接代价重估能否改变索引选择？在次级索引数量受限时，增加覆盖列或保留排序索引对查询和更新代价有何影响？
+
+实验采用合成订单数据。SQLite 预实验用于分析回表开销，主要结论来自单机部署的 TiDB。第~\ref{sec:related}、\ref{sec:method} 节介绍相关工作与选择方法，第~\ref{sec:design}、\ref{sec:fixed} 节说明实验设计并分析固定参数下的结果，第~\ref{sec:rotation} 至~\ref{sec:discussion} 节讨论参数轮换、更新开销与结论的适用范围。
+
+\section{相关工作}\label{sec:related}
+\begin{figure*}[!t]
+\centering
+\noindent\hbox{\XeTeXpdffile "method.pdf" width .99\linewidth}\par
+\caption{RASI 的索引筛选、校准与测试流程。虚线框表示连接风险检测模块。移除该模块后，局部重选仅依据实测时延。}\label{fig:method}
+\end{figure*}
+\subsection{基于采样的索引推荐}
+Lightstone 和 Wang 提出的 SQL:Trek 从查询的谓词、连接条件和排序要求中提取候选列，在采样数据库上建立索引并回放查询负载\cite{trek}。该方法将索引的使用情况与性能收益分开评估。执行计划用于识别优化器采用的索引，实际计时用于估计收益。原文第 3.5 节还在删除低收益索引后重新执行查询，以评估其余索引组合的表现。
+
+本文保留样本建库、计划筛选和计时复测三个步骤。考虑到六类查询的结构固定，实验直接根据 SQL 模板指定候选列。SQL:Trek 在存储约束下考虑索引的空间收益，本文仅限制次级索引的数量，每组最多保留四个。宽度不同的索引占用空间不同，因而两种约束并不等价。
+
+\subsection{查询性能退化检测}
+Wu 等人研究了索引调优后部分查询耗时增加的现象，即查询性能退化（Query Performance Regression，QPR）\cite{qpr}。该方法将调优前后的执行计划配对，识别新出现且估计代价较高的嵌套循环连接。若优化器低估了外表行数，内表的实际访问次数可能远超预期。利用原计划的实测行数重估两个计划的代价，可以判断这一误差是否足以改变计划的优劣顺序。
+
+\begin{table}[!htb]
+\centering
+\caption{两项参考方法与 RASI 的实现范围}\label{tab:scope}
+\fontsize{8.5pt}{11.2pt}\selectfont\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.195\linewidth}p{.36\linewidth}p{.39\linewidth}@{}}
+\toprule
+来源 & 采用的机制 & 实现范围 \\
+\midrule
+SQL:Trek & 采样建库、计划筛选、实测排序与复测 & 固定模板和候选列，最多保留四个次级索引 \\
+QPR 检测 & 计划配对、基数低估和代价重估 & 仅分析双表连接，按算子和表别名配对 \\
+RASI & 根据退化情况进行局部重选 & 单轮撤销与替换，仅对商户索引追加金额列 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{两种方法在 TiDB 中的结合}
+表~\ref{tab:scope} 列出了两项工作的借鉴范围。样本筛选首先缩小索引搜索空间，连接风险检测则针对执行计划的变化提出需要复核的查询。本文将二者用于同一组负载，重点考察样本筛选后仍有查询退化时，哪些局部调整能够保留其他查询的收益。
+
+如图~\ref{fig:method} 所示，样本筛选的输出包括索引列及其顺序。全量校准时，系统在相同数据和查询参数下分别执行主键配置与候选配置，记录查询时延和执行计划。若某个索引未被采用，需先检查索引列顺序与查询条件是否匹配。若执行计划采用了索引而查询仍然变慢，则进一步检查过滤后的行数、回表次数和连接方式。
+
+对于 TiDB 的索引连接，外表行数会影响内表的探查次数\cite{join}。为区分实测反馈和连接风险检测各自的作用，本文在相同校准记录上分别运行包含和移除风险检测的选择规则，并逐场景比较最终索引。
+
+\section{RASI 索引选择方法}\label{sec:method}
+\subsection{样本构建与候选生成}
+设订单表共有 $N$ 行。每笔订单对应一名买家，样本库完整保留买家表中的 12\,000 行，以维持订单与买家的关联。对订单按固定随机种子进行无放回抽样，再按主键升序装载。参照 SQL:Trek 的默认采样率与样本量上下限\cite{trek}，实际抽取的订单数为
+\begin{equation}
+ n_s=\min\{N,10^6,\max(20\,000,\operatorname{round}(0.05N))\}.
+\end{equation}
+本实验取 $N=120\,000$。按 5\% 计算仅能抽取 6\,000 行，低于样本量下限。因此每个场景实际抽取 20\,000 行，采样比例为 16.67\%。
+
+\subsection{样本库上的索引筛选}
+初始候选集包含七个次级索引。订单表上有商户、买家、状态和时间四个单列索引，以及（买家，时间）和（状态，时间）两个复合索引。买家表上有一个区域索引。首先测量仅含主键的基线配置 $A$，再在样本库上建立候选索引集 $S$，删除所有执行计划均未采用的索引。记 $U_i(S)$ 为查询 $i$ 在配置 $S$ 下使用的候选索引集合，$t_i(S)$ 为多次查询的时延中位数，$w_i$ 为请求权重。索引 $j$ 的加权收益定义为
+\begin{equation}
+ g_j(S)=\sum_{i:\,j\in U_i(S)} w_i \,[t_i(A)-t_i(S)] .
+\end{equation}
+仅当 $g_j(S)>0$ 且至少一条使用该索引的查询时延降低 10\% 或以上时，索引 $j$ 才有资格保留。按收益降序保留至多四个索引，删除其余索引后重新生成执行计划并计时，直至索引集合不再变化。由于每次调整至少删除一个索引，该过程必然终止。若一条查询同时使用多个索引，其收益会分别计入各索引的评分，故不能将各项评分相加估计总收益。
+
+\subsection{全量校准与退化判定}
+校准阶段在全量数据上执行同一组查询模板，并更换样本阶段使用的参数。记 $b_i$ 和 $x_i$ 分别为基线配置与候选配置下查询 $i$ 的时延中位数。参考 SQL:Trek 第 4.5 节的敏感性分析\cite{trek}，定义查询退化指示量 $r_i$、退化模板数 $N_{\rm reg}$ 和加权时延 $L$ 为
+\begin{align}
+ r_i(S)&=\mathrm{I}\{x_i-b_i>0.2\ms \;\land\; x_i>1.10b_i\},\\
+ N_{\rm reg}(S)&=\sum_i r_i(S),\qquad
+ L(S)=\frac{\sum_i w_ix_i}{\sum_i w_i}.\label{eq:latency}
+\end{align}
+仅当时延的绝对增量超过 0.2~ms 且相对增幅超过 10\% 时，才认定该模板发生退化。绝对阈值可减少短查询因微小波动而触发的误报。$N_{\rm reg}$ 对每种模板只计一次，$L$ 则按请求频率加权。低频模板的退化对 $L$ 影响较小，却会直接增加 $N_{\rm reg}$。
+
+校准阶段优先减少退化模板数。若该数量不变，只有当 $L$ 相对原配置降低超过 3\% 时才调整索引。该阈值用于限制小幅波动引起的配置变更，尚未经外部负载验证。测试阶段沿用校准阶段确定的配置。
+
+\subsection{连接计划配对与风险估计}
+风险检测仅用于订单表和买家表的等值连接。程序通过 \code{EXPLAIN FORMAT='verbose'} 获取计划树与估计代价，并从基线配置的 \code{EXPLAIN ANALYZE} 中提取连接两侧的实际行数\cite{explain}。由于算子编号可能随计划生成而变化，程序根据树形层级、算子类型和输入表名匹配节点。配对的两个计划具有相同的过滤条件和连接键。
+
+当基线使用 HashJoin 或 MergeJoin，而候选计划改用索引连接时，程序检查两项条件\cite{qpr}。目标连接的估计代价占根节点代价的比例须超过 0.1，查询在基线负载中的时延百分位也须超过 0.1。后者按时延不大于该查询的模板数占比计算。本实验只有六个模板，最小百分位为 $1/6$，因此第二项条件不会排除任何模板。
+
+对连接的左右输入 $u\in\{l,r\}$，记基线实测行数和估计行数为 $a_u$ 和 $e_u$，定义低估倍数 $f_u=\max(1,a_u/e_u)$。设 $C$ 为计划根节点代价，$J$ 为连接节点代价，$c_l,c_r$ 为两个子节点的代价。扣除子节点后，连接自身的代价为 $d=J-c_l-c_r$。记索引连接内侧的探查代价为 $c_{\rm probe}$，重估代价为
+\begin{align}
+ \widehat C_{\rm base}&=C_{\rm base}+(f_l f_r-1)d_{\rm base},\\
+ \widehat C_{\rm new}&=C_{\rm new}+(f_l f_r-1)(d_{\rm new}+c_{\rm probe}).
+\end{align}
+若至少一侧的基数被低估，且 $\widehat C_{\rm new}>\widehat C_{\rm base}$，则将该连接标记为有风险。若代价缺失、输入节点无法匹配，或代价不满足可加性条件，则将结果标记为未知。估计代价仅用于比较计划，相应数值不能直接换算为毫秒。
+
+为检验重估过程，在单元测试中构造一对计划。基线的根节点代价和连接自身代价分别为 100 和 30，候选计划的对应值为 75 和 10，探查代价为 50。当 $f_l=10$、$f_r=1$ 时，两者的代价分别变为 $100+9\times30=370$ 和 $75+9\times60=615$，原有排序发生逆转。该算例仅验证计算逻辑。
+
+\subsection{索引撤销、替换与回退}
+局部重选的对象是退化查询或存在连接风险的查询所用的次级索引。每个备选方案只撤销一个索引。对商户单列索引，还可追加金额列，将其替换为覆盖索引。原配置始终参与比较，出现实测退化时允许回退至主键配置。各方案使用相同的校准负载，按 $(N_{\rm reg},L,|S|)$ 的字典序选择最小者，再应用前述 3\% 阈值。该过程只考察单步修改，无法保证全局最优。
+
+\begin{table}[!htb]
+\centering
+\caption{SQLite 校准示例（种子 41，热点占比 75\%，单位为 ms）}\label{tab:cal}
+\fontsize{8.5pt}{11.2pt}\selectfont\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+动作 & 索引个数 & Q1 & Q2 & $N_{\rm reg}$ & $L$ \\
+\midrule
+保留样本配置 & 4 & 0.0235 & 11.0070 & 1 & 0.7053\\
+回退到主键 & 0 & 4.8663 & 7.5043 & 0 & 6.3351\\
+删除商户索引 & 3 & 4.1719 & 6.8165 & 0 & 2.1531\\
+换为覆盖索引 & 4 & 0.0146 & 4.3735 & 0 & 0.3538\\
+\bottomrule
+\end{tabular*}
+\end{table}
+表~\ref{tab:cal} 给出一例 SQLite 校准结果。三种修改均消除了样本配置中出现的退化，但回退至主键使 $L$ 增至 6.3351~ms。覆盖索引既消除了退化，又将 $L$ 降至 0.3538~ms，因而入选。表中数值均来自校准阶段。
+
+\section{实验设计}\label{sec:design}
+\subsection{实验环境}
+实验在 A40 服务器的 Linux 容器中运行，使用 TiDB 社区版 8.5.8。TiDB、TiKV 和 PD 各运行一个进程，通过本机回环地址通信，TiKV 采用单副本。容器的资源配额为 32 核 CPU 和 128~GiB 内存，三个进程绑定在同一组 8 个逻辑处理器上。各 Go 进程设置 \code{GOMAXPROCS=4}，TiKV 块缓存为 768~MiB。数据存储在本地临时文件系统中。客户端使用 Python 3.12.8 和 PyMySQL 1.1.1 串行执行查询。主机由多个用户共享，实验未使用 GPU。
+
+\subsection{合成数据与查询负载}
+每个场景生成 12 万笔订单和 1.2 万名买家。买家分布在 100 个区域，订单的买家编号均匀抽取。订单状态有 5 种，金额以分为单位，时间序号随主键递增。每笔订单以概率 $p$ 分配给 1 号商户，否则均匀分配给其余 1\,000 家商户。下文以 $p$ 表示热点占比。固定随机种子后，改变 $p$ 不会改变其他字段或查询权重。表~\ref{tab:queries} 列出查询模板。各模板的计时次数相同，权重仅用于结果汇总。
+\begin{table}[!htb]
+\centering
+\caption{查询模板和请求权重}\label{tab:queries}
+\fontsize{8.5pt}{11.2pt}\selectfont\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clrl@{}}
+\toprule
+模板 & 查询操作 & 权重 & 关注的执行环节 \\
+\midrule
+Q1 & 普通商户金额求和 & 8 & 少量记录的定位 \\
+Q2 & 热点商户金额过滤与求和 & 1 & 回表代价 \\
+Q3 & 按买家和时段汇总金额 & 5 & 复合索引过滤 \\
+Q4 & 按买家区域连接并汇总 & 3 & 连接与访问路径 \\
+Q5 & 按状态和时间统计订单 & 2 & 范围扫描与覆盖 \\
+Q6 & 截止时刻前最近 30 笔订单 & 1 & 排序与提前停止 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{数据分组与计时方法}
+主实验将随机种子 41--43 与热点占比 0.1\%、30\%、75\% 交叉组合，得到九个场景。验证实验改用种子 101--105，并增加 10\% 和 50\% 两档，共 25 个场景。固定参数指同一阶段内参数不变，阶段之间仍更换参数。例如，样本筛选、全量校准与独立测试时，Q2 的金额下限依次为 200、273、346 分，Q4 的区域编号依次为 6、7、8。筛选和校准各执行 9 轮，测试前预热 1 轮，再计时 21 轮。每轮随机打乱模板顺序。
+
+客户端从发出查询开始计时，直至取回全部结果。建索引、更新统计信息、采集诊断与校验结果均在计时区间外完成。不同配置下的查询结果逐一核对摘要，Q6 在时间相同时按主键排序。先用式~\eqref{eq:latency} 计算每个场景的 $L$，再取跨场景中位数。将各模板的逐次时延按权重展开，采用最近秩法计算第 95 百分位数（P95）。同一种子在多档热点占比下复用，本文以场景为单位进行配对比较，避免将重复计时视为独立样本。
+
+主实验按方法分组，即使两种方法选出相同索引，也分别计时。验证实验按实际索引配置去重，同一场景中配置相同的组共用一次测量，以消除重复计时对方法比较的影响。调优和回放的执行顺序按种子随机化。
+
+表~\ref{tab:counts} 汇总实际回放规模。每次回放包含 $6\times21$ 次正式读取和六对诊断记录。参数轮换实验复用主实验的九组数据，按新的回放协议单独计数。
+
+\begin{table}[!htb]
+\centering
+\caption{TiDB 正式回放规模与诊断记录数}\label{tab:counts}
+\fontsize{8.5pt}{11.2pt}\selectfont\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+实验阶段 & 场景数 & 回放次数 & 读取次数 & 诊断对数 \\
+\midrule
+固定参数主实验 & 9 & 72 & 9\,072 & 432\\
+固定参数验证 & 25 & 51 & 6\,426 & 306\\
+参数轮换 & 9 & 56 & 7\,056 & 336\\
+\midrule
+合计 & 43 & 179 & 22\,554 & 1\,074\\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}\raggedright{\footnotesize 注：每对诊断含一次 \code{EXPLAIN ANALYZE} 与一次 \code{TRACE}。读取次数不含校准、预热、写入对照及 CPU 采样。\par}
+\end{table}
+
+\subsection{SQLite 预实验}
+为观察回表开销随热点占比的变化，先在 Windows 上使用内存中的 SQLite 数据库开展预实验。第一轮包含九个场景和 6\,804 次读取。第二轮另设 25 个场景，共计 9\,450 次读取和 450 份诊断记录。图~\ref{fig:sqlite} 展示第二轮的 Q2 结果。页缓存访问次数为命中数与未命中数之和，由独立诊断获得，不能据此推断磁盘读取次数\cite{sqlite}。
+
+\begin{figure}[!t]
+\centering
+\noindent\hbox{\XeTeXpdffile "sqlite.pdf" width .985\linewidth}\par
+\caption{SQLite 中 Q2 的时延与页缓存访问次数。每个点取同一热点占比下五个种子的中位数。图 (b) 纵轴采用对数刻度。}\label{fig:sqlite}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\noindent\hbox{\XeTeXpdffile "templates.pdf" width .985\linewidth}\par
+\caption{固定参数验证实验的 25 个场景。(a) 点和线段分别表示时延中位数及最小值至最大值的范围。A 与 E 共用测量结果。(b) 每个圆点表示同一场景中 C 相对 A 的时延变化率，纵向错开以减少重叠。右列按绝对和相对阈值同时判定退化。}\label{fig:templates}
+\end{figure*}
+热点占比为 0.1\% 时，单列索引与覆盖索引的 Q2 时延中位数分别为 0.048~ms 和 0.019~ms。热点占比为 10\% 时，单列索引将时延中位数从 4.81~ms 降至 2.45~ms。占比增至 30\% 时，单列索引耗时 6.40~ms，已超过主键基线的 5.87~ms。占比为 75\% 时，单列索引需回表读取金额，页缓存访问次数中位数为 45\,355。覆盖索引可直接提供金额，访问次数降至 269，时延从 10.94~ms 降至 4.17~ms。
+
+在 25 个场景中，样本筛选后有 13 个场景出现 Q2 退化，全量校准后仅余一个。热点占比为 75\% 时，直接将覆盖索引加入候选集也能得到相同配置，因而无法将全部收益归于反馈机制。
+
+\begin{table}[!htb]
+\centering
+\caption{固定参数实验的分组与索引选择方式}\label{tab:groups}
+\fontsize{8.5pt}{11.2pt}\selectfont\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clp{.64\linewidth}@{}}
+\toprule
+组 & 方法 & 选择过程 \\
+\midrule
+A & 主键基线 & 仅使用两张表的主键 \\
+B & 手工配置 & 商户、买家、状态、区域四个单列索引 \\
+C & 推荐索引聚合 & 逐查询调用推荐器，按权重汇总 \\
+D & 采样筛选 & 在七个候选上执行样本筛选 \\
+E & RASI & 实测反馈加连接风险提示 \\
+F & 放宽候选 & 样本阶段增加商户与金额覆盖索引 \\
+G & 仅允许删除 & 允许撤销和回退，禁用覆盖替换 \\
+V & 实测反馈 & 不使用计划风险提示 \\
+H & 主动比较 & 商户单列索引入选即评估替换 \\
+J & 样本告警 & 使用该索引的模板退化才评估替换 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}\raggedright{\footnotesize 注：各组最多保留四个次级索引。B、G 只用于主实验，H、J 只用于验证实验。\par}
+\end{table}
+
+\subsection{基线与消融设置}
+表~\ref{tab:groups} 列出了各对照组。C 组对每个模板分别执行 \code{RECOMMEND INDEX RUN FOR}，按请求权重汇总 TiDB 推荐的索引，并截取前四项\cite{advisor}。这一基线仅代表逐模板推荐后再聚合的结果。H 和 J 共用样本测量。若替换后的退化模板集合为原集合的真子集，或集合不变且 $L$ 至少降低 10\%，则接受替换。
+
+为单独检验计划风险提示的作用，E 和 V 共用同一组校准记录。E 会复核连接代价重估所标记的索引，V 仅复核实测时延超过退化阈值的索引。比较两组最终所选的配置，可以避免将校准时延的随机波动误认为风险检测的作用。
+
+\section{固定参数下的索引选择与查询退化}\label{sec:fixed}
+{\interlinepenalty=10000
+\subsection{主实验结果}
+表~\ref{tab:main} 按热点占比列出三个种子的场景中位数。所有配置的查询结果均通过摘要校验。三档热点占比下，B 和 C 的加权时延均高于主键基线 A。\par}
+
+
+\begin{table}[!htb]
+\centering
+\caption{固定参数主实验的场景中位数（ms）}\label{tab:main}
+\fontsize{8.5pt}{11.2pt}\selectfont\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{不同热点占比下的 $L$} & \multicolumn{2}{c}{热点占比 75\%} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+组 & 0.1\% & 30\% & 75\% & Q2 & P95 \\
+\midrule
+A &1.276&1.379&1.310&0.839&4.580\\
+B &2.555&2.601&2.435&0.938&8.580\\
+C &2.157&2.045&2.091&0.869&8.252\\
+D &1.424&1.256&1.391&0.864&5.047\\
+F &1.688&1.276&1.262&0.820&4.402\\
+G &1.335&1.292&1.405&0.855&5.132\\
+V &1.342&1.322&1.395&0.842&5.161\\
+E &1.339&1.385&1.293&0.844&4.530\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+D 在七个场景中仅保留主键，在其余两个场景中同时选中订单表的买家索引和买家表的区域索引。E 在这两个场景中均回退至主键，最终配置与 A 完全一致。热点占比为 75\% 时，E 与 A 的 $L$ 分别为 1.293~ms 和 1.310~ms，这一差异源于重复测量的波动。
+
+\subsection{回退决策分析}
+当种子为 42、热点占比为 75\% 时，启用上述索引使校准阶段 Q3 的时延由 0.739~ms 增至 1.399~ms，Q4 由 4.471~ms 增至 8.266~ms。更换测试参数后，D 的 Q4 仍需 7.414~ms，高于主键基线的 4.501~ms。
+
+当种子为 41、热点占比为 30\% 时，Q3 和 Q4 在校准中同样发生退化。独立测试中，D 的 Q4 耗时 7.055~ms，略低于基线的 7.258~ms，仅 Q3 仍有退化。这表明，全量数据上的单组校准参数难以涵盖不同请求的性能差异。
+
+两次回退前，Q4 均由 HashJoin 改为 IndexHashJoin。由于两侧的低估倍数均为 1，代价重估未触发风险提示。V 组移除风险检测后仍作出相同选择，说明两次回退均由实测时延触发。
+
+\subsection{新种子验证与配置去重}
+验证实验中，八组方法在 25 个场景中共产生 200 条结果，按场景内的配置去重后仅需回放 51 次。D 在 24 个场景中仅保留主键，另一个场景选中买家与区域索引。E、F、V 均与 A 相同，H、J 均与 D 相同。
+
+种子为 104、热点占比为 10\% 时，校准中 Q4 从 4.579~ms 增至 9.678~ms，Q3 也发生退化。测试中，D 的 $L$ 为 2.325~ms，回退后的 E 为 1.298~ms。种子为 101、热点占比为 50\% 时，两次测量均只使用主键，Q2 却从 0.856~ms 增至 1.067~ms。该波动触发了回退，但索引配置未变。
+
+\subsection{执行计划与动态追踪}
+图~\ref{fig:templates} 显示，推荐索引聚合组 C 的退化集中在买家聚合和区域连接。相对于 A，Q3 的时延中位数由 0.737~ms 升至 1.422~ms，Q4 由 5.013~ms 升至 8.756~ms，分别有 25 个和 24 个场景达到退化阈值。相比之下，Q5 的配对增幅中位数为 12.41\%，但所有场景的绝对增量均未超过 0.2~ms，因此未被判为退化。
+
+在 25 个场景中，A 的 Q4 均采用 HashJoin，C 均采用 IndexHashJoin。C 先通过买家索引定位订单，再按行号读取金额，回表算子输出行数的中位数为 1\,153。Q3 同样需要回表取金额，这为后续在买家索引中加入金额列提供了依据。
+
+从 A 到 C，Q4 的 TiKV RPC 事件数中位数由 11 减至 4，时延却有所增加。A 组的 25 份 Q4 诊断中，有 18 份显示，凡提供下推结果缓存统计的算子，其命中率均为 100\%。其余五种模板则各有 25 份诊断满足这一条件。下推结果可以复用，扫描算子输出 12 万行并不意味着每次请求都要从磁盘读取 12 万行\cite{cache,trace}。此外，\code{TRACE} 独立于计时执行，嵌套调用的时长不能直接相加。
+
+\subsection{风险模块消融}
+合并两轮固定参数实验后，34 个场景中有 31 个未引入新的索引连接，仅三个满足代价重估条件，且均未触发风险提示。E 和 V 在全部场景中选择了相同的索引。现有数据支持实测校准能够发现部分不利配置，但不足以证明连接风险检测具有额外收益，也无法估计该模块在其他连接模式下的召回率。
+
+\section{参数轮换与索引扩展}\label{sec:rotation}
+
+\subsection{候选配置}
+原有筛选流程只能对样本阶段保留的索引进行撤销或替换。一旦筛选结果为空，全量校准就无法补充新的索引。为考察这一限制，本文沿用主实验的九组种子与热点占比，重新生成数据并保留 A、C、D、E 的索引配置，另加入表~\ref{tab:configs} 中的四种配置。新增配置依据固定参数实验中观察到的回表和排序开销设计，因此本节结果属于探索性分析。
+
+\begin{table}[!htb]
+\centering
+\caption{轮换实验中的候选索引及列序}\label{tab:configs}
+\fontsize{8.5pt}{11.2pt}\selectfont\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clll@{}}
+\toprule
+组 & 商户索引 & 买家索引 & 第四项索引 \\
+\midrule
+K & 商户 & 买家、时间、金额 & 买家表的区域 \\
+W & 商户、金额 & 买家、时间、金额 & 买家表的区域 \\
+T & 商户、金额 & 买家、时间、金额 & 订单表的时间 \\
+U & 商户、金额 & 买家、时间 & 订单表的时间 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}\raggedright{\footnotesize 注：四组都含订单表的（状态，时间）索引。各列按索引中的实际顺序列出。\par}
+\end{table}
+
+\subsection{轮换协议}
+各配置装载相同数据并使用独立连接。每轮为同一模板提供一组新参数，所有配置共用该组参数。客户端打乱配置与模板的执行顺序，串行完成 1 轮预热、9 轮校准和 21 轮测试。Q1 轮换商户，Q2 改变金额下限，Q3 改变买家和时间条件，Q4 轮换区域，Q5 改变状态与时间，Q6 调整时间上界。另用一组参数采集诊断。参数轮换期间保留缓存，部分下推计算仍有可能复用。
+
+\begin{figure*}[!t]
+\centering
+\noindent\hbox{\XeTeXpdffile "paired.pdf" width .985\linewidth}\par
+\caption{参数轮换下的九个配对场景。(a) 每行对应同一种子和热点占比。A 与 E、T 与 P 分别共用测量结果。(b) P 组的 Q4 时延相对 A 的增幅。各场景的基线时延均超过 10~ms，超过虚线所示的 10\% 阈值时也满足绝对增量条件。}\label{fig:paired}
+\end{figure*}
+\subsection{基于软惩罚的选择策略}
+参数轮换实验引入软惩罚策略 P。对每个候选配置 $S$，以同一场景的主键配置为基线，在加权时延上加计各模板超出退化阈值的最大时延。依据轮换校准阶段测得的 $b_i$ 和 $x_i$，定义评分函数
+\begin{equation}
+ \Phi(S)=L(S)+\max_i\left[x_i-\max(1.10b_i,\,b_i+0.2\ms)\right]_+ .
+\end{equation}
+其中 $[z]_+=\max(0,z)$。两项均以毫秒为单位。若所有模板均未退化，评分即为加权时延。策略 P 从 A、E、K、W、T 中选择评分最低的配置，同分时优先选择索引较少者。若评分相对主键配置的降幅不超过 3\%，则保留主键。C、D 和 U 仅用于比较。
+
+这里需要区分两类收益。T 与 U 仅在买家索引中是否包含金额列上存在差异，二者的比较衡量覆盖列的作用。P 与固定 T 的比较则用于判断按场景选择配置能否带来额外收益。测试阶段不再调整配置，相同配置共用计时记录。
+
+\subsection{轮换查询的性能比较}
+九个场景共得到 81 组逻辑结果，去重后实际回放 56 次。表~\ref{tab:rot} 给出各组的时延中位数和退化场景数。对每个场景先计算 P 相对参照配置的降幅 $100(1-L_{\rm P}/L_{\rm ref})\%$，再对九个降幅取中位数。这一统计量保留了场景间的配对关系，直接用表中两列中位数相除通常会得到不同结果。
+
+\begin{table}[!htb]
+\centering
+\caption{轮换实验的场景中位数（ms）与退化场景数}\label{tab:rot}
+\fontsize{8.2pt}{11.2pt}\selectfont\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+配置 & $L$ & P95 & Q2 & Q3 & Q4 & Q6 & 退化\\
+\midrule
+A/E & 59.832 & 78.122 & 72.054 & 68.974 & 10.668 & 86.605 & 0/9\\
+C & 10.279 & 65.330 & 20.619 & 1.617 & 11.470 & 1.142 & 4/9\\
+K & 8.957 & 67.048 & 72.080 & 0.958 & 5.686 & 65.288 & 0/9\\
+W & 6.016 & 21.004 & 20.168 & 0.964 & 5.638 & 65.239 & 0/9\\
+U & 4.764 & 18.894 & 20.271 & 1.559 & 17.665 & 1.162 & 9/9\\
+T/P & 3.717 & 12.623 & 20.683 & 0.960 & 11.869 & 1.175 & 6/9\\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}\raggedright{\footnotesize 注：P95 为混合请求的第 95 百分位。退化指至少一类查询相对 A 超过退化门槛。\par}
+\end{table}
+
+P 相对 A 和 C 的加权时延配对降幅中位数分别为 93.84\% 和 63.72\%。九个场景中 P 均选中 T，因而固定采用 T 也能取得相同的查询性能。与 U 相比，T 在买家索引中增加金额列后，Q4 回表算子的输出行数中位数由 1\,360 降至零。Q3、Q4 和 $L$ 的配对降幅中位数分别为 37.67\%、33.82\% 和 21.93\%。
+
+{\interlinepenalty=10000
+\subsection{区域连接与时间排序的权衡}
+如图~\ref{fig:paired}(a) 所示，T 在九个场景中的加权时延均低于 W，配对降幅中位数为 38.62\%。用订单时间索引替换买家区域索引后，最近订单查询 Q6 的时延中位数从 65.239~ms 降至 1.175~ms，而区域连接 Q4 从 5.638~ms 升至 11.869~ms。尽管 Q6 的请求权重仅为 Q4 的三分之一，其节省的时间仍足以抵消 Q4 的额外开销。\par}
+
+
+图~\ref{fig:paired}(b) 显示，相对主键基线，P 的 Q4 在九个场景中均变慢。种子 41 和 42 对应的六个场景超过退化阈值，种子 43 对应的三个场景增幅为 6.5\% 至 7.1\%。软惩罚允许其他查询的收益抵消 Q4 的损失，无法保证每个模板均满足时延约束。
+
+\section{更新代价与 CPU 热点}\label{sec:write}
+\subsection{配对更新实验}
+K 和 W 均在买家索引中包含金额列，区别在于 W 还将金额列加入商户索引。两者的对照可估计额外维护一份金额索引的边际代价。每个场景执行九批更新。每批两组共用相同的 1\,000 个不同主键，执行顺序随机。客户端以自动提交方式执行一条更新语句，将每笔订单的金额增加一分，随后按请求权重随机执行 20 次读取。
+
+两组共执行 162 个更新事务，累计更新 162\,000 行，读取 3\,240 次。每批核对影响行数、金额总和、按主键加权的金额总和及查询结果摘要。全部更新结束后，再按主键核验 12 万笔订单的金额摘要。统计时先取各场景内九批耗时的中位数，再进行跨场景比较。
+
+\begin{table}[!htb]
+\centering
+\caption{配置 K 与 W 的单次更新及整批读写耗时（ms）}\label{tab:write}
+\fontsize{8.5pt}{11.2pt}\selectfont\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+热点占比 & K 更新 & W 更新 & K 整批 & W 整批 & 降幅 \\
+\midrule
+0.1\% &29.184&39.049&141.381&140.004&1.04\%\\
+30\% &29.682&38.353&214.275&164.051&23.18\%\\
+75\% &29.051&37.613&212.152&188.436&10.38\%\\
+全部 &29.202&37.978&210.886&164.051&10.38\%\\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}\raggedright{\footnotesize 注：降幅按各场景整批耗时计算，先求 W 相对 K 的配对降幅，再取中位数。\par}
+\end{table}
+
+\begin{table*}[!t]
+\centering
+\caption{参数轮换实验中软惩罚、严格约束与固定配置的比较（时延单位为 ms）}\label{tab:strict}
+\fontsize{9.5pt}{12.4pt}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+选择规则 & 最终配置与次数 & $L$ 中位数 & $L$ 均值 & Q4 中位数 & Q6 中位数 & 退化场景占比 \\
+\midrule
+P（软惩罚） & T 共 9 次 & 3.717 & 3.812 & 11.869 & 1.175 & 6/9\\
+R（严格约束） & W 共 7 次，T 共 2 次 & 6.016 & 5.600 & 6.147 & 65.171 & 0/9\\
+W（固定配置） & W 共 9 次 & 6.016 & 6.125 & 5.638 & 65.239 & 0/9\\
+\bottomrule
+\end{tabular*}
+\par\vspace{4pt}\raggedright{\footnotesize 注：R 是基于原校准记录的事后分析，测试时延来自已冻结的配置回放。退化场景指至少有一个模板相对主键组超过双阈值的场景。\par}
+\end{table*}
+表~\ref{tab:write} 表明，W 在九个场景中的更新均慢于 K，时延配对增幅中位数为 30.79\%。随后 20 次读取的总时延降低了 17.18\%，整批耗时的配对降幅中位数为 10.38\%。当热点占比仅为 0.1\% 时，整批耗时只降低了 1.04\%。实验仅考察一种读写比例，尚无法确定增加写入后两种配置的性能交点，也未测量 T 的更新开销。
+
+\subsection{CPU 采样与热点定位}
+固定种子 41 和热点占比 75\%，轮换 30 个区域执行 Q4，每 10~ms 采样一次 TiDB 进程的 CPU 使用情况\cite{cpu,format}。主键配置在 9.71~s 内消耗 21.10 核秒。HashJoin 探查线程 \code{ProbeWorkerV1.}\allowbreak\code{runJoinWorker} 及其调用的函数占 70.38\%，哈希函数 \code{fnv.(*sum64).Write} 自身占 10.90\%。
+
+T 在 9.93~s 内消耗 5.57 核秒。索引连接内侧线程 \code{indexHashJoinInnerWorker.}\allowbreak\code{handleTask} 的累计占比为 20.47\%。多线程累计 CPU 时间可超过采样时长，嵌套调用的累计占比也有重叠。
+
+图~\ref{fig:paired}(b) 中，同一场景下 T 的 Q4 时延比 A 高 10.7\%。两次采样未固定查询数，也未计入 TiKV 开销，因而不能从进程的累计 CPU 时间推算单次请求的成本。
+
+\section{讨论与结论}\label{sec:discussion}
+\subsection{严格约束的事后分析}
+鉴于软惩罚策略在部分场景中未能避免 Q4 退化，本文进一步考察严格约束策略 R。在与 P 相同的候选集合中，R 先排除校准阶段存在模板退化的配置，再从其余配置中选取 $L$ 最低者。同分时优先保留索引较少的配置。若相对主键的改善不超过 3\%，则选择主键配置。该规则在正式测试结束后提出。分析仅用原校准记录确定配置，再读取相应的测试数据，未进行新的独立测量。
+
+如表~\ref{tab:strict} 所示，R 七次选择 W，两次选择 T。与 P 相比，退化场景由六个减至零，加权时延中位数则从 3.717~ms 增至 6.016~ms。R 相对 A 和 C 的配对降幅中位数分别为 89.97\% 和 44.28\%。若改与固定 W 比较，R 仅在两个场景中更快，其余七个场景的配置相同，配对降幅中位数为零。因此，现有结果尚不能说明逐场景选择比固定采用 W 更有优势。
+
+\subsection{研究局限}
+实验采用固定的查询模板和请求权重，合成数据中的买家与区域分布较为规则。轮换实验同时改变了查询参数、连接安排和回放顺序，两个阶段的时延差异无法单独归因于缓存复用。单机回环通信、单副本存储和串行客户端也限制了结论向并发集群的推广。此外，各组虽受相同的索引数量限制，却未按实际存储空间配平。
+
+\subsection{结论}
+在固定参数负载下，全量校准识别了少数不利的索引组合，连接代价重估未改变最终选择。在轮换负载下，覆盖金额列减少了回表，时间索引加快了最近订单查询，但移除区域索引增加了连接时延。若区域连接有明确的性能要求，单独比较加权时延不足以选择配置。后续应在新的数据种子、请求权重和并发度下，对预先确定的 P、R、固定 W 和固定 T 进行独立比较。
+
+% Set the references at the head of the last column.
+\newpage
+\begin{thebibliography}{10}
+\setlength{\itemsep}{8.5pt}
+\fontsize{9.6pt}{13pt}\selectfont\raggedright
+\bibitem{trek} S. Lightstone and P. Wang, “SQL:Trek Automated Index Design at Airbnb,” \emph{Proc. VLDB Endow.}, vol. 18, no. 12, pp. 5210--5222, 2025. doi: 10.14778/3750601.3750638.
+\bibitem{qpr} W. Wu, A. Dutt, G. Xu, V. Narasayya, and S. Chaudhuri, “Understanding and Detecting Query Performance Regression in Practical Index Tuning: [Experiments \& Analysis],” \emph{Proc. ACM Manag. Data}, vol. 3, no. 6, Art. 374, Dec. 2025. SIGMOD 2026. doi: 10.1145/3769839.
+\bibitem{join} PingCAP, “用 EXPLAIN 查看 JOIN 查询的执行计划,” \url{https://docs.pingcap.com/zh/tidb/stable/explain-joins/}.
+\bibitem{explain} PingCAP, “EXPLAIN ANALYZE,” \url{https://docs.pingcap.com/zh/tidb/stable/sql-statement-explain-analyze/}.
+\bibitem{sqlite} SQLite, “Database connection status parameters,” \url{https://www.sqlite.org/c3ref/c_dbstatus_options.html}.
+\bibitem{advisor} PingCAP, “索引推荐 (Index Advisor),” \url{https://docs.pingcap.com/zh/tidb/stable/index-advisor/}.
+\bibitem{cache} PingCAP, “下推计算结果缓存,” \url{https://docs.pingcap.com/zh/tidb/stable/coprocessor-cache/}.
+\bibitem{trace} PingCAP, “TRACE,” \url{https://docs.pingcap.com/zh/tidb/stable/sql-statement-trace/}.
+\bibitem{cpu} PingCAP, “TiDB 配置文件描述,” \url{https://docs.pingcap.com/zh/tidb/stable/tidb-configuration-file/}.
+\bibitem{format} Google, “Profile protocol buffer format,” \url{https://github.com/google/pprof/blob/main/proto/profile.proto}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,13 @@
+starting pd 641264
+starting tikv 641292
+starting tidb 641465
+TiDB ready 127.0.0.1:15413
+Run smoke
+Audited smoke
+Run cohort_smoke
+Audited cohort_smoke
+Run matrix
+Audited matrix
+Run holdout
+Audited holdout
+ALL_PASSED

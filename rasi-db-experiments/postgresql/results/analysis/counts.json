@@ -1,0 +1,15 @@
+{
+  "fixed_reads": 11340,
+  "fixed_replays": 90,
+  "fixed_traces": 540,
+  "post_reads": 4860,
+  "repair_traces": 408,
+  "rotating_reads": 42840,
+  "rotating_replays": 340,
+  "rotating_traces": 2040,
+  "update_batches": 243,
+  "visibility_reads": 4050,
+  "visibility_traces": 270,
+  "visibility_updates": 405,
+  "write_traces": 243
+}

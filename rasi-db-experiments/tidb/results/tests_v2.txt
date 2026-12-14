@@ -1,0 +1,23 @@
+test_action_space (test_rasi.Methods.test_action_space) ... ok
+test_end_to_end (test_rasi.Methods.test_end_to_end) ... ok
+test_index_identification (test_rasi.Methods.test_index_identification) ... ok
+test_missing (test_rasi.Methods.test_missing) ... ok
+test_no_flag_without_underestimation (test_rasi.Methods.test_no_flag_without_underestimation) ... ok
+test_nonadditive (test_rasi.Methods.test_nonadditive) ... ok
+test_objective (test_rasi.Methods.test_objective) ... ok
+test_parts (test_rasi.Methods.test_parts) ... ok
+test_sample (test_rasi.Methods.test_sample) ... ok
+test_score (test_rasi.Methods.test_score) ... ok
+test_threshold (test_rasi.Methods.test_threshold) ... ok
+test_two_gates (test_rasi.Methods.test_two_gates) ... ok
+test_cannot_shift_alarms (test_validation.FollowUp.test_cannot_shift_alarms) ... ok
+test_equal_requires_ten_percent (test_validation.FollowUp.test_equal_requires_ten_percent) ... ok
+test_pipeline (test_validation.FollowUp.test_pipeline) ... ok
+test_plan_shape (test_validation.FollowUp.test_plan_shape) ... ok
+test_shared_execution_and_audit (test_validation.FollowUp.test_shared_execution_and_audit) ... ok
+test_trace_counters_and_results (test_validation.FollowUp.test_trace_counters_and_results) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.850s
+
+OK

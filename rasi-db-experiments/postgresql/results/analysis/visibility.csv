@@ -1,0 +1,271 @@
+seed,hot,phase,group,query,ms,hot_updates,updates,vacuum_ms,catalog_pages,catalog_visible,path,duration,shared_hit,shared_read,heap_fetches,scans,sorts,join,rows_out,indices
+201,0.001,clean,N,Q2,0.173079,9000,9000,9.076324,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,0.12,117,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+201,0.001,clean,N,Q4,9.104359,9000,9000,9.076324,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.537,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+201,0.001,clean,T,Q2,0.112553,0,9000,56.600962,960,960,Aggregate > Index Only Scan:ix_si,0.034,4,0,0,Index Only Scan:ix_si,,,1,si
+201,0.001,clean,T,Q4,1.062382,0,9000,56.600962,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.076,442,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.001,clean,X,Q2,0.108819,0,9000,58.161944,960,960,Aggregate > Index Only Scan:ix_sk,0.031,4,0,0,Index Only Scan:ix_sk,,,1,sk
+201,0.001,clean,X,Q4,1.073205,0,9000,58.161944,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.083,442,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.001,dirty,N,Q2,0.184947,9000,9000,9.076324,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,0.101,117,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+201,0.001,dirty,N,Q4,9.923509,9000,9000,9.076324,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,18.218,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+201,0.001,dirty,T,Q2,0.166652,0,9000,56.600962,960,960,Aggregate > Index Only Scan:ix_si,0.066,119,0,123,Index Only Scan:ix_si,,,1,si
+201,0.001,dirty,T,Q4,1.600917,0,9000,56.600962,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.506,1720,0,1286,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.001,dirty,X,Q2,0.149787,0,9000,58.161944,960,960,Aggregate > Index Only Scan:ix_sk,0.136,115,0,111,Index Only Scan:ix_sk,,,1,sk
+201,0.001,dirty,X,Q4,1.554656,0,9000,58.161944,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.713,1720,0,1286,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.001,vacuum,N,Q2,0.175304,9000,9000,9.076324,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,0.104,117,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+201,0.001,vacuum,N,Q4,9.182106,9000,9000,9.076324,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.518,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+201,0.001,vacuum,T,Q2,0.113946,0,9000,56.600962,960,960,Aggregate > Index Only Scan:ix_si,0.035,4,0,0,Index Only Scan:ix_si,,,1,si
+201,0.001,vacuum,T,Q4,1.079076,0,9000,56.600962,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.083,442,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.001,vacuum,X,Q2,0.109117,0,9000,58.161944,960,960,Aggregate > Index Only Scan:ix_sk,0.031,4,0,0,Index Only Scan:ix_sk,,,1,sk
+201,0.001,vacuum,X,Q4,1.084583,0,9000,58.161944,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.118,442,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.3,clean,N,Q2,5.871597,9000,9000,9.234206,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,8.258,992,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+201,0.3,clean,N,Q4,9.222693,9000,9000,9.234206,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.597,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+201,0.3,clean,T,Q2,3.636346,0,9000,46.959941,960,960,Aggregate > Index Only Scan:ix_si,5.579,102,0,0,Index Only Scan:ix_si,,,1,si
+201,0.3,clean,T,Q4,1.154128,0,9000,46.959941,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.161,442,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.3,clean,X,Q2,2.830179,0,9000,58.693332,960,960,Aggregate > Index Only Scan:ix_sk,4.626,86,0,0,Index Only Scan:ix_sk,,,1,sk
+201,0.3,clean,X,Q4,1.166257,0,9000,58.693332,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.118,442,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.3,dirty,N,Q2,6.163262,9000,9000,9.234206,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,8.421,992,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+201,0.3,dirty,N,Q4,10.057353,9000,9000,9.234206,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,18.353,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+201,0.3,dirty,T,Q2,7.174183,0,9000,46.959941,960,960,Aggregate > Index Only Scan:ix_si,9.395,1062,0,36130,Index Only Scan:ix_si,,,1,si
+201,0.3,dirty,T,Q4,1.811355,0,9000,46.959941,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.785,1720,0,1286,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.3,dirty,X,Q2,13.334022,0,9000,58.693332,960,960,Aggregate > Index Only Scan:ix_sk,15.667,33819,0,34112,Index Only Scan:ix_sk,,,1,sk
+201,0.3,dirty,X,Q4,1.664805,0,9000,58.693332,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.595,1720,0,1286,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.3,vacuum,N,Q2,6.096576,9000,9000,9.234206,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,8.393,992,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+201,0.3,vacuum,N,Q4,9.384744,9000,9000,9.234206,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.718,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+201,0.3,vacuum,T,Q2,3.660819,0,9000,46.959941,960,960,Aggregate > Index Only Scan:ix_si,5.543,102,0,0,Index Only Scan:ix_si,,,1,si
+201,0.3,vacuum,T,Q4,1.184957,0,9000,46.959941,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.157,442,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.3,vacuum,X,Q2,2.836143,0,9000,58.693332,960,960,Aggregate > Index Only Scan:ix_sk,4.65,86,0,0,Index Only Scan:ix_sk,,,1,sk
+201,0.3,vacuum,X,Q4,1.165838,0,9000,58.693332,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.125,442,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.75,clean,N,Q2,10.083991,9000,9000,9.209904,960,960,Aggregate > Seq Scan,15.118,960,0,,Seq Scan,,,1,
+201,0.75,clean,N,Q4,9.235218,9000,9000,9.209904,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.593,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+201,0.75,clean,T,Q2,10.127493,0,9000,48.787134,960,960,Aggregate > Seq Scan,15.082,960,0,,Seq Scan,,,1,
+201,0.75,clean,T,Q4,1.154596,0,9000,48.787134,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.157,442,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.75,clean,X,Q2,6.016042,0,9000,49.608489,960,960,Aggregate > Index Only Scan:ix_sk,10.787,177,0,0,Index Only Scan:ix_sk,,,1,sk
+201,0.75,clean,X,Q4,1.151663,0,9000,49.608489,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.164,442,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.75,dirty,N,Q2,10.852774,9000,9000,9.209904,960,960,Aggregate > Seq Scan,15.824,960,0,,Seq Scan,,,1,
+201,0.75,dirty,N,Q4,9.991979,9000,9000,9.209904,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,18.271,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+201,0.75,dirty,T,Q2,10.915428,0,9000,48.787134,960,960,Aggregate > Seq Scan,15.739,960,0,,Seq Scan,,,1,
+201,0.75,dirty,T,Q4,1.803333,0,9000,48.787134,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.673,1720,0,1286,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.75,dirty,X,Q2,32.136511,0,9000,49.608489,960,960,Aggregate > Index Only Scan:ix_sk,36.372,86524,0,86878,Index Only Scan:ix_sk,,,1,sk
+201,0.75,dirty,X,Q4,1.634046,0,9000,49.608489,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.574,1720,0,1286,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.75,vacuum,N,Q2,10.165536,9000,9000,9.209904,960,960,Aggregate > Seq Scan,15.261,960,0,,Seq Scan,,,1,
+201,0.75,vacuum,N,Q4,9.323141,9000,9000,9.209904,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.823,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+201,0.75,vacuum,T,Q2,10.266387,0,9000,48.787134,960,960,Aggregate > Seq Scan,15.139,960,0,,Seq Scan,,,1,
+201,0.75,vacuum,T,Q4,1.160294,0,9000,48.787134,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.14,442,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+201,0.75,vacuum,X,Q2,6.220604,0,9000,49.608489,960,960,Aggregate > Index Only Scan:ix_sk,10.966,177,0,0,Index Only Scan:ix_sk,,,1,sk
+201,0.75,vacuum,X,Q4,1.16167,0,9000,49.608489,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.147,442,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.001,clean,N,Q2,0.174967,9000,9000,9.906311,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,0.096,106,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+202,0.001,clean,N,Q4,9.234647,9000,9000,9.906311,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.482,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+202,0.001,clean,T,Q2,0.111781,0,9000,56.853067,960,960,Aggregate > Index Only Scan:ix_si,0.034,4,0,0,Index Only Scan:ix_si,,,1,si
+202,0.001,clean,T,Q4,1.09733,0,9000,56.853067,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.092,431,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.001,clean,X,Q2,0.10224,0,9000,56.352195,960,960,Aggregate > Index Only Scan:ix_sk,0.031,4,0,0,Index Only Scan:ix_sk,,,1,sk
+202,0.001,clean,X,Q4,1.130296,0,9000,56.352195,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.093,431,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.001,dirty,N,Q2,0.188092,9000,9000,9.906311,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,0.099,106,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+202,0.001,dirty,N,Q4,10.013598,9000,9000,9.906311,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,18.212,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+202,0.001,dirty,T,Q2,0.154901,0,9000,56.853067,960,960,Aggregate > Index Only Scan:ix_si,0.061,108,0,110,Index Only Scan:ix_si,,,1,si
+202,0.001,dirty,T,Q4,1.700742,0,9000,56.853067,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.466,1708,0,1281,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.001,dirty,X,Q2,0.165033,0,9000,56.352195,960,960,Aggregate > Index Only Scan:ix_sk,0.069,107,0,103,Index Only Scan:ix_sk,,,1,sk
+202,0.001,dirty,X,Q4,1.701802,0,9000,56.352195,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.553,1708,0,1281,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.001,vacuum,N,Q2,0.181496,9000,9000,9.906311,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,0.099,106,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+202,0.001,vacuum,N,Q4,9.315403,9000,9000,9.906311,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.621,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+202,0.001,vacuum,T,Q2,0.119497,0,9000,56.853067,960,960,Aggregate > Index Only Scan:ix_si,0.032,4,0,0,Index Only Scan:ix_si,,,1,si
+202,0.001,vacuum,T,Q4,1.130085,0,9000,56.853067,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.099,431,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.001,vacuum,X,Q2,0.114386,0,9000,56.352195,960,960,Aggregate > Index Only Scan:ix_sk,0.029,4,0,0,Index Only Scan:ix_sk,,,1,sk
+202,0.001,vacuum,X,Q4,1.103812,0,9000,56.352195,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.111,431,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.3,clean,N,Q2,5.874845,9000,9000,9.260772,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,7.962,992,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+202,0.3,clean,N,Q4,9.249733,9000,9000,9.260772,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.44,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+202,0.3,clean,T,Q2,3.65417,0,9000,48.857838,960,960,Aggregate > Index Only Scan:ix_si,5.569,102,0,0,Index Only Scan:ix_si,,,1,si
+202,0.3,clean,T,Q4,1.155167,0,9000,48.857838,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.126,431,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.3,clean,X,Q2,2.765502,0,9000,48.403188,960,960,Aggregate > Index Only Scan:ix_sk,4.629,86,0,0,Index Only Scan:ix_sk,,,1,sk
+202,0.3,clean,X,Q4,1.157305,0,9000,48.403188,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.121,431,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.3,dirty,N,Q2,6.193933,9000,9000,9.260772,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,8.341,992,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+202,0.3,dirty,N,Q4,9.99194,9000,9000,9.260772,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,18.496,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+202,0.3,dirty,T,Q2,7.170366,0,9000,48.857838,960,960,Aggregate > Index Only Scan:ix_si,9.359,1062,0,35993,Index Only Scan:ix_si,,,1,si
+202,0.3,dirty,T,Q4,1.748182,0,9000,48.857838,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.743,1708,0,1281,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.3,dirty,X,Q2,13.201885,0,9000,48.403188,960,960,Aggregate > Index Only Scan:ix_sk,15.522,33713,0,33997,Index Only Scan:ix_sk,,,1,sk
+202,0.3,dirty,X,Q4,1.703367,0,9000,48.403188,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.617,1708,0,1281,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.3,vacuum,N,Q2,6.043198,9000,9000,9.260772,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,8.04,992,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+202,0.3,vacuum,N,Q4,9.356334,9000,9000,9.260772,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.636,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+202,0.3,vacuum,T,Q2,3.656714,0,9000,48.857838,960,960,Aggregate > Index Only Scan:ix_si,5.568,102,0,0,Index Only Scan:ix_si,,,1,si
+202,0.3,vacuum,T,Q4,1.155389,0,9000,48.857838,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.122,431,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.3,vacuum,X,Q2,2.805989,0,9000,48.403188,960,960,Aggregate > Index Only Scan:ix_sk,4.703,86,0,0,Index Only Scan:ix_sk,,,1,sk
+202,0.3,vacuum,X,Q4,1.153981,0,9000,48.403188,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.132,431,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.75,clean,N,Q2,10.139673,9000,9000,9.22875,960,960,Aggregate > Seq Scan,15.262,960,0,,Seq Scan,,,1,
+202,0.75,clean,N,Q4,9.284456,9000,9000,9.22875,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.608,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+202,0.75,clean,T,Q2,10.152771,0,9000,48.391102,960,960,Aggregate > Seq Scan,15.21,960,0,,Seq Scan,,,1,
+202,0.75,clean,T,Q4,1.152994,0,9000,48.391102,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.152,431,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.75,clean,X,Q2,6.024562,0,9000,49.176596,960,960,Aggregate > Index Only Scan:ix_sk,10.928,177,0,0,Index Only Scan:ix_sk,,,1,sk
+202,0.75,clean,X,Q4,1.157779,0,9000,49.176596,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.169,431,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.75,dirty,N,Q2,10.907819,9000,9000,9.22875,960,960,Aggregate > Seq Scan,15.86,960,0,,Seq Scan,,,1,
+202,0.75,dirty,N,Q4,10.039109,9000,9000,9.22875,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,18.297,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+202,0.75,dirty,T,Q2,10.849003,0,9000,48.391102,960,960,Aggregate > Seq Scan,15.769,960,0,,Seq Scan,,,1,
+202,0.75,dirty,T,Q4,1.747527,0,9000,48.391102,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.673,1708,0,1281,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.75,dirty,X,Q2,32.389086,0,9000,49.176596,960,960,Aggregate > Index Only Scan:ix_sk,38.709,86604,0,86965,Index Only Scan:ix_sk,,,1,sk
+202,0.75,dirty,X,Q4,1.648548,0,9000,49.176596,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.63,1708,0,1281,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.75,vacuum,N,Q2,10.227059,9000,9000,9.22875,960,960,Aggregate > Seq Scan,15.214,960,0,,Seq Scan,,,1,
+202,0.75,vacuum,N,Q4,9.408813,9000,9000,9.22875,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.68,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+202,0.75,vacuum,T,Q2,10.205824,0,9000,48.391102,960,960,Aggregate > Seq Scan,15.174,960,0,,Seq Scan,,,1,
+202,0.75,vacuum,T,Q4,1.160541,0,9000,48.391102,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.133,431,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+202,0.75,vacuum,X,Q2,6.200891,0,9000,49.176596,960,960,Aggregate > Index Only Scan:ix_sk,10.954,177,0,0,Index Only Scan:ix_sk,,,1,sk
+202,0.75,vacuum,X,Q4,1.159422,0,9000,49.176596,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.149,431,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.001,clean,N,Q2,0.159164,9000,9000,9.110077,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,0.1,116,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+203,0.001,clean,N,Q4,9.092131,9000,9000,9.110077,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.357,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+203,0.001,clean,T,Q2,0.113388,0,9000,57.494068,960,960,Aggregate > Index Only Scan:ix_si,0.035,4,0,0,Index Only Scan:ix_si,,,1,si
+203,0.001,clean,T,Q4,1.038328,0,9000,57.494068,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.008,376,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.001,clean,X,Q2,0.106446,0,9000,52.050857,960,960,Aggregate > Index Only Scan:ix_sk,0.032,4,0,0,Index Only Scan:ix_sk,,,1,sk
+203,0.001,clean,X,Q4,1.026286,0,9000,52.050857,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.035,376,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.001,dirty,N,Q2,0.186175,9000,9000,9.110077,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,0.108,116,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+203,0.001,dirty,N,Q4,9.854363,9000,9000,9.110077,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,18.281,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+203,0.001,dirty,T,Q2,0.158538,0,9000,57.494068,960,960,Aggregate > Index Only Scan:ix_si,0.092,118,0,118,Index Only Scan:ix_si,,,1,si
+203,0.001,dirty,T,Q4,1.477593,0,9000,57.494068,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.452,1428,0,1054,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.001,dirty,X,Q2,0.145597,0,9000,52.050857,960,960,Aggregate > Index Only Scan:ix_sk,0.103,110,0,106,Index Only Scan:ix_sk,,,1,sk
+203,0.001,dirty,X,Q4,1.517621,0,9000,52.050857,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.601,1428,0,1054,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.001,vacuum,N,Q2,0.178605,9000,9000,9.110077,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,0.104,116,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+203,0.001,vacuum,N,Q4,9.158174,9000,9000,9.110077,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.574,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+203,0.001,vacuum,T,Q2,0.114752,0,9000,57.494068,960,960,Aggregate > Index Only Scan:ix_si,0.035,4,0,0,Index Only Scan:ix_si,,,1,si
+203,0.001,vacuum,T,Q4,1.051341,0,9000,57.494068,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.004,376,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.001,vacuum,X,Q2,0.110845,0,9000,52.050857,960,960,Aggregate > Index Only Scan:ix_sk,0.03,4,0,0,Index Only Scan:ix_sk,,,1,sk
+203,0.001,vacuum,X,Q4,1.018564,0,9000,52.050857,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.044,376,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.3,clean,N,Q2,5.809479,9000,9000,10.252443,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,8.42,992,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+203,0.3,clean,N,Q4,9.12362,9000,9000,10.252443,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.316,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+203,0.3,clean,T,Q2,3.625365,0,9000,53.578503,960,960,Aggregate > Index Only Scan:ix_si,5.712,102,0,0,Index Only Scan:ix_si,,,1,si
+203,0.3,clean,T,Q4,1.096618,0,9000,53.578503,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.097,376,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.3,clean,X,Q2,2.868795,0,9000,66.469082,960,960,Aggregate > Index Only Scan:ix_sk,4.643,86,0,0,Index Only Scan:ix_sk,,,1,sk
+203,0.3,clean,X,Q4,1.093059,0,9000,66.469082,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.087,376,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.3,dirty,N,Q2,6.239988,9000,9000,10.252443,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,8.369,992,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+203,0.3,dirty,N,Q4,10.00906,9000,9000,10.252443,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,18.134,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+203,0.3,dirty,T,Q2,7.238784,0,9000,53.578503,960,960,Aggregate > Index Only Scan:ix_si,9.817,1062,0,36028,Index Only Scan:ix_si,,,1,si
+203,0.3,dirty,T,Q4,1.665654,0,9000,53.578503,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.539,1428,0,1054,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.3,dirty,X,Q2,13.25527,0,9000,66.469082,960,960,Aggregate > Index Only Scan:ix_sk,15.965,33693,0,33891,Index Only Scan:ix_sk,,,1,sk
+203,0.3,dirty,X,Q4,1.659712,0,9000,66.469082,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.452,1428,0,1054,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.3,vacuum,N,Q2,5.869128,9000,9000,10.252443,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,8.468,992,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+203,0.3,vacuum,N,Q4,9.183544,9000,9000,10.252443,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.623,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+203,0.3,vacuum,T,Q2,3.642759,0,9000,53.578503,960,960,Aggregate > Index Only Scan:ix_si,5.582,102,0,0,Index Only Scan:ix_si,,,1,si
+203,0.3,vacuum,T,Q4,1.102258,0,9000,53.578503,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.05,376,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.3,vacuum,X,Q2,2.800758,0,9000,66.469082,960,960,Aggregate > Index Only Scan:ix_sk,4.649,87,0,0,Index Only Scan:ix_sk,,,1,sk
+203,0.3,vacuum,X,Q4,1.107133,0,9000,66.469082,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.054,376,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.75,clean,N,Q2,10.046715,9000,9000,9.138258,960,960,Aggregate > Seq Scan,15.349,960,0,,Seq Scan,,,1,
+203,0.75,clean,N,Q4,9.126787,9000,9000,9.138258,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.497,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+203,0.75,clean,T,Q2,10.106823,0,9000,49.159597,960,960,Aggregate > Seq Scan,15.58,960,0,,Seq Scan,,,1,
+203,0.75,clean,T,Q4,1.094908,0,9000,49.159597,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.111,376,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.75,clean,X,Q2,5.997015,0,9000,49.698712,960,960,Aggregate > Index Only Scan:ix_sk,10.879,176,0,0,Index Only Scan:ix_sk,,,1,sk
+203,0.75,clean,X,Q4,1.105111,0,9000,49.698712,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.056,376,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.75,dirty,N,Q2,10.865206,9000,9000,9.138258,960,960,Aggregate > Seq Scan,15.815,960,0,,Seq Scan,,,1,
+203,0.75,dirty,N,Q4,9.988477,9000,9000,9.138258,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,18.212,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+203,0.75,dirty,T,Q2,10.849568,0,9000,49.159597,960,960,Aggregate > Seq Scan,15.797,960,0,,Seq Scan,,,1,
+203,0.75,dirty,T,Q4,1.659197,0,9000,49.159597,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.585,1428,0,1054,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.75,dirty,X,Q2,32.602871,0,9000,49.698712,960,960,Aggregate > Index Only Scan:ix_sk,37.144,86343,0,86700,Index Only Scan:ix_sk,,,1,sk
+203,0.75,dirty,X,Q4,1.557557,0,9000,49.698712,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.425,1428,0,1054,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.75,vacuum,N,Q2,10.141947,9000,9000,9.138258,960,960,Aggregate > Seq Scan,15.194,960,0,,Seq Scan,,,1,
+203,0.75,vacuum,N,Q4,9.246451,9000,9000,9.138258,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.603,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+203,0.75,vacuum,T,Q2,10.230365,0,9000,49.159597,960,960,Aggregate > Seq Scan,15.179,960,0,,Seq Scan,,,1,
+203,0.75,vacuum,T,Q4,1.094241,0,9000,49.159597,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.052,376,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+203,0.75,vacuum,X,Q2,6.199492,0,9000,49.698712,960,960,Aggregate > Index Only Scan:ix_sk,10.959,176,0,0,Index Only Scan:ix_sk,,,1,sk
+203,0.75,vacuum,X,Q4,1.095452,0,9000,49.698712,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.048,376,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.001,clean,N,Q2,0.179458,9000,9000,9.500315,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,0.105,122,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+204,0.001,clean,N,Q4,9.208748,9000,9000,9.500315,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.319,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+204,0.001,clean,T,Q2,0.114597,0,9000,57.348288,960,960,Aggregate > Index Only Scan:ix_si,0.038,4,0,0,Index Only Scan:ix_si,,,1,si
+204,0.001,clean,T,Q4,1.056284,0,9000,57.348288,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.032,390,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.001,clean,X,Q2,0.109148,0,9000,48.314437,960,960,Aggregate > Index Only Scan:ix_sk,0.032,4,0,0,Index Only Scan:ix_sk,,,1,sk
+204,0.001,clean,X,Q4,1.052298,0,9000,48.314437,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.011,390,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.001,dirty,N,Q2,0.204922,9000,9000,9.500315,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,0.107,122,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+204,0.001,dirty,N,Q4,9.977323,9000,9000,9.500315,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,18.173,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+204,0.001,dirty,T,Q2,0.177591,0,9000,57.348288,960,960,Aggregate > Index Only Scan:ix_si,0.078,124,0,130,Index Only Scan:ix_si,,,1,si
+204,0.001,dirty,T,Q4,1.64789,0,9000,57.348288,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.433,1516,0,1132,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.001,dirty,X,Q2,0.16684,0,9000,48.314437,960,960,Aggregate > Index Only Scan:ix_sk,0.072,122,0,118,Index Only Scan:ix_sk,,,1,sk
+204,0.001,dirty,X,Q4,1.575444,0,9000,48.314437,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.457,1516,0,1132,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.001,vacuum,N,Q2,0.16988,9000,9000,9.500315,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,0.131,122,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+204,0.001,vacuum,N,Q4,9.330837,9000,9000,9.500315,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.626,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+204,0.001,vacuum,T,Q2,0.120098,0,9000,57.348288,960,960,Aggregate > Index Only Scan:ix_si,0.037,4,0,0,Index Only Scan:ix_si,,,1,si
+204,0.001,vacuum,T,Q4,1.101563,0,9000,57.348288,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.067,390,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.001,vacuum,X,Q2,0.114071,0,9000,48.314437,960,960,Aggregate > Index Only Scan:ix_sk,0.034,4,0,0,Index Only Scan:ix_sk,,,1,sk
+204,0.001,vacuum,X,Q4,1.095549,0,9000,48.314437,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.077,390,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.3,clean,N,Q2,5.83935,9000,9000,36.748196,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,7.996,992,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+204,0.3,clean,N,Q4,9.175866,9000,9000,36.748196,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.431,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+204,0.3,clean,T,Q2,3.630954,0,9000,58.940694,960,960,Aggregate > Index Only Scan:ix_si,5.603,102,0,0,Index Only Scan:ix_si,,,1,si
+204,0.3,clean,T,Q4,1.101598,0,9000,58.940694,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.069,390,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.3,clean,X,Q2,2.779989,0,9000,61.228204,960,960,Aggregate > Index Only Scan:ix_sk,4.662,87,0,0,Index Only Scan:ix_sk,,,1,sk
+204,0.3,clean,X,Q4,1.121524,0,9000,61.228204,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.066,390,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.3,dirty,N,Q2,6.22095,9000,9000,36.748196,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,8.219,992,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+204,0.3,dirty,N,Q4,10.08691,9000,9000,36.748196,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,18.15,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+204,0.3,dirty,T,Q2,7.249269,0,9000,58.940694,960,960,Aggregate > Index Only Scan:ix_si,9.392,1062,0,36100,Index Only Scan:ix_si,,,1,si
+204,0.3,dirty,T,Q4,1.727604,0,9000,58.940694,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.65,1516,0,1132,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.3,dirty,X,Q2,13.410663,0,9000,61.228204,960,960,Aggregate > Index Only Scan:ix_sk,15.463,33947,0,34194,Index Only Scan:ix_sk,,,1,sk
+204,0.3,dirty,X,Q4,1.643117,0,9000,61.228204,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.469,1516,0,1132,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.3,vacuum,N,Q2,6.127688,9000,9000,36.748196,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,8.151,992,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+204,0.3,vacuum,N,Q4,9.316578,9000,9000,36.748196,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.519,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+204,0.3,vacuum,T,Q2,3.69218,0,9000,58.940694,960,960,Aggregate > Index Only Scan:ix_si,5.563,102,0,0,Index Only Scan:ix_si,,,1,si
+204,0.3,vacuum,T,Q4,1.1255,0,9000,58.940694,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.084,390,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.3,vacuum,X,Q2,2.854456,0,9000,61.228204,960,960,Aggregate > Index Only Scan:ix_sk,4.687,87,0,0,Index Only Scan:ix_sk,,,1,sk
+204,0.3,vacuum,X,Q4,1.137965,0,9000,61.228204,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.075,390,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.75,clean,N,Q2,10.152083,9000,9000,9.02547,960,960,Aggregate > Seq Scan,15.28,960,0,,Seq Scan,,,1,
+204,0.75,clean,N,Q4,9.30455,9000,9000,9.02547,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.555,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+204,0.75,clean,T,Q2,10.193954,0,9000,48.395928,960,960,Aggregate > Seq Scan,15.098,960,0,,Seq Scan,,,1,
+204,0.75,clean,T,Q4,1.145769,0,9000,48.395928,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.093,390,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.75,clean,X,Q2,6.077588,0,9000,59.410909,960,960,Aggregate > Index Only Scan:ix_sk,10.95,176,0,0,Index Only Scan:ix_sk,,,1,sk
+204,0.75,clean,X,Q4,1.13522,0,9000,59.410909,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.104,390,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.75,dirty,N,Q2,10.931485,9000,9000,9.02547,960,960,Aggregate > Seq Scan,15.728,960,0,,Seq Scan,,,1,
+204,0.75,dirty,N,Q4,10.066838,9000,9000,9.02547,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,18.191,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+204,0.75,dirty,T,Q2,10.939277,0,9000,48.395928,960,960,Aggregate > Seq Scan,15.872,960,0,,Seq Scan,,,1,
+204,0.75,dirty,T,Q4,1.758104,0,9000,48.395928,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.565,1516,0,1132,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.75,dirty,X,Q2,33.210884,0,9000,59.410909,960,960,Aggregate > Index Only Scan:ix_sk,38.135,86745,0,87120,Index Only Scan:ix_sk,,,1,sk
+204,0.75,dirty,X,Q4,1.64432,0,9000,59.410909,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.457,1516,0,1132,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.75,vacuum,N,Q2,10.19011,9000,9000,9.02547,960,960,Aggregate > Seq Scan,15.233,960,0,,Seq Scan,,,1,
+204,0.75,vacuum,N,Q4,9.334884,9000,9000,9.02547,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.736,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+204,0.75,vacuum,T,Q2,10.236069,0,9000,48.395928,960,960,Aggregate > Seq Scan,15.276,960,0,,Seq Scan,,,1,
+204,0.75,vacuum,T,Q4,1.136991,0,9000,48.395928,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.082,390,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+204,0.75,vacuum,X,Q2,6.27313,0,9000,59.410909,960,960,Aggregate > Index Only Scan:ix_sk,11.059,176,0,0,Index Only Scan:ix_sk,,,1,sk
+204,0.75,vacuum,X,Q4,1.134982,0,9000,59.410909,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.08,390,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.001,clean,N,Q2,0.178319,9000,9000,8.931528,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,0.109,117,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+205,0.001,clean,N,Q4,9.14276,9000,9000,8.931528,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.464,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+205,0.001,clean,T,Q2,0.116211,0,9000,56.759496,960,960,Aggregate > Index Only Scan:ix_si,0.034,4,0,0,Index Only Scan:ix_si,,,1,si
+205,0.001,clean,T,Q4,1.087956,0,9000,56.759496,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.12,463,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.001,clean,X,Q2,0.115106,0,9000,58.248048,960,960,Aggregate > Index Only Scan:ix_sk,0.033,4,0,0,Index Only Scan:ix_sk,,,1,sk
+205,0.001,clean,X,Q4,1.097934,0,9000,58.248048,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.095,463,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.001,dirty,N,Q2,0.185479,9000,9000,8.931528,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,0.101,117,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+205,0.001,dirty,N,Q4,9.823628,9000,9000,8.931528,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,18.165,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+205,0.001,dirty,T,Q2,0.160947,0,9000,56.759496,960,960,Aggregate > Index Only Scan:ix_si,0.095,119,0,122,Index Only Scan:ix_si,,,1,si
+205,0.001,dirty,T,Q4,1.511526,0,9000,56.759496,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.711,1792,0,1339,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.001,dirty,X,Q2,0.134269,0,9000,58.248048,960,960,Aggregate > Index Only Scan:ix_sk,0.064,114,0,110,Index Only Scan:ix_sk,,,1,sk
+205,0.001,dirty,X,Q4,1.499154,0,9000,58.248048,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.483,1792,0,1339,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.001,vacuum,N,Q2,0.17892,9000,9000,8.931528,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,0.103,117,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+205,0.001,vacuum,N,Q4,9.263187,9000,9000,8.931528,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.478,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+205,0.001,vacuum,T,Q2,0.111818,0,9000,56.759496,960,960,Aggregate > Index Only Scan:ix_si,0.034,4,0,0,Index Only Scan:ix_si,,,1,si
+205,0.001,vacuum,T,Q4,1.107858,0,9000,56.759496,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.129,463,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.001,vacuum,X,Q2,0.111506,0,9000,58.248048,960,960,Aggregate > Index Only Scan:ix_sk,0.033,4,0,0,Index Only Scan:ix_sk,,,1,sk
+205,0.001,vacuum,X,Q4,1.106793,0,9000,58.248048,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.09,463,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.3,clean,N,Q2,5.977211,9000,9000,9.410302,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,8.166,992,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+205,0.3,clean,N,Q4,9.330162,9000,9000,9.410302,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.633,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+205,0.3,clean,T,Q2,3.635241,0,9000,54.096205,960,960,Aggregate > Index Only Scan:ix_si,5.556,102,0,0,Index Only Scan:ix_si,,,1,si
+205,0.3,clean,T,Q4,1.195658,0,9000,54.096205,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.176,463,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.3,clean,X,Q2,2.859356,0,9000,59.228664,960,960,Aggregate > Index Only Scan:ix_sk,4.604,85,0,0,Index Only Scan:ix_sk,,,1,sk
+205,0.3,clean,X,Q4,1.205476,0,9000,59.228664,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.172,463,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.3,dirty,N,Q2,6.258575,9000,9000,9.410302,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,8.41,992,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+205,0.3,dirty,N,Q4,10.134712,9000,9000,9.410302,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,18.419,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+205,0.3,dirty,T,Q2,7.22127,0,9000,54.096205,960,960,Aggregate > Index Only Scan:ix_si,9.333,1062,0,35948,Index Only Scan:ix_si,,,1,si
+205,0.3,dirty,T,Q4,1.825559,0,9000,54.096205,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.811,1792,0,1339,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.3,dirty,X,Q2,13.505358,0,9000,59.228664,960,960,Aggregate > Index Only Scan:ix_sk,14.456,33661,0,33949,Index Only Scan:ix_sk,,,1,sk
+205,0.3,dirty,X,Q4,1.798892,0,9000,59.228664,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.641,1792,0,1339,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.3,vacuum,N,Q2,5.891405,9000,9000,9.410302,960,960,Aggregate > Bitmap Heap Scan > Bitmap Index Scan:ix_s,8.065,992,0,,Bitmap Heap Scan|Bitmap Index Scan:ix_s,,,1,s
+205,0.3,vacuum,N,Q4,9.279404,9000,9000,9.410302,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.532,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+205,0.3,vacuum,T,Q2,3.641666,0,9000,54.096205,960,960,Aggregate > Index Only Scan:ix_si,5.54,102,0,0,Index Only Scan:ix_si,,,1,si
+205,0.3,vacuum,T,Q4,1.16865,0,9000,54.096205,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.157,463,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.3,vacuum,X,Q2,2.793265,0,9000,59.228664,960,960,Aggregate > Index Only Scan:ix_sk,4.612,86,0,0,Index Only Scan:ix_sk,,,1,sk
+205,0.3,vacuum,X,Q4,1.177138,0,9000,59.228664,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.143,463,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.75,clean,N,Q2,10.175405,9000,9000,9.185607,960,960,Aggregate > Seq Scan,15.022,960,0,,Seq Scan,,,1,
+205,0.75,clean,N,Q4,9.393747,9000,9000,9.185607,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.727,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+205,0.75,clean,T,Q2,10.199309,0,9000,48.329502,960,960,Aggregate > Seq Scan,15.119,960,0,,Seq Scan,,,1,
+205,0.75,clean,T,Q4,1.223765,0,9000,48.329502,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.181,463,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.75,clean,X,Q2,6.125209,0,9000,60.279811,960,960,Aggregate > Index Only Scan:ix_sk,10.806,176,0,0,Index Only Scan:ix_sk,,,1,sk
+205,0.75,clean,X,Q4,1.200797,0,9000,60.279811,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.178,463,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.75,dirty,N,Q2,10.982941,9000,9000,9.185607,960,960,Aggregate > Seq Scan,15.816,960,0,,Seq Scan,,,1,
+205,0.75,dirty,N,Q4,10.19545,9000,9000,9.185607,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,18.399,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+205,0.75,dirty,T,Q2,10.975046,0,9000,48.329502,960,960,Aggregate > Seq Scan,15.839,960,0,,Seq Scan,,,1,
+205,0.75,dirty,T,Q4,1.924729,0,9000,48.329502,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.815,1792,0,1339,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.75,dirty,X,Q2,33.340512,0,9000,60.279811,960,960,Aggregate > Index Only Scan:ix_sk,38.715,86400,0,86804,Index Only Scan:ix_sk,,,1,sk
+205,0.75,dirty,X,Q4,1.933438,0,9000,60.279811,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.672,1792,0,1339,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.75,vacuum,N,Q2,10.222114,9000,9000,9.185607,960,960,Aggregate > Seq Scan,15.167,960,0,,Seq Scan,,,1,
+205,0.75,vacuum,N,Q4,9.42152,9000,9000,9.185607,960,960,Aggregate > Hash Join > Seq Scan > Hash > Seq Scan,17.702,1014,0,,Seq Scan|Seq Scan,,Hash Join,1,
+205,0.75,vacuum,T,Q2,10.272522,0,9000,48.329502,960,960,Aggregate > Seq Scan,15.207,960,0,,Seq Scan,,,1,
+205,0.75,vacuum,T,Q4,1.182782,0,9000,48.329502,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.182,463,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi
+205,0.75,vacuum,X,Q2,6.234823,0,9000,60.279811,960,960,Aggregate > Index Only Scan:ix_sk,10.974,176,0,0,Index Only Scan:ix_sk,,,1,sk
+205,0.75,vacuum,X,Q4,1.191275,0,9000,60.279811,960,960,Aggregate > Nested Loop > Seq Scan > Index Only Scan:ix_bi,1.171,463,0,0,Seq Scan|Index Only Scan:ix_bi,,Nested Loop,1,bi

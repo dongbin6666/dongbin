@@ -1,0 +1,75 @@
+{
+ "cases": [
+  [
+   101,
+   0.75
+  ],
+  [
+   104,
+   0.5
+  ],
+  [
+   102,
+   0.75
+  ],
+  [
+   101,
+   0.5
+  ],
+  [
+   43,
+   0.001
+  ],
+  [
+   105,
+   0.5
+  ],
+  [
+   103,
+   0.5
+  ],
+  [
+   102,
+   0.5
+  ],
+  [
+   105,
+   0.3
+  ],
+  [
+   41,
+   0.3
+  ],
+  [
+   103,
+   0.3
+  ]
+ ],
+ "mode": "study",
+ "code": {
+  "cluster.py": "66465749d86d6fc4ab8e3989bf073c67706a17b02ca108d132c032c485e69e46",
+  "workload.py": "985defe3302c8432be67e0295689c5523df487a28c2590915281ce2b4312235c",
+  "policy.py": "5860d4cbdeab539f31cbb06e9cc9ada139867791fe5f9f4bc89a46c68802893e",
+  "experiment.py": "cbfb49fcc36bf401a76ca46b77287289441a2c856dc3101cc6928968a606e229"
+ },
+ "static": {
+  "A": "",
+  "B": "b s f z",
+  "N": "s bt ft t",
+  "M": "s bi ft t",
+  "K": "s bi ft z",
+  "W": "si bi ft z",
+  "T": "si bi ft t",
+  "U": "si bt ft t",
+  "X": "sk bi ft t"
+ },
+ "pool": "AEKWTX",
+ "weights": {
+  "Q1": 8,
+  "Q2": 1,
+  "Q3": 5,
+  "Q4": 3,
+  "Q5": 2,
+  "Q6": 1
+ }
+}

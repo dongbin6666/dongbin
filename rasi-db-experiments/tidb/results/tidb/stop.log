@@ -1,0 +1,3 @@
+stopped tidb-server
+stopped tikv-server
+stopped pd-server

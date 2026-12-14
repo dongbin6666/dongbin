@@ -1,0 +1,29 @@
+AUDIT PASS cases 1 logical rows 8 physical configurations 2 timed queries 36 traced templates 12
+
+HOT 0.75 n 1 D Q2 test alarms 0
+sample Q2 alerts 0 calibration Q2 alerts 0
+group   L_ms   Q2_ms   flags(Q2/any)   cover_count   same_as_F   median_MiB   median_tuning_s
+A 1.033 0.8442 0/0 0 1 NA NA
+C 1.2854 0.8726 0/1 1 0 NA NA
+D 1.033 0.8442 0/0 0 1 NA 13.3494
+E 1.033 0.8442 0/0 0 1 NA 13.6628
+F 1.033 0.8442 0/0 0 1 NA 15.9894
+H 1.033 0.8442 0/0 0 1 NA 13.3494
+J 1.033 0.8442 0/0 0 1 NA NA
+V 1.033 0.8442 0/0 0 1 NA NA
+E paired L vs D reduction % [0.0]
+H paired L vs D reduction % [0.0]
+sample D Q2 TP FP FN TN 0 0 0 1
+full D Q2 TP FP FN TN 0 0 0 1
+A same as F 1 same as D 1 Q2 slower 0 any slower 0
+C same as F 0 same as D 0 Q2 slower 0 any slower 1
+D same as F 1 same as D 1 Q2 slower 0 any slower 0
+E same as F 1 same as D 1 Q2 slower 0 any slower 0
+F same as F 1 same as D 1 Q2 slower 0 any slower 0
+H same as F 1 same as D 1 Q2 slower 0 any slower 0
+J same as F 1 same as D 1 Q2 slower 0 any slower 0
+V same as F 1 same as D 1 Q2 slower 0 any slower 0
+median tuning seconds [('D', 13.3494), ('E', 13.6628), ('F', 15.9894), ('H', 13.3494)]
+paired H vs E tuning reduction % 2.29
+E vs V different 0
+101 0.75 {'risk': False, 'reason': 'no_new_index_join'}

@@ -1,0 +1,693 @@
+{
+ "cases": [
+  [
+   41,
+   0.3
+  ],
+  [
+   43,
+   0.75
+  ],
+  [
+   42,
+   0.001
+  ],
+  [
+   41,
+   0.001
+  ],
+  [
+   43,
+   0.3
+  ],
+  [
+   41,
+   0.75
+  ],
+  [
+   42,
+   0.3
+  ],
+  [
+   42,
+   0.75
+  ],
+  [
+   43,
+   0.001
+  ]
+ ],
+ "weights": {
+  "Q1": 8,
+  "Q2": 1,
+  "Q3": 5,
+  "Q4": 3,
+  "Q5": 2,
+  "Q6": 1
+ },
+ "cal": 9,
+ "reps": 21,
+ "sql": {
+  "0": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=100",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=400",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=200 AND tick>=30000",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=10",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=1 AND tick>=112800",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<119800 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "1": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=107",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=467",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=313 AND tick>=30097",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=11",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=112819",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<119727 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "2": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=114",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=534",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=426 AND tick>=30194",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=12",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=112838",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<119654 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "3": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=121",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=601",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=539 AND tick>=30291",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=13",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=112857",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<119581 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "4": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=128",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=668",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=652 AND tick>=30388",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=14",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=5 AND tick>=112876",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<119508 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "5": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=135",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=735",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=765 AND tick>=30485",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=15",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=1 AND tick>=112895",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<119435 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "6": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=142",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=802",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=878 AND tick>=30582",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=16",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=112914",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<119362 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "7": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=149",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=869",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=991 AND tick>=30679",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=17",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=112933",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<119289 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "8": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=156",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=936",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=1104 AND tick>=30776",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=18",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=112952",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<119216 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "9": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=163",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=1003",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=1217 AND tick>=30873",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=19",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=5 AND tick>=112971",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<119143 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "10": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=170",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=1070",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=1330 AND tick>=30970",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=20",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=1 AND tick>=112990",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<119070 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "11": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=177",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=1137",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=1443 AND tick>=31067",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=21",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=113009",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<118997 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "12": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=184",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=1204",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=1556 AND tick>=31164",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=22",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=113028",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<118924 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "13": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=191",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=1271",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=1669 AND tick>=31261",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=23",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=113047",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<118851 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "14": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=198",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=1338",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=1782 AND tick>=31358",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=24",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=5 AND tick>=113066",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<118778 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "15": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=205",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=1405",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=1895 AND tick>=31455",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=25",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=1 AND tick>=113085",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<118705 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "16": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=212",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=1472",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=2008 AND tick>=31552",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=26",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=113104",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<118632 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "17": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=219",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=1539",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=2121 AND tick>=31649",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=27",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=113123",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<118559 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "18": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=226",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=1606",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=2234 AND tick>=31746",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=28",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=113142",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<118486 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "19": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=233",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=1673",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=2347 AND tick>=31843",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=29",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=5 AND tick>=113161",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<118413 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "20": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=240",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=1740",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=2460 AND tick>=31940",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=30",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=1 AND tick>=113180",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<118340 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "21": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=247",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=1807",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=2573 AND tick>=32037",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=31",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=113199",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<118267 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "22": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=254",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=1874",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=2686 AND tick>=32134",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=32",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=113218",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<118194 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "23": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=261",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=1941",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=2799 AND tick>=32231",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=33",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=113237",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<118121 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "24": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=268",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=2008",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=2912 AND tick>=32328",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=34",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=5 AND tick>=113256",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<118048 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "25": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=275",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=2075",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=3025 AND tick>=32425",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=35",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=1 AND tick>=113275",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<117975 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "26": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=282",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=2142",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=3138 AND tick>=32522",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=36",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=113294",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<117902 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "27": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=289",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=2209",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=3251 AND tick>=32619",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=37",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=113313",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<117829 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "28": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=296",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=2276",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=3364 AND tick>=32716",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=38",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=113332",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<117756 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "29": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=303",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=2343",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=3477 AND tick>=32813",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=39",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=5 AND tick>=113351",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<117683 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "30": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=310",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=2410",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=3590 AND tick>=32910",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=40",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=1 AND tick>=113370",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<117610 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "31": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=317",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=2477",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=3703 AND tick>=33007",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=41",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=113389",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<117537 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "32": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=324",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=2544",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=3816 AND tick>=33104",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=42",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=113408",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<117464 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "33": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=331",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=2611",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=3929 AND tick>=33201",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=43",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=113427",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<117391 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "34": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=338",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=2678",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=4042 AND tick>=33298",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=44",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=5 AND tick>=113446",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<117318 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "35": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=345",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=2745",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=4155 AND tick>=33395",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=45",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=1 AND tick>=113465",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<117245 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "36": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=352",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=2812",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=4268 AND tick>=33492",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=46",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=113484",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<117172 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "37": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=359",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=2879",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=4381 AND tick>=33589",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=47",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=113503",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<117099 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "38": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=366",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=2946",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=4494 AND tick>=33686",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=48",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=113522",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<117026 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "39": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=373",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=3013",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=4607 AND tick>=33783",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=49",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=5 AND tick>=113541",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<116953 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "40": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=380",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=3080",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=4720 AND tick>=33880",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=50",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=1 AND tick>=113560",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<116880 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "41": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=387",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=3147",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=4833 AND tick>=33977",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=51",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=113579",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<116807 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "42": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=394",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=3214",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=4946 AND tick>=34074",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=52",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=113598",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<116734 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "43": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=401",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=3281",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=5059 AND tick>=34171",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=53",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=113617",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<116661 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "44": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=408",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=3348",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=5172 AND tick>=34268",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=54",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=5 AND tick>=113636",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<116588 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "45": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=415",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=3415",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=5285 AND tick>=34365",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=55",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=1 AND tick>=113655",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<116515 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "46": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=422",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=3482",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=5398 AND tick>=34462",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=56",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=113674",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<116442 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "47": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=429",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=3549",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=5511 AND tick>=34559",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=57",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=113693",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<116369 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "48": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=436",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=3616",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=5624 AND tick>=34656",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=58",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=113712",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<116296 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "49": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=443",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=3683",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=5737 AND tick>=34753",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=59",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=5 AND tick>=113731",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<116223 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "50": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=450",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=3750",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=5850 AND tick>=34850",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=60",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=1 AND tick>=113750",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<116150 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "51": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=457",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=3817",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=5963 AND tick>=34947",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=61",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=113769",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<116077 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "52": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=464",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=3884",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=6076 AND tick>=35044",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=62",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=113788",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<116004 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "53": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=471",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=3951",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=6189 AND tick>=35141",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=63",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=113807",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<115931 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "54": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=478",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=4018",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=6302 AND tick>=35238",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=64",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=5 AND tick>=113826",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<115858 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "55": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=485",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=4085",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=6415 AND tick>=35335",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=65",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=1 AND tick>=113845",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<115785 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "56": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=492",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=4152",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=6528 AND tick>=35432",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=66",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=113864",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<115712 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "57": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=499",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=4219",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=6641 AND tick>=35529",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=67",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=113883",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<115639 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "58": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=506",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=4286",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=6754 AND tick>=35626",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=68",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=113902",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<115566 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "59": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=513",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=4353",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=6867 AND tick>=35723",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=69",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=5 AND tick>=113921",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<115493 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "60": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=520",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=4420",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=6980 AND tick>=35820",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=70",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=1 AND tick>=113940",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<115420 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "61": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=527",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=4487",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=7093 AND tick>=35917",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=71",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=113959",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<115347 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "62": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=534",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=4554",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=7206 AND tick>=36014",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=72",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=113978",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<115274 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "63": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=541",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=4621",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=7319 AND tick>=36111",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=73",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=113997",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<115201 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "64": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=548",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=4688",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=7432 AND tick>=36208",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=74",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=5 AND tick>=114016",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<115128 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "65": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=555",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=4755",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=7545 AND tick>=36305",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=75",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=1 AND tick>=114035",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<115055 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "66": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=562",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=4822",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=7658 AND tick>=36402",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=76",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=114054",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<114982 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "67": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=569",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=4889",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=7771 AND tick>=36499",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=77",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=114073",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<114909 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "68": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=576",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=4956",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=7884 AND tick>=36596",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=78",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=114092",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<114836 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "69": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=583",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=5023",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=7997 AND tick>=36693",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=79",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=5 AND tick>=114111",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<114763 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "70": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=590",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=5090",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=8110 AND tick>=36790",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=80",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=1 AND tick>=114130",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<114690 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "71": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=597",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=5157",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=8223 AND tick>=36887",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=81",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=114149",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<114617 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "72": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=604",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=5224",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=8336 AND tick>=36984",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=82",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=114168",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<114544 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "73": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=611",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=5291",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=8449 AND tick>=37081",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=83",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=114187",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<114471 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "74": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=618",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=5358",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=8562 AND tick>=37178",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=84",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=5 AND tick>=114206",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<114398 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "75": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=625",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=5425",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=8675 AND tick>=37275",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=85",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=1 AND tick>=114225",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<114325 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "76": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=632",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=5492",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=8788 AND tick>=37372",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=86",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=114244",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<114252 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "77": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=639",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=5559",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=8901 AND tick>=37469",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=87",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=3 AND tick>=114263",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<114179 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "78": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=646",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=5626",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=9014 AND tick>=37566",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=88",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=4 AND tick>=114282",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<114106 ORDER BY tick DESC,id DESC LIMIT 30"
+  },
+  "79": {
+   "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=653",
+   "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=5693",
+   "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=9127 AND tick>=37663",
+   "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=89",
+   "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=5 AND tick>=114301",
+   "Q6": "SELECT id,tick FROM orders WHERE tick<114033 ORDER BY tick DESC,id DESC LIMIT 30"
+  }
+ },
+ "smoke": false
+}

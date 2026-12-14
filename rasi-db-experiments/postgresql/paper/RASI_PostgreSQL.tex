@@ -1,0 +1,410 @@
+\documentclass[journal]{IEEEtran}
+% Compile with XeLaTeX twice or with Tectonic. Fonts: Windows Chinese + Times.
+\renewcommand{\rmdefault}{lmr}
+\usepackage{xeCJK,amsmath,booktabs,url}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi,BoldItalicFont=SimHei,SmallCapsFont=SimSun]{SimSun}
+\setCJKsansfont{SimHei}
+\setCJKmonofont{SimSun}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\IEEEkeywordsname}{关键词}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\db}{PostgreSQL}
+\linespread{1.16}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{2em}
+\setlength{\columnsep}{14pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\raggedbottom
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<->cmr10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<->cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<->cmsy10}{}
+% Replace the project descriptor with the actual author and affiliation when available.
+\newcommand{\projectauthor}{分布式数据库课程项目}
+\begin{document}
+
+\newcommand{\figwide}[3]{\begin{figure*}[!t]\centering
+\noindent\hbox{\XeTeXpdffile "#1.pdf" width .985\linewidth}\par
+\caption{#2}\label{fig:#3}\end{figure*}}
+\newcommand{\thstyle}{\fontsize{8.5pt}{11.1pt}\selectfont\setlength{\tabcolsep}{2.4pt}\renewcommand{\arraystretch}{1.12}}
+\newcommand{\tn}[1]{\par\vspace{3pt}\raggedright{\footnotesize #1\par}}
+\title{PostgreSQL 覆盖索引的性能退化与维护时机选择}
+\author{\projectauthor\thanks{2026 年 12 月。课程研究稿。实验程序编写、数据分析和论文起草均使用了生成式人工智能辅助。}}
+\markboth{分布式数据库课程项目，2026 年 12 月}{PostgreSQL 覆盖索引的性能退化与维护时机选择}
+\maketitle
+\begin{abstract}
+覆盖索引可以减少堆表访问，但其收益会随数据更新而改变。本文在 PostgreSQL 16.2 上构建订单查询负载，将采样索引筛选与全量校准相结合，并通过执行器追踪分析查询退化的原因。在 25 个验证场景中，扩展候选集后的加权时延相对采样基线的配对降幅中位数为 76.58\%，与固定采用含金额键列的覆盖索引组合相比，降幅中位数为零。在热点商户占比 75\% 时，金额更新使同一条仅索引扫描的查询时延中位数由 6.025~ms 增至 32.603~ms，执行 \code{VACUUM} 后降至 6.221~ms。本文进一步根据维护代价和预计读取次数选择是否立即维护。在新种子的 45 组配对测试中，计入维护耗时后，该规则的累计耗时相对始终跳过维护和每次执行维护分别降低 50.70\% 和 36.28\%。在阈值附近的 20 组补测中，规则有 6 次未选中较快路径。
+\end{abstract}
+\begin{IEEEkeywords}
+PostgreSQL，覆盖索引，动态追踪，可见性映射，查询性能退化
+\end{IEEEkeywords}
+\setlength{\parskip}{1pt plus 0.2pt}
+\section{引言}
+一家商户在日终结算前更正了部分订单的金额，随后需要按金额下限反复计算交易总额。若索引已经包含商户和金额两列，查询能否一直从索引取得结果？在 PostgreSQL 中，即使执行计划仍显示 \code{Index Only Scan}，更新也可能迫使数据库逐条检查堆元组的可见性。对于拥有大量订单的商户，这些额外访问足以改变两种索引的性能排序。
+
+这一问题涉及两个时间尺度。建索引时，需要决定把哪些列放入索引，以及哪些列参与查找。订单更新后，索引定义并未变化，但可见性信息已经改变。此时，立即维护需要付出一次性代价，推迟维护则可能让后续每次读取都承担额外开销。只在建库完成后运行一轮只读查询，很难估计实际读写负载的代价。
+
+本文以 PostgreSQL 16.2 为研究对象，将 SQL:Trek 的采样筛选与 Wu 等人的查询性能退化检测方法用于同一组查询\cite{trek,qpr}。前者用于缩小候选集，后者用于检查连接方式的变化。本文在此基础上实现索引配置复核、逐项替换与独立回放，分别度量扩充候选集和动态选择配置的收益。
+
+研究依次考察三个问题。第一，在次级索引数量相同时，索引列的用途如何改变连接、排序和范围扫描？第二，批量更新金额后，哪些执行器指标能解释读取性能的变化？第三，若已知下一批读取次数，能否在计入维护耗时后降低整批查询的延迟？
+
+实验包括 34 组索引选择场景、15 组更新与维护场景，以及两批使用新种子的配对测试。各阶段均使用合成数据。研究范围限于单机、串行客户端及受控的缓存和维护条件。
+
+\section{相关工作与数据库机制}
+\figwide{protocol}{研究流程。样本筛选与校准使用不同参数。索引性能实验之后，另用独立种子估计维护代价，决策阈值在配对测试前确定。}{protocol}
+\subsection{基于实测的索引筛选}
+Lightstone 和 Wang 提出的 SQL:Trek 在样本库上创建候选索引，通过执行计划移除未使用的索引，再由查询的实测收益决定保留哪些索引。每次移除低收益索引后，系统重新执行工作负载，避免沿用已经失效的收益估计\cite{trek}。本文采用这一筛选过程，针对固定模板直接指定候选列。原方法在空间受限时按存储预算选择组合，本文将预算简化为索引数量，并单独报告索引的实际字节数。
+
+单个索引的收益取决于同一配置中的其他索引。例如，买家编号索引可以快速定位一名买家的订单，但跨买家汇总仍可能访问大量堆页。若在索引中附加金额列，优化器可能改用另一种连接算法。因此需要在同一数据和参数下比较完整配置。
+
+\subsection{查询退化与计划配对}
+Wu 等人将调优前后的执行计划配对，识别新增的高代价嵌套循环连接，并依据基线计划的实际行数估计基数误差，重算两份计划的代价\cite{qpr}。Ding 等人也讨论了在索引调优中约束单条查询退化的问题\cite{ding}。本文只适配其中的双表连接检查，在候选配置已经物理建成的条件下，用全量校准时延检验执行计划所提示的风险。
+
+\subsection{索引键、附加列与可见性}
+PostgreSQL 的 B 树索引可以将金额作为搜索键，也可以用 \code{INCLUDE} 将金额作为附加列。两者均能在叶节点提供金额。对商户等值条件和金额范围条件的组合，前者还允许通过金额缩小扫描范围，后者只能在定位商户后继续过滤\cite{include,multi}。对于带有 \code{LIMIT} 的有序查询，匹配排序要求的索引还可在取得足够记录后提前结束扫描\cite{ordering}。
+
+即使所需列均位于索引中，数据库仍需判断元组对当前快照是否可见。可见性映射按堆页记录全部元组是否对所有事务可见。若相应标志已置位，执行器可以跳过堆访问。更新会清除受影响页上的标志，普通 \code{VACUUM} 可以在条件满足时重新设置标志\cite{include,vacuum}。因此，判断覆盖索引的实际收益还需查看执行时发生的堆访问。
+
+\section{采样筛选与全量复核}
+\subsection{样本构建与候选评分}
+图~\ref{fig:protocol} 给出实验流程。本文将采样与全量复核的组合原型记为 RASI（Regression-Aware Sampling-based Index Selection）。每个场景有 $N=120\,000$ 笔订单和 12\,000 名买家。保留全部买家以维持关联关系，按固定种子无放回抽取订单并按主键升序装载。沿用 SQL:Trek 的采样比例和样本量上下限\cite{trek}，样本量为
+\begin{equation}
+n_s=\min\{N,10^6,\max(20\,000,\operatorname{round}(0.05N))\}.
+\end{equation}
+本实验中样本下限生效，实际抽取 2 万笔订单，占全表的 16.67\%。
+
+以仅有主键的配置 A 为基线。初始候选集包括订单表的商户、买家、状态和时间四个单列索引，买家与时间、状态与时间两个复合索引，以及买家表的区域索引。每轮先移除所有计划均未采用的索引。设 $t_i(S)$ 为查询模板 $i$ 在配置 $S$ 下的时延中位数，$w_i$ 为请求权重，$U_i(S)$ 为执行计划用到的索引集合。索引 $j$ 的评分为
+\begin{equation}
+g_j(S)=\sum_{i:\,j\in U_i(S)}w_i[t_i(A)-t_i(S)].
+\end{equation}
+沿用原方法的正净收益和单项改善条件，保留 $g_j>0$ 且至少使一条相关查询的时延下降 10\% 的索引。按评分降序取前四项，删除其他索引后重新生成计划并计时，直至集合不变。所得配置记为 D。多个索引可共享同一查询的收益，故各项评分不能相加作为总收益。
+
+\subsection{校准、退化判定与索引重选}
+在全量订单上更换查询参数。令 $b_i=t_i(A)$，$x_i=t_i(S)$，两者均以毫秒计。参照 SQL:Trek 第 4.5 节的敏感性分析\cite{trek}，仅当相对和绝对增量同时越过阈值时才将模板判为退化。定义
+\begin{align}
+r_i(S)&=\mathrm{I}\{x_i>1.10b_i\ \land\ x_i-b_i>0.2\},\\
+N_{\rm reg}(S)&=\sum_i r_i(S),\qquad L(S)=\frac{\sum_i w_ix_i}{\sum_i w_i}.\label{eq:l}
+\end{align}
+$N_{\rm reg}$ 对每种模板计一次，$L$ 衡量按请求频率加权的典型时延。低频查询对 $L$ 影响较小，仍有可能触发退化判定。
+
+对实测退化或被计划检查标记的查询，枚举每次仅删除一个相关索引的配置。若涉及商户单列索引，另允许追加金额作为附加列。保留原配置，出现实测退化时还允许回退至 A。按 $(N_{\rm reg},L,|S|)$ 的字典序取最小者。若退化数不变，只有 $L$ 改善超过 3\% 才接受修改。3\% 是本项目为控制计时波动而设定的经验值。完整流程记为 E，关闭计划检查的对照记为 V。
+
+\subsection{连接风险的适配范围}
+仅对订单与买家按编号等值连接的查询实施计划配对。当基线为哈希连接或归并连接、候选改用嵌套循环时，检查目标连接代价占根节点代价的比例与基线查询时延在六个模板中的百分位。二者均须超过 0.1\cite{qpr}。百分位按不大于当前时延的模板比例计算，最小值为 $1/6$，故第二项条件在本实验中不排除任何模板。
+
+按关系名匹配两侧输入。用基线实际行数 $a_u$ 和估计行数 $e_u$ 得到 $f_u=\max(1,a_u/e_u)$，令 $F=f_l f_r$。基线根代价 $C_0$ 和候选根代价 $C_1$ 的修正分别为
+\begin{align}
+\widehat C_0&=C_0+(F-1)(J_0-c_l-c_r),\\
+\widehat C_1&=C_1+(F-1)(J_1-c_{\rm outer}).
+\end{align}
+$J$ 为连接节点的总代价。基线扣除两个子节点代价，嵌套循环仅扣除外侧代价，以保留重复探查内侧的成本。若 $F>1$ 且 $\widehat C_1>\widehat C_0$ 则提示风险。节点缺失或代价不一致时返回未知。该规则只用于初始配置 D 的复核，不能据此推断扩展候选中的所有计划均经过此项检查。
+
+\section{实验设计与动态追踪}
+\subsection{运行环境与数据生成}
+实验在 A40 服务器的 Linux 容器内完成，处理器为 Intel Xeon Gold 5318Y，客户端使用 Python 3.12.8 和 psycopg2 2.9.10。PostgreSQL 由 pgserver 0.1.4 提供，实际版本为 16.2。数据库使用本地临时文件系统，仅接受私有 Unix 套接字连接。实验未使用 GPU。
+
+每个实例设置 384~MiB 共享缓冲区和 16~MiB 工作内存，保留同步提交、\code{fsync} 及整页写入，关闭 JIT 和并行查询。为控制可见性变化，临时实例关闭自动清理，在规定阶段手动执行维护。订单表的填充因子设为 80。每份数据在建索引前执行 \code{VACUUM (FREEZE, ANALYZE)}，实验会话的统计目标设为 500。索引场景按固定随机顺序分配给三个独立实例，每个实例绑定两个互不重叠的逻辑处理器，单个客户端串行发出请求。实例之间仍共享主机和存储设备。
+
+\begin{table}[!htb]
+\centering\caption{订单查询模板与请求权重}\label{tab:q}
+\thstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clrl@{}}
+\toprule
+编号 & 查询操作 & 权重 & 主要考察环节\\\midrule
+Q1 & 普通商户金额求和 & 8 & 少量记录定位\\
+Q2 & 热点商户金额过滤与求和 & 1 & 范围扫描和回表\\
+Q3 & 按买家和时间汇总金额 & 5 & 复合索引过滤\\
+Q4 & 按区域连接买家与订单 & 3 & 连接和内侧探查\\
+Q5 & 统计指定状态的近期订单 & 2 & 等值与范围条件\\
+Q6 & 截止时刻前最近 30 笔订单 & 1 & 排序和提前终止\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+每笔订单以概率 $p$ 分配给 1 号商户，剩余订单均匀分给另外 1\,000 家。下文以 $p$ 表示热点占比，实际笔数由随机抽样决定。买家分属 100 个区域，订单状态有五种，金额取 100 至 50\,000 的整数分，时间序号与订单主键同步递增。相同种子下只改变 $p$，其余字段保持一致。表~\ref{tab:q} 中的六个模板拥有相同的正式计时次数，请求权重仅用于汇总和构造读写批次。
+
+\subsection{候选配置与对照关系}
+样本筛选没有机会评估初始七个候选以外的索引。为检验这一限制，本文保留 D、E、V，另建固定配置用于逐项对照，见表~\ref{tab:idx}。A 仅保留主键，B 在订单表的商户、买家、状态和买家表的区域上建立四个单列索引。N 至 X 均使用四个附加索引，其中一个固定为（状态，时间）。
+
+\begin{table}[!htb]
+\centering\caption{扩展候选及单项对照中的索引定义}\label{tab:idx}
+\thstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clll@{}}
+\toprule
+组 & 商户索引 & 买家索引 & 第四项索引\\\midrule
+N & 商户 & 买家，时间 & 时间，主键\\
+M & 商户 & 买家，时间 $+$ 金额 & 时间，主键\\
+K & 商户 & 买家，时间 $+$ 金额 & 区域\\
+W & 商户 $+$ 金额 & 买家，时间 $+$ 金额 & 区域\\
+T & 商户 $+$ 金额 & 买家，时间 $+$ 金额 & 时间，主键\\
+U & 商户 $+$ 金额 & 买家，时间 & 时间，主键\\
+X & 商户，金额 & 买家，时间 $+$ 金额 & 时间，主键\\
+\bottomrule
+\end{tabular*}
+\tn{逗号分隔有序键列，$+$ 表示通过 \code{INCLUDE} 附加非键列。区域索引属于买家表。第四项中的时间与主键均按降序排列。}
+\end{table}
+
+比较 U 与 T 可以检验买家索引附加金额的作用。N 与 M 重复这一比较，但不在商户索引中存储金额。W 与 T 在区域过滤和时间排序之间分配最后一个索引名额。T 与 X 的区别则在于金额是否参与商户索引的搜索。这些对照均保持索引数量不变，实际大小和构建时间仍有差异。
+
+\subsection{参数轮换与配置选择}
+固定参数实验在筛选、校准、测试三个阶段分别使用不同常量，同一阶段内重复请求。以 Q2 为例，三个阶段的金额下限分别为 200、273 和 346 分。轮换实验则在每轮改变商户编号、金额下限、买家、区域、订单状态或时间边界。每轮将所有配置与六个模板的组合随机打乱，同一模板在各配置上使用相同参数。
+
+扩展策略 P 在 A、E、K、W、T、X 中选择。其余配置用于基线或单项对照。设 $[z]_+=\max(0,z)$，根据轮换校准记录计算
+\begin{equation}
+\Phi(S)=L(S)+\max_i[x_i-\max(1.10b_i,b_i+0.2)]_+ .
+\end{equation}
+第二项是最严重的模板退化超出双阈值的毫秒数。P 选择 $\Phi$ 最小的配置。作为对照，严格策略 R 先排除 $N_{\rm reg}>0$ 的配置，再选择 $L$ 最小者。两种规则在评分相同时均优先选择索引较少者，若相对 A 的评分降幅不超过 3\%，则保留 A。两者在正式测试前确定，测试时不再调整。P 和 R 共用轮换校准结果，固定参数测试也沿用这次选择。
+
+\subsection{计时协议与独立验证}
+主实验使用种子 41--43 和 0.1\%、30\%、75\% 三档热点占比。验证实验更换为种子 101--105，再加入 10\% 和 50\% 两档。主实验覆盖两种参数协议，验证实验只执行轮换协议。样本评估和全量校准各计时 9 轮。轮换参数编号 1--9 用于校准，10--30 用于测试，31 用于追踪。每次测试先预热 1 轮，再独立计时 21 轮。
+
+\begin{table}[!htb]
+\centering\caption{只读测试的规模与追踪记录}\label{tab:scale}
+\thstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+协议及数据 & 场景数 & 配置回放 & 计时次数 & 追踪份数\\\midrule
+固定参数主实验 & 9 & 90 & 11\,340 & 540\\
+轮换参数主实验 & 9 & 90 & 11\,340 & 540\\
+轮换参数验证 & 25 & 250 & 31\,500 & 1\,500\\\midrule
+合计 & 43 & 430 & 54\,180 & 2\,580\\
+\bottomrule
+\end{tabular*}
+\tn{前两行使用相同的九组数据，合计对应 34 组不同的种子与热点占比。未计入筛选、校准、更新和维护实验。}
+\end{table}
+
+如表~\ref{tab:scale} 所示，各场景的 14 个逻辑标签对应 10 份不同的物理配置。同一配置只计时一次。客户端从发出语句计时至完整取回结果，校验、建索引和采集计划均在计时区间外。各组逐次比对结果摘要，另在 Python 中按种子重建订单，直接按商户、买家、区域和状态汇总，独立核对六类查询的期望结果。
+
+\figwide{join}{验证场景中 Q4 的执行计划对照（种子 101，热点占比 30\%，区域 41）。图中省略最上层的聚合节点，底部数值来自该节点。两条路径均产生 1\,035 行连接结果，时间为单次追踪值。}{join}
+\subsection{执行器追踪与配对统计}
+本文从 PostgreSQL 16.2 官方源码编译 \code{auto\_explain}，仅在诊断连接中加载。模块在执行器运行时记录各节点的实际行数、循环次数、执行时间、共享缓冲区访问和堆访问等信息，以 JSON 格式返回\cite{auto,explain}。追踪会增加逐节点计时开销，故所有性能提升均由另一条不加载该模块的连接测得。父节点累计时间包含子节点工作，不能沿计划树重复求和。共享缓冲命中次数也不等于物理磁盘读取次数。
+
+先按式~\eqref{eq:l} 计算每个场景的 $L$，再对场景取中位数。P95 将每次计时按模板权重展开后，取最近秩的第 95 百分位数。对目标配置 $a$ 和参照配置 $b$，在相同种子和热点占比下计算
+\begin{equation}
+\Delta_j(a,b)=100\left(1-\frac{L_j(a)}{L_j(b)}\right)\%.
+\end{equation}
+报告 $\Delta_j$ 的中位数。相同计算也用于单模板时延与读写耗时。直接用两组中位数计算的降幅可能不同。各轮重复测量不作为独立场景进行统计推断。
+
+\figwide{skew}{热点占比对查询时延的影响。(a) 三种商户索引下 Q2 的时延。(b) 三组候选配置的加权时延。各点为验证集五个种子的中位数。}{skew}
+\section{只读性能与热点定位}
+\subsection{固定参数与轮换参数的对照}
+表~\ref{tab:main} 给出主实验结果。在两种协议下，D 的加权时延中位数均约为 1.85~ms，明显低于主键基线。B 虽能加速商户和买家查找，却仍需为最近订单查询扫描和排序。D 在全部 34 个场景中均选择商户、时间、买家与时间、状态与时间四个索引，解决了其中大部分排序开销。
+
+\begin{table}[!htb]
+\centering\caption{九个主场景的时延中位数（ms）}\label{tab:main}
+\thstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{固定参数}&\multicolumn{3}{c}{轮换参数}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+组 & $L$ & Q4 & Q6 & $L$ & Q4 & Q6 \\\midrule
+A & 7.783 & 9.362 & 21.667 & 7.761 & 9.346 & 21.443\\
+B & 3.253 & 8.945 & 21.731 & 3.238 & 8.910 & 21.492\\
+D & 1.847 & 9.430 & 0.157 & 1.853 & 9.420 & 0.138\\
+W & 1.463 & 0.692 & 21.744 & 1.459 & 0.697 & 21.464\\
+T & 0.472 & 1.188 & 0.136 & 0.480 & 1.194 & 0.129\\
+X & 0.432 & 1.183 & 0.143 & 0.441 & 1.193 & 0.123\\
+P & 0.432 & 1.183 & 0.143 & 0.441 & 1.194 & 0.124\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+全量校准没有发现 D 相对 A 越过双阈值的模板，Q4 也没有从基线连接切换为嵌套循环。因此没有场景触发代价重估。E、V 与 D 的物理配置始终相同。该结果仅能说明本负载没有触发修正规则，无法据此评价连接风险检测器的召回率。
+
+\subsection{金额覆盖如何改变连接路径}
+在新种子验证中，U 和 T 只相差买家索引中的金额附加列。图~\ref{fig:join} 展示同一组参数下的执行计划。U 需要从订单表读取金额，优化器采用哈希连接并顺序扫描 12 万笔订单。T 先从买家表筛出 104 名买家，再以买家编号进行 104 次索引探查。订单金额已存储在索引中，本次追踪未发生堆访问。
+
+这种变化在 25 个验证场景中保持一致。U 的 Q4 均为哈希连接，T 均为嵌套循环，根节点共享缓冲命中次数的中位数由 1\,014 降至 372。未启用追踪的 Q4 时延中位数由 9.429~ms 降至 1.207~ms，配对降幅中位数为 87.26\%。在商户索引不包含金额的 N 与 M 之间重复比较，降幅为 87.12\%。这也说明连接方式的变化本身不足以判定查询退化。
+
+\subsection{金额作为键列和附加列的差异}
+\begin{table}[!htb]
+\centering\caption{25 个验证场景的时间与空间开销中位数}\label{tab:val}
+\thstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+组 & $L$ & P95 & Q2 & Q4 & Q6 & MiB\\\midrule
+A & 7.759 & 10.017 & 9.104 & 9.330 & 21.412 & 0.00\\
+B & 3.230 & 9.196 & 6.120 & 8.909 & 21.477 & 2.82\\
+D/E/V & 1.851 & 9.460 & 6.125 & 9.409 & 0.135 & 8.61\\
+N & 1.853 & 9.462 & 6.137 & 9.428 & 0.130 & 8.61\\
+M & 0.620 & 1.301 & 6.174 & 1.211 & 0.128 & 9.64\\
+K & 1.614 & 6.409 & 6.147 & 0.703 & 21.515 & 7.15\\
+W & 1.459 & 3.752 & 3.683 & 0.700 & 21.492 & 8.91\\
+T & 0.463 & 1.304 & 3.702 & 1.207 & 0.126 & 11.41\\
+U & 1.704 & 9.454 & 3.669 & 9.429 & 0.128 & 10.38\\
+X & 0.431 & 1.268 & 2.967 & 1.199 & 0.127 & 11.34\\
+P/R & 0.431 & 1.299 & 2.967 & 1.205 & 0.127 & 11.34\\
+\bottomrule
+\end{tabular*}
+\tn{各时间列以 ms 计。末列为附加索引的合计大小，不包含主键。共用同一份测量的组在表中合并。}
+\end{table}
+
+表~\ref{tab:val} 中，M、T、X 的买家索引、状态索引与时间索引相同，差别集中在商户索引。图~\ref{fig:skew}(a) 显示，热点占比为 0.1\% 时，三组的 Q2 时延中位数分别为 0.228、0.113 和 0.111~ms。热点占比升至 75\% 时，T 与 M 的耗时分别为 10.388 和 10.415~ms，而 X 仍可在 6.521~ms 内完成查询。
+
+追踪解释了这一差异。在占比为 30\%、种子为 101 的场景中，诊断参数将金额下限设为 2\,477 分。T 与 X 均采用仅索引扫描，返回 34\,263 行，堆访问次数均为零。T 的商户等值条件出现在 \code{Index Cond} 中，金额条件位于 \code{Filter}。X 将两项条件都用于索引搜索，共享缓冲命中次数由 102 降至 89。即使都无需回表，两种索引所需检查的索引项也可能不同。
+
+在 25 份对应的 Q2 追踪中，T 有 20 次采用仅索引扫描，另五次在热点占比 75\% 时采用顺序扫描。X 全部采用仅索引扫描。按未追踪的计时结果，X 在 23 个场景中快于 T，Q2 配对降幅中位数为 20.12\%，最差场景却慢了 4.26\%。索引列的选择仍需结合查询的实际过滤范围。
+
+\figwide{visibility}{更新与维护前后 T、X 两种配置的 Q2 时延（ms）。每组柱高为五个种子的时延中位数，三个子图的纵轴尺度不同。}{vis}
+\subsection{区域索引与排序索引的取舍}
+W 通过区域索引减少了买家表的扫描。将该索引替换为订单表的时间与主键降序索引后，T 的 Q4 时延相对 W 的配对增幅中位数为 70.98\%。另一方面，W 的 Q6 必须扫描订单并进行前 30 项排序，T 能够沿索引顺序取得结果。两组 Q6 的共享缓冲命中次数中位数分别为 960 和 4，时延配对降幅中位数为 99.41\%。
+
+图~\ref{fig:skew}(b) 中，T 在五档热点占比下均比 W 具有更低的加权时延。虽然 Q6 的权重仅为 Q4 的三分之一，省去扫描与排序所节省的时间仍足以抵消区域连接的额外开销。跨 25 个场景，T 相对 W 的 $L$ 配对降幅中位数为 68.18\%。
+
+\subsection{区分候选配置和选择规则的收益}
+在验证集上，P 有 21 次选择 X，4 次选择 T。相对于 A、B 和 D，P 的 $L$ 配对降幅中位数分别为 94.40\%、86.54\% 和 76.58\%。但与固定 X 相比，P 仅在两个场景中更快，另两个场景更慢，其余 21 个场景使用同一配置。差异范围为 $-5.10\%$ 至 $3.00\%$，中位数为零。
+
+在全部 34 组数据的轮换校准中，六个候选均未出现相对 A 的双阈值退化。软惩罚项始终为零，严格约束也未排除任何候选，故 P 与 R 的决策完全相同。这组实验支持扩展候选索引，却没有证明惩罚函数或风险检测本身能进一步提速。验证集中 X 的附加索引占用 11.34~MiB，D 为 8.61~MiB。索引数量相同并没有消除空间成本差异。
+
+\section{金额更新后的性能变化}
+\subsection{配对读写代价}
+只读实验在新建且已清理的表上测量。实际业务中，金额一旦改变，覆盖该列的索引也要维护。为观察这一代价，在九个主场景中选择 N、T、X，每种配置连续执行九个批次。每批随机抽取 1\,000 个不同主键，以单条更新语句将金额各增加一分。三个配置共用主键集合，执行顺序随机。提交后按表~\ref{tab:q} 的权重混排 20 次读取。每批核对修改行数、金额总和、按主键加权的金额总和及查询结果，最后核对全表金额序列。
+
+\begin{table}[!htb]
+\centering\caption{配对读写批次的分项耗时与日志增量}\label{tab:write}
+\thstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+组 & 更新与提交 & 20 次读取 & 整批耗时 & WAL 增量（B）\\\midrule
+N & 3.948 & 40.730 & 44.909 & 138\,208\\
+T & 13.338 & 16.071 & 29.772 & 474\,576\\
+X & 13.499 & 22.017 & 35.703 & 474\,744\\
+\bottomrule
+\end{tabular*}
+\tn{时延单位为 ms。各列先在每个场景的九批中取中位数，再跨场景取中位数。整批耗时按每批相加后另取中位数。}
+\end{table}
+
+表~\ref{tab:write} 汇总了 243 个事务和 4\,860 次提交后读取。更新耗时包括更新语句与提交，不含开启事务和查询统计计数器的时间。预写日志（WAL）增量由更新开始前与提交后的日志插入位置相减得到\cite{wal}，可能包含同一实例的后台活动，不等同于磁盘写入字节数。X 的更新及提交耗时相对 N 的配对增幅中位数为 243.10\%，但整批耗时下降了 20.66\%。
+
+这一汇总值掩盖了热点集中的情况。当 $p=75\%$ 时，N、T 和 X 的整批耗时中位数分别为 49.053、33.376 和 54.967~ms。X 的读取耗时仍比 N 低，但不足以抵消维护开销，整批耗时相对 N 的配对增幅中位数为 11.86\%。原本在只读阶段占优的 X 在这一组合中落后于 T 和 N。
+
+\subsection{区分索引维护和可见性检查}
+PostgreSQL 的堆内更新（HOT）允许在满足条件时复用已有索引项。常规 B 树索引所引用的列不能被修改，原堆页还要有空间容纳新版本\cite{hot}。N 没有任何索引引用金额列。T 与 X 均将金额存入两项索引，即使金额只是附加列，更新也会改变索引项。
+
+另选种子 201--205 和三档热点占比，共 15 个场景，重新装载三种配置。每个场景执行九次各 1\,000 行的更新，批次间不穿插测试读取。更新后强制刷新后端统计，通过 \code{pg\_stat\_user\_tables} 读取每份新表的累计计数\cite{stat}。15 个场景中，N 的 9\,000 次行更新均为 HOT，T、X 则均为零。由于 N 与另外两组同时相差两个金额列，不能由此分摊各索引的独立写入成本。
+
+\figwide{decision}{独立测试中两条路径的批次耗时。每个点为五个种子的中位数，横轴使用对数刻度。实心方块对应的耗时已计入一次维护。}{decision}
+\subsection{同一执行计划下的时延反转}
+在更新前、更新后和执行普通 \code{VACUUM} 后，对 Q2、Q4 各预热一次，再计时 15 次，配置与模板交错回放。三个阶段固定使用编号 61 的查询参数，Q2 的金额下限为 4\,487 分，Q4 的区域编号为 71。每阶段另做一次执行器追踪。对更新前与更新后的查询分别计算期望结果，并确认维护没有改变输出。
+
+图~\ref{fig:vis} 中，$p=75\%$ 时 T 的 Q2 始终采用顺序扫描，三个阶段的时延中位数依次为 10.153、10.915 和 10.236~ms。X 的计划始终为仅索引扫描，更新后的时延却升至 32.603~ms，约为 T 的三倍。清理后 X 恢复至 6.221~ms，相对更新后的配对降幅中位数为 80.98\%。
+
+\begin{table}[!htb]
+\centering\caption{配置 X 的 Q2 时延与更新后的堆访问次数}\label{tab:heap}
+\thstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+热点占比 & 更新前 & 更新后 & 维护后 & 堆访问次数\\\midrule
+0.1\% & 0.109 & 0.150 & 0.112 & 110\\
+30\% & 2.830 & 13.334 & 2.806 & 33\,997\\
+75\% & 6.025 & 32.603 & 6.221 & 86\,878\\
+\bottomrule
+\end{tabular*}
+\tn{时延以 ms 计。表中数值为五个种子的中位数。更新前与维护后的堆访问次数均为零。}
+\end{table}
+
+如表~\ref{tab:heap} 所示，在热点占比 75\% 时，X 的堆访问次数中位数从零增至 86\,878，维护后回到零。这些访问针对元组的可见性检查，同一个堆页可能被多次访问，不能将该计数换算为独立读取的磁盘页数。相比之下，同一配置下 Q4 在更新后的堆访问次数中位数仅为 1\,281，维护后的时延配对降幅中位数为 32.25\%。两条查询使用同一张表，但维护收益不同。
+
+仅凭目录估计也难以及时识别变化。配置 X 的 15 份订单表在三个阶段记录的 \code{relpages} 和 \code{relallvisible} 均为 960，执行器实测的堆访问却发生了显著变化。实验因此采用真实请求的时延差来估计一次维护能节省的时间。
+
+\section{更新后的维护时机选择}
+\subsection{用读取次数估计维护收益}
+对配置 X 而言，更新后的每次热点商户汇总都会重复检查可见性。如果只查询一次，直接完成这次检查可能更快。如果同一份数据要反复读取，先清理堆表就可能更省时。为分离这两项代价，本文考虑一段边界明确的工作负载，即一轮金额更新刚刚结束，下一轮更新之前预计有 $b$ 次相同的 Q2 查询。
+
+以第六节中的 15 个场景估计参数。对热点占比 $p$、种子 $s$，记 $v_{ps}$ 为一次普通 \code{VACUUM} 的实测耗时，$t^{u}_{ps}$ 和 $t^{v}_{ps}$ 分别为更新后、维护后 15 次 Q2 的时延中位数。令
+\begin{align}
+c_p&=\operatorname{median}_{s}\,v_{ps},\\
+d_p&=\operatorname{median}_{s}\,(t^{u}_{ps}-t^{v}_{ps}).
+\end{align}
+先在种子内求差，可以保留同一组数据在维护前后的对应关系。只有 $b\,d_p>c_p$ 时才立即执行维护。若 $d_p>0$，使维护获益的最小整数读取次数为
+\begin{equation}
+b_{\min}(p)=\left\lfloor c_p/d_p\right\rfloor+1.
+\end{equation}
+若 $d_p\leq 0$ 或两种路径的预计耗时相同，保留当前状态。
+
+\begin{table}[!htb]
+\centering\caption{由三阶段实验估算的维护阈值}\label{tab:rule}
+\thstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}
+\toprule
+热点占比 & $c_p$（ms） & $d_p$（ms） & $b_{\min}$ & 立即维护的测试点\\\midrule
+0.1\% & 56.352 & 0.041 & 1\,386 & 无\\
+30\% & 59.229 & 10.498 & 6 & 16 次\\
+75\% & 49.699 & 26.403 & 2 & 4、16 次\\
+\bottomrule
+\end{tabular*}
+\tn{阈值按未舍入的估计量计算。最后一列只列出独立测试中触发维护的读取次数。}
+\end{table}
+
+表~\ref{tab:rule} 中，三档维护耗时均在 50~ms 左右，单次读取收益却相差两个数量级以上。热点占比为 0.1\% 时，每次读取仅节省约 41 微秒。这里的 1\,386 次是对微小差值的外推，本实验没有在该次数附近验证，也没有将其作为生产环境的建议阈值。
+
+\subsection{独立种子上的配对测试}
+将上述估计量和输入记录的校验值保存后，使用种子 301--305，在每档热点占比下分别测试 1、4 和 16 次读取，共 45 组。对于每组测试，分别建立两份相同的表及索引，在更新前各执行一次 Q2。两表接受相同的九批更新，再按随机顺序测量两条路径。一条直接读取，另一条先对订单表执行一次普通 \code{VACUUM}，再读取相同次数。两条路径在更新后均不额外预热，首次查询计入耗时。
+
+每条路径的批次耗时等于所有读取的客户端耗时之和，加上实际执行的维护耗时。两条路径共用的装载、建索引和更新过程不计入这一指标。规则在测量前给出选择，统计时采用被选路径的实测值。这样可以在相同数据上比较两种固定做法与规则的选择，并避免引入第三次独立回放的波动。
+
+图~\ref{fig:decision} 给出九种组合的结果。热点占比为 75\% 时，直接读取一次的耗时中位数为 33.249~ms，先维护再读取为 59.415~ms。读取四次时，前者增至 120.394~ms，后者为 76.272~ms。对于相同的四次读取，如果热点占比降至 30\%，直接读取只需 48.152~ms，比先维护少用 16.927~ms。
+
+45 组测试中，规则跳过维护 30 次、执行维护 15 次，每组均选中实测较快的路径。每组按一个批次计，始终跳过、始终维护和按规则选择的累计耗时分别为 4\,360.336、3\,373.442 和 2\,149.461~ms。规则相对前两者分别节省 50.70\% 和 36.28\%。这一比例取决于测试批次的构成。频繁重复的大范围查询对总耗时的贡献更大。
+
+\subsection{阈值附近的补充测试}
+首轮测试中，1、4、16 次读取之间的间隔较大。为考察两条路径耗时接近时的选择误差，完成首轮后另取种子 401--405，保留原有参数，对两个阈值附近的四种组合进行补测。表~\ref{tab:border} 单列这 20 组结果。
+
+\begin{table}[!htb]
+\centering\caption{阈值附近两种路径的批次耗时中位数}\label{tab:border}
+\thstyle
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrlr@{}}
+\toprule
+热点占比 & 次数 & 跳过（ms） & 维护（ms） & 选择 & 选中较快者\\\midrule
+30\% & 5 & 59.736 & 63.569 & 跳过 & 4/5\\
+30\% & 6 & 69.247 & 66.848 & 维护 & 4/5\\
+75\% & 2 & 62.562 & 63.372 & 维护 & 1/5\\
+75\% & 3 & 89.753 & 69.445 & 维护 & 5/5\\
+\bottomrule
+\end{tabular*}
+\tn{各行按五个种子分别配对比较。末列报告选择正确的组数与总组数之比。}
+\end{table}
+
+当热点占比为 75\% 且读取两次时，模型估计维护仅能节省 3.108~ms。五个种子中有四个实际更适合直接读取。用于估计 $d_p$ 的是预热后的典型时延，而配对测试从更新后第一次查询开始计时。对于很短的批次，首个请求的波动难以被后续请求摊薄。
+
+补测中，规则在 14 组中选中较快路径。六次误判合计多用 31.060~ms，单次最大损失为 14.368~ms。始终跳过、始终维护和按规则选择的累计耗时分别为 1\,417.781、1\,377.711 和 1\,354.183~ms，规则相对两种固定策略的降幅收窄至 4.49\% 和 1.71\%。在预计收益接近零的区域，点估计不足以稳定地区分两条路径。
+
+\section{讨论与结论}
+\subsection{结果的适用范围}
+实验采用单机、单会话和能放入内存的合成订单表。热点占比与读取次数已知，尚未计入在线预测、模型校准和并发维护的代价。相同种子下的不同读取次数复用数据与更新序列，各批次并非彼此独立。补测中有 16 组先测直接读取路径，六次误判均出现在这些组中。现有数据不足以区分测量顺序、缓存状态和负载波动各自的影响。
+
+本文只考察在读取前额外执行一次维护能否缩短批次耗时。实验期间关闭自动清理以控制可见性变化。实际系统仍需按常规策略回收空间、维护统计信息并防止事务 ID 回卷\cite{vacuum}。若写入持续发生，刚恢复的页面可见性也可能很快失效。此时应重新测量收益能维持多久。
+
+\subsection{结论}
+在本文的订单负载上，给买家索引附加金额列可以改变区域汇总的连接路径，将金额放入商户索引的键列则能缩小扫描范围。扩展候选集显著降低了只读时延，选择规则相对固定配置 X 的额外收益中位数为零。
+
+金额更新导致仅索引扫描频繁回表，改变了高热点场景中两种索引的性能排序。更新后是否立即维护，取决于后续读取能否摊薄一次维护的成本。当预计节省的时间接近测量波动时，还需评估误判带来的损失。
+
+\begin{thebibliography}{12}
+\setlength{\itemsep}{3.5pt}
+\fontsize{8.6pt}{11.4pt}\selectfont\raggedright
+\bibitem{trek} S. Lightstone and P. Wang, “SQL:Trek Automated Index Design at Airbnb,” \emph{Proc. VLDB Endow.}, vol. 18, no. 12, pp. 5210--5222, 2025. doi: 10.14778/3750601.3750638.
+\bibitem{qpr} W. Wu, A. Dutt, G. Xu, V. Narasayya, and S. Chaudhuri, “Understanding and Detecting Query Performance Regression in Practical Index Tuning: [Experiments \& Analysis],” \emph{Proc. ACM Manag. Data}, vol. 3, no. 6, Art. 374, Dec. 2025. doi: 10.1145/3769839.
+\bibitem{ding} B. Ding, S. Das, R. Marcus, W. Wu, S. Chaudhuri, and V. R. Narasayya, “AI Meets AI: Leveraging Query Executions to Improve Index Recommendations,” in \emph{Proc. ACM SIGMOD}, 2019. doi: 10.1145/3299869.3324957.
+\bibitem{include} PostgreSQL Global Development Group, “Index-Only Scans and Covering Indexes,” \emph{PostgreSQL 16}. \url{https://www.postgresql.org/docs/16/indexes-index-only-scans.html}.
+\bibitem{multi} PostgreSQL Global Development Group, “Multicolumn Indexes,” \emph{PostgreSQL 16}. \url{https://www.postgresql.org/docs/16/indexes-multicolumn.html}.
+\bibitem{ordering} PostgreSQL Global Development Group, “Indexes and ORDER BY,” \emph{PostgreSQL 16}. \url{https://www.postgresql.org/docs/16/indexes-ordering.html}.
+\bibitem{vacuum} PostgreSQL Global Development Group, “Routine Vacuuming,” \emph{PostgreSQL 16}. \url{https://www.postgresql.org/docs/16/routine-vacuuming.html}.
+\bibitem{auto} PostgreSQL Global Development Group, “auto\_explain,” \emph{PostgreSQL 16}. \url{https://www.postgresql.org/docs/16/auto-explain.html}.
+\bibitem{explain} PostgreSQL Global Development Group, “Using EXPLAIN,” \emph{PostgreSQL 16}. \url{https://www.postgresql.org/docs/16/using-explain.html}.
+\bibitem{wal} PostgreSQL Global Development Group, “System Administration Functions,” \emph{PostgreSQL 16}. \url{https://www.postgresql.org/docs/16/functions-admin.html}.
+\bibitem{hot} PostgreSQL Global Development Group, “Heap-Only Tuples (HOT),” \emph{PostgreSQL 16}. \url{https://www.postgresql.org/docs/16/storage-hot.html}.
+\bibitem{stat} PostgreSQL Global Development Group, “The Cumulative Statistics System,” \emph{PostgreSQL 16}. \url{https://www.postgresql.org/docs/16/monitoring-stats.html}.
+\end{thebibliography}
+\end{document}

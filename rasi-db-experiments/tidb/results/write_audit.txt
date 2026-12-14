@@ -1,0 +1,26 @@
+AUDIT PASS 25 cases, 450 transactions, 450000 updates, 9000 reads
+hot 0.001
+D update reads total ms 2.1266 2.9314 5.5244
+F update reads total ms 4.4741 2.5622 7.5391
+update paired D vs F reduction % 37.81 45.31 57.95 50.87 40.9 median 45.31
+total paired D vs F reduction % 20.54 24.49 26.72 30.08 21.13 median 24.49
+hot 0.1
+D update reads total ms 1.9879 4.996 7.5351
+F update reads total ms 3.6961 2.9511 6.8261
+update paired D vs F reduction % 46.03 37.84 52.6 42.21 45.51 median 45.51
+total paired D vs F reduction % -1.09 -12.85 -0.51 -14.3 -10.02 median -10.02
+hot 0.3
+D update reads total ms 1.8959 9.2129 11.4139
+F update reads total ms 3.4914 4.3395 8.2832
+update paired D vs F reduction % 48.07 44.48 46.13 43.98 45.7 median 45.7
+total paired D vs F reduction % -17.41 -41.05 -33.43 -39.44 -40.47 median -39.44
+hot 0.5
+D update reads total ms 1.8143 11.9885 14.0244
+F update reads total ms 3.4251 5.3527 9.0003
+update paired D vs F reduction % 39.06 45.55 43.12 47.03 50.33 median 45.55
+total paired D vs F reduction % -37.15 -50.56 -55.76 -56.9 -46.88 median -50.56
+hot 0.75
+D update reads total ms 1.9022 13.6209 15.8153
+F update reads total ms 3.9795 7.0421 11.1184
+update paired D vs F reduction % 51.17 52.51 58.32 51.11 45.51 median 51.17
+total paired D vs F reduction % -42.24 -45.88 -40.2 -37.32 -48.5 median -42.24

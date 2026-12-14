@@ -1,0 +1,81 @@
+{
+ "cases": [
+  [
+   203,
+   0.3
+  ],
+  [
+   203,
+   0.75
+  ],
+  [
+   202,
+   0.75
+  ],
+  [
+   201,
+   0.001
+  ],
+  [
+   204,
+   0.3
+  ],
+  [
+   205,
+   0.001
+  ],
+  [
+   203,
+   0.001
+  ],
+  [
+   204,
+   0.75
+  ],
+  [
+   202,
+   0.3
+  ],
+  [
+   201,
+   0.75
+  ],
+  [
+   201,
+   0.3
+  ],
+  [
+   204,
+   0.001
+  ],
+  [
+   202,
+   0.001
+  ],
+  [
+   205,
+   0.75
+  ],
+  [
+   205,
+   0.3
+  ]
+ ],
+ "mode": "visibility",
+ "code": {
+  "policy.py": "5860d4cbdeab539f31cbb06e9cc9ada139867791fe5f9f4bc89a46c68802893e",
+  "cluster.py": "66465749d86d6fc4ab8e3989bf073c67706a17b02ca108d132c032c485e69e46",
+  "workload.py": "985defe3302c8432be67e0295689c5523df487a28c2590915281ce2b4312235c",
+  "experiment.py": "cbfb49fcc36bf401a76ca46b77287289441a2c856dc3101cc6928968a606e229",
+  "visibility.py": "d282f87c750410fce22285b1a88fbb7afc12fceceeeef01314cd77bec44a1b4a"
+ },
+ "groups": "NTX",
+ "query": {
+  "Q1": "SELECT SUM(amount) FROM orders WHERE shop_id=527",
+  "Q2": "SELECT SUM(amount) FROM orders WHERE shop_id=1 AND amount>=4487",
+  "Q3": "SELECT SUM(amount) FROM orders WHERE buyer_id=7093 AND tick>=35917",
+  "Q4": "SELECT SUM(o.amount) FROM buyers b JOIN orders o ON b.id=o.buyer_id WHERE b.zone_id=71",
+  "Q5": "SELECT COUNT(*) FROM orders WHERE state_id=2 AND tick>=113959",
+  "Q6": "SELECT id,tick FROM orders WHERE tick<115347 ORDER BY tick DESC,id DESC LIMIT 30"
+ }
+}

@@ -1,0 +1,28 @@
+instance postgres (PostgreSQL) 16.2 /tmp/rasi_pg_91s3trx8
+waiting for server to start.... done
+server started
+hook Aggregate 0.029
+begin 1 101 0.75
+done 1 101 0.75 16.3 bt+d+ft+s bt+d+ft+s X X [7.816, 3.419, 2.038, 2.038, 0.809, 0.616, 0.616]
+begin 2 104 0.5
+done 2 104 0.5 15.4 bt+d+ft+s bt+d+ft+s X X [7.759, 3.373, 2.003, 2.003, 0.612, 0.552, 0.552]
+begin 3 102 0.75
+done 3 102 0.75 16.1 bt+d+ft+s bt+d+ft+s X X [7.791, 3.425, 2.069, 2.069, 0.839, 0.64, 0.64]
+begin 4 101 0.5
+done 4 101 0.5 15.3 bt+d+ft+s bt+d+ft+s X X [7.782, 3.345, 1.982, 1.982, 0.586, 0.511, 0.511]
+begin 5 43 0.001
+done 5 43 0.001 19.2 bt+d+ft+s bt+d+ft+s T T [7.614, 2.93, 1.557, 1.557, 0.273, 0.273, 0.273]
+begin 6 105 0.5
+done 6 105 0.5 15.2 bt+d+ft+s bt+d+ft+s X X [7.811, 3.372, 1.997, 1.997, 0.588, 0.52, 0.52]
+begin 7 103 0.5
+done 7 103 0.5 15.1 bt+d+ft+s bt+d+ft+s X X [7.808, 3.344, 1.964, 1.964, 0.573, 0.498, 0.498]
+begin 8 102 0.5
+done 8 102 0.5 15.2 bt+d+ft+s bt+d+ft+s X X [7.793, 3.348, 1.972, 1.972, 0.583, 0.504, 0.504]
+begin 9 105 0.3
+done 9 105 0.3 14.4 bt+d+ft+s bt+d+ft+s X X [7.778, 3.234, 1.859, 1.859, 0.462, 0.435, 0.435]
+begin 10 41 0.3
+done 10 41 0.3 22.0 bt+d+ft+s bt+d+ft+s X X [7.761, 3.238, 1.853, 1.853, 0.467, 0.428, 0.428]
+begin 11 103 0.3
+done 11 103 0.3 14.4 bt+d+ft+s bt+d+ft+s X X [7.749, 3.224, 1.837, 1.837, 0.463, 0.423, 0.423]
+waiting for server to shut down.... done
+server stopped

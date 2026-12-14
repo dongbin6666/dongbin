@@ -1,0 +1,18 @@
+{
+  "engine": "sqlite",
+  "out": "results\\sqlite",
+  "n": 120000,
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "hot": [
+    0.001,
+    0.3,
+    0.75
+  ],
+  "reps": 21,
+  "cal": 9,
+  "smoke": false
+}

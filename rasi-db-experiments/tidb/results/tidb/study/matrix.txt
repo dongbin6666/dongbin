@@ -1,0 +1,9 @@
+41 0.001 [] {'G': 'keep', 'V': 'keep', 'E': 'keep'}
+41 0.3 ['Q3', 'Q4'] {'G': 'fallback', 'V': 'fallback', 'E': 'fallback'}
+41 0.75 [] {'G': 'keep', 'V': 'keep', 'E': 'keep'}
+42 0.001 [] {'G': 'keep', 'V': 'keep', 'E': 'keep'}
+42 0.3 [] {'G': 'keep', 'V': 'keep', 'E': 'keep'}
+42 0.75 ['Q3', 'Q4'] {'G': 'fallback', 'V': 'fallback', 'E': 'fallback'}
+43 0.001 [] {'G': 'keep', 'V': 'keep', 'E': 'keep'}
+43 0.3 [] {'G': 'keep', 'V': 'keep', 'E': 'keep'}
+43 0.75 [] {'G': 'keep', 'V': 'keep', 'E': 'keep'}
