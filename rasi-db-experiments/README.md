@@ -33,5 +33,3 @@ python -B strict_replay.py results/tidb/rotating recheck/strict.csv
 ## 资料与使用说明
 
 采样思路参考 [SQL:Trek](https://doi.org/10.14778/3750601.3750638)，查询退化判定参考 [Wu 等人的研究](https://doi.org/10.1145/3769839)。实现范围与限制见各版论文。PostgreSQL 追踪模块附有[上游版权声明](postgresql/PostgreSQL-COPYRIGHT)。
-
-本项目是生成式人工智能辅助完成的课程研究材料，供独立复现实验与改写，不直接作为课程作业提交。
